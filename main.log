@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.8)  27 APR 2026 09:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.8)  27 APR 2026 22:10
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -254,6 +254,24 @@ Package: cuted 2025/12/15 v2.10 Mixing onecolumn and twocolumn modes (ST)
 \stripsep=\skip64
 \viper@penalty=\count315
 \strip@page@discards=\dimen198
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
@@ -318,9 +336,7 @@ Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def
-File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
-))
+)
 \Gin@req@height=\dimen261
 \Gin@req@width=\dimen262
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty
@@ -709,24 +725,24 @@ Package: blx-case-expl3 2025/07/10 v3.21 expl3 case changing code for biblatex
  (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
 
 -- Lines per column: 58 (exact).
 Package caption Info: Begin \AtBeginDocument code.
@@ -750,14 +766,8 @@ Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
-)) (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/color.sty
-Package: color 2025/01/14 v1.3e Standard LaTeX Color (DPC)
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg
-File: color.cfg 2016/01/02 v1.6 sample color configuration
-)
-Package color Info: Driver file: pdftex.def on input line 149.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))
-Package hyperref Info: Link coloring ON on input line 33.
+))
+Package hyperref Info: Link coloring ON on input line 34.
 Package biblatex Info: Trying to load language 'english'...
 Package biblatex Info: ... file 'english.lbx' found.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/biblatex/lbx/english.lbx
@@ -780,18 +790,18 @@ Package biblatex Warning: BibTeX reported the following issues
 (biblatex)                - Invalid format of field 'month'.
 
 )
-Package biblatex Info: Reference section=0 on input line 33.
-Package biblatex Info: Reference segment=0 on input line 33.
-LaTeX Font Info:    Calculating math sizes for size <11> on input line 47.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 47.
+Package biblatex Info: Reference section=0 on input line 34.
+Package biblatex Info: Reference segment=0 on input line 34.
+LaTeX Font Info:    Calculating math sizes for size <11> on input line 53.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 53.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 47.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 53.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Underfull \hbox (badness 3646) in paragraph at lines 47--47
+Underfull \hbox (badness 3646) in paragraph at lines 53--53
 \OT1/ptm/m/n/8 hao16@nudt.edu.cn; wangzi16@nudt.edu.cn; guan-ban-glei12@nudt.edu.cn;
  []
 
@@ -799,79 +809,57 @@ Underfull \hbox (badness 3646) in paragraph at lines 47--47
 <Figures/teaser.png, id=4, 799.51268pt x 359.49162pt>
 File: Figures/teaser.png Graphic file (type png)
 <use Figures/teaser.png>
-Package pdftex.def Info: Figures/teaser.png  used on input line 5.
+Package pdftex.def Info: Figures/teaser.png  used on input line 4.
 (pdftex.def)             Requested size: 516.0pt x 232.01567pt.
-CUTED [- LAST -]
-Extra skip:0.0pt
-Left:0.0pt/0.0pt
-Right:0.0pt/0.0pt
-Split: 72.89996pt
-Output:72.89996pt
-Pageshrink: 2.39996pt
-Pagestretch: 4.79993pt
-@colht:564.0pt
-CUTED [output]: 72.89996pt
-CUTED [leftcolumn badness]: 10000
-CUTED [rightcolumn badness]: 0
-) (./sec/01_abstract.tex
-Overfull \vbox (2.564pt too high) has occurred while \output is active []
+) (./sec/01_abstract.tex) (./sec/02_introduction_new.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-) (./sec/02_introduction_new.tex [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}
+ [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}
 
 
  <./Figures/teaser.png (PNG copy)>]) (./sec/03_relatedwork.tex (./figs/1_network.tex
-<Figures/Overview_GFCPose.png, id=23, 716.50543pt x 328.72525pt>
+<Figures/Overview_GFCPose.png, id=42, 716.50543pt x 328.72525pt>
 File: Figures/Overview_GFCPose.png Graphic file (type png)
 <use Figures/Overview_GFCPose.png>
 Package pdftex.def Info: Figures/Overview_GFCPose.png  used on input line 4.
 (pdftex.def)             Requested size: 516.0pt x 236.73215pt.
 )) (./sec/04_approach.tex (./figs/2_ssp.tex
-<Figures/SSP.png, id=24, 320.8788pt x 128.43411pt>
+<Figures/SSP.png, id=43, 320.8788pt x 128.43411pt>
 File: Figures/SSP.png Graphic file (type png)
 <use Figures/SSP.png>
 Package pdftex.def Info: Figures/SSP.png  used on input line 4.
 (pdftex.def)             Requested size: 252.0pt x 100.86409pt.
 ) (./figs/5_sym_trans.tex
-<Figures/sym_trans.png, id=26, 374.15211pt x 309.93506pt>
+<Figures/sym_trans.png, id=45, 374.15211pt x 309.93506pt>
 File: Figures/sym_trans.png Graphic file (type png)
 <use Figures/sym_trans.png>
 Package pdftex.def Info: Figures/sym_trans.png  used on input line 4.
 (pdftex.def)             Requested size: 239.39923pt x 198.31519pt.
 )) (./sec/05_experiments.tex (./tables/robi_ensenso_results.tex) (./tables/robi_realsense_results.tex) (./tables/trobi_results.tex) (./tables/xyzibd_bop_results.tex) (./tables/sat_ablation.tex) (./figs/7_sat.tex
-<Figures/sym_nosym.png, id=95, 419.57896pt x 293.00323pt>
+<Figures/sym_nosym.png, id=114, 419.57896pt x 293.00323pt>
 File: Figures/sym_nosym.png Graphic file (type png)
 <use Figures/sym_nosym.png>
 Package pdftex.def Info: Figures/sym_nosym.png  used on input line 4.
 (pdftex.def)             Requested size: 234.35815pt x 163.66043pt.
 ) (./figs/8_kpt_ssp.tex
-<Figures/kpt_localization_ssp.png, id=96, 353.29706pt x 247.1634pt>
+<Figures/kpt_localization_ssp.png, id=115, 353.29706pt x 247.1634pt>
 File: Figures/kpt_localization_ssp.png Graphic file (type png)
 <use Figures/kpt_localization_ssp.png>
 Package pdftex.def Info: Figures/kpt_localization_ssp.png  used on input line 4.
 (pdftex.def)             Requested size: 234.35815pt x 163.95804pt.
-) (./tables/ssp_ablation.tex) (./tables/num_point_ablation.tex) (./tables/pose_estimation_method_ablation.tex
-
-LaTeX Warning: Citation 'lee2015minimal' on page 2 undefined on input line 5.
-
-) (./tables/gfcrm_effectiveness_ablation.tex) (./figs/9_gfcrm_pointcloud.tex
-<Figures/ablation_feature.png, id=97, 678.92503pt x 456.33344pt>
+) (./tables/ssp_ablation.tex) (./tables/num_point_ablation.tex) (./tables/pose_estimation_method_ablation.tex) (./tables/gfcrm_effectiveness_ablation.tex) (./figs/9_gfcrm_pointcloud.tex
+<Figures/ablation_feature.png, id=116, 678.92503pt x 456.33344pt>
 File: Figures/ablation_feature.png Graphic file (type png)
 <use Figures/ablation_feature.png>
 Package pdftex.def Info: Figures/ablation_feature.png  used on input line 4.
 (pdftex.def)             Requested size: 505.6778pt x 339.88875pt.
 ) (./tables/gfcrm_components_ablation.tex) (./tables/num_gca_ablation.tex) (./figs/10_ablation_gfcrm.tex
-<Figures/ablation_gfcrm.png, id=98, 618.01175pt x 154.6578pt>
+<Figures/ablation_gfcrm.png, id=117, 618.01175pt x 154.6578pt>
 File: Figures/ablation_gfcrm.png Graphic file (type png)
 <use Figures/ablation_gfcrm.png>
 Package pdftex.def Info: Figures/ablation_gfcrm.png  used on input line 4.
 (pdftex.def)             Requested size: 516.0pt x 129.13052pt.
-) (./tables/runtime_analysis.tex)
-
-LaTeX Warning: Citation 'huang2025xyz' on page 2 undefined on input line 72.
-
-) (./sec/06_conclusions.tex [2 <./Figures/Overview_GFCPose.png (PNG copy)> <./Figures/SSP.png>]) [3 <./Figures/sym_trans.png> <./Figures/sym_nosym.png>] [4 <./Figures/kpt_localization_ssp.png (PNG copy)>] [5 <./Figures/ablation_feature.png (PNG copy)>] [6 <./Figures/ablation_gfcrm.png (PNG copy)>] [7
-
-] (./main.aux)
+) (./tables/runtime_analysis.tex)) (./sec/06_conclusions.tex) [2] [3 <./Figures/Overview_GFCPose.png (PNG copy)>] [4 <./Figures/SSP.png> <./Figures/sym_trans.png> <./Figures/sym_nosym.png> <./Figures/kpt_localization_ssp.png (PNG copy)>] [5 <./Figures/ablation_feature.png (PNG copy)>] [6 <./Figures/ablation_gfcrm.png (PNG copy)>] [7] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -890,18 +878,18 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 20741 strings out of 467525
- 371856 string characters out of 5418983
- 1041237 words of memory out of 5000000
- 49211 multiletter control sequences out of 15000+600000
+ 21154 strings out of 467525
+ 377808 string characters out of 5418983
+ 1054736 words of memory out of 5000000
+ 49619 multiletter control sequences out of 15000+600000
  684783 words of font info for 162 fonts, out of 8000000 for 9000
  1145 hyphenation exceptions out of 8191
- 75i,11n,79p,1948b,1575s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1948b,1674s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on main.pdf (7 pages, 13768969 bytes).
+Output written on main.pdf (7 pages, 13771220 bytes).
 PDF statistics:
- 328 PDF objects out of 1000 (max. 8388607)
- 281 compressed objects within 3 object streams
- 82 named destinations out of 1000 (max. 500000)
+ 346 PDF objects out of 1000 (max. 8388607)
+ 299 compressed objects within 3 object streams
+ 85 named destinations out of 1000 (max. 500000)
  169 words of extra memory for PDF output out of 10000 (max. 10000000)
 

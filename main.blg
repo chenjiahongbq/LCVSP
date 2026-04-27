@@ -17,57 +17,55 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated field_info (elt_size=4) to 10600 items from 5000.
+Reallocated field_info (elt_size=4) to 10740 items from 5000.
 Database file #1: main-blx.bib
 Database file #2: reference.bib
 Warning--string name "rss" is undefined
 --line 482 of file reference.bib
 Warning--string name "nips" is undefined
 --line 934 of file reference.bib
-Warning--I didn't find a database entry for "lee2015minimal"
-Warning--I didn't find a database entry for "huang2025xyz"
 Biblatex version: 3.21
 Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
-You've used 38 entries,
+You've used 41 entries,
             6402 wiz_defined-function locations,
-            1396 strings with 16575 characters,
-and the built_in function-call counts, 402956 in all, are:
-= -- 35749
-> -- 4185
-< -- 731
-+ -- 14646
-- -- 1678
-* -- 27285
-:= -- 52237
+            1404 strings with 17134 characters,
+and the built_in function-call counts, 440269 in all, are:
+= -- 39149
+> -- 4530
+< -- 779
++ -- 16135
+- -- 1818
+* -- 29732
+:= -- 57280
 add.period$ -- 0
-call.type$ -- 38
-change.case$ -- 337
+call.type$ -- 41
+change.case$ -- 358
 chr.to.int$ -- 49
-cite$ -- 74
-duplicate$ -- 46313
-empty$ -- 32342
-format.name$ -- 3265
-if$ -- 76836
+cite$ -- 80
+duplicate$ -- 50847
+empty$ -- 35212
+format.name$ -- 3568
+if$ -- 83785
 int.to.chr$ -- 0
-int.to.str$ -- 87
+int.to.str$ -- 95
 missing$ -- 0
-newline$ -- 1579
-num.names$ -- 1513
-pop$ -- 15254
+newline$ -- 1724
+num.names$ -- 1633
+pop$ -- 16574
 preamble$ -- 1
-purify$ -- 736
+purify$ -- 796
 quote$ -- 0
-skip$ -- 6203
+skip$ -- 6686
 stack$ -- 0
-substring$ -- 65375
-swap$ -- 5859
-text.length$ -- 853
+substring$ -- 71449
+swap$ -- 6360
+text.length$ -- 919
 text.prefix$ -- 0
 top$ -- 1
-type$ -- 1280
+type$ -- 1382
 warning$ -- 0
-while$ -- 6908
+while$ -- 7602
 width$ -- 0
-write$ -- 1542
-(There were 4 warnings)
+write$ -- 1684
+(There were 2 warnings)

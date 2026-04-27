@@ -1,14 +1,41 @@
 \section{Introduction}
-\IEEEPARstart{T}{extureless}
+\IEEEPARstart{O}{bject} 6D pose estimation is a fundamental capability for robotic manipulation, embodied perception, and augmented reality, where a system must recover the 3D rotation and translation of an object from visual observations. 
+Existing methods can be broadly grouped into three settings: instance-level, category-level, and unseen object pose estimation. 
+Instance-level methods target known objects and usually achieve high accuracy with object-specific supervision or CAD models~\cite{posecnn,pengs2022pvnet,lian2023checkerpose}. 
+Their limitation is scalability, since each new object often requires additional modeling, annotation, or adaptation. 
+Category-level methods improve generalization by learning shared priors within predefined semantic classes~\cite{wang2019normalized,he2022fs6d,chen2024secondpose}. 
+However, they are still restricted to seen categories and often struggle with intra-class variation and canonical alignment. 
+These limitations motivate unseen object pose estimation, which moves beyond both known instances and predefined categories~\cite{park2020latentfusion,nguyen2024nope,wen2024foundationpose,Liu_2025_CVPR,one2any2025}. 
+This setting is more practical, but also more challenging, because it must generalize to entirely novel objects without object-specific training.
+
+To reduce the onboarding cost of methods that rely on CAD models or multiple reference views, recent unseen object pose estimation research has further moved toward the more challenging single-reference setting~\cite{Liu_2025_CVPR,one2any2025}. 
+The key difficulty is to establish reliable cross-view correspondences under large viewpoint changes. Existing methods have begun to exploit vision foundation models (VFM). 
+However, as illustrated in Fig.~\ref{teaser}a, the query and reference features are still fed into the geometric transformer largely in parallel. 
+They therefore lack an explicit cross-view semantic prior to guide the subsequent point cloud matching stage. 
+As a result, the model cannot effectively emphasize features within the overlapping region before matching. 
+Consequently, features from truly overlapping object regions are not sufficiently prioritized before similarity computation, while non-overlapping or mask-induced distractor points may retain comparable matching salience. 
+This weakness becomes more pronounced under noisy masks, where falsely sampled points are not explicitly suppressed by cross-view semantic evidence and can interfere with the estimation of reliable correspondences.
+
+To address this limitation, we propose a geometry-consistent cross-view semantic interaction mechanism (GC-CVSI), as illustrated in Fig.~\ref{teaser}b. 
+GC-CVSI changes the conventional parallel processing of query and reference features into explicit cross-view interaction before geometric fusion, providing a more discriminative feature basis for subsequent point cloud matching. 
+Specifically, we introduce cross-view semantic interaction (CVSI) on VFM tokens to enable query features to interact with reference semantics, thereby constructing a cross-view semantic prior before geometric fusion. 
+As visualized in Fig.~\ref{teaser}c, the attention maps show that a query token tends to attend to semantically similar regions in the reference view, indicating that CVSI provides meaningful cross-view semantic cues rather than merely mixing features. 
+To stabilize this interaction and prevent token structure collapse, we further introduce a token structure preservation (TSP) loss. 
+To make the semantic prior geometrically effective, we design a reference-anchored coordinate consistency (RACC) loss as auxiliary geometric supervision for the fused semantic and geometric point features. 
+RACC couples the semantic prior produced by CVSI with coordinate constraints in the reference frame, further enhancing the consistency and discriminability of cross-view point cloud features for reliable correspondence estimation. 
+Together, these components yield a strong single-reference unseen object 6D pose estimator with more reliable cross-view feature matching. 
+Fig.~\ref{teaser}d illustrates that our method achieves better pose alignment and lower depth errors than UNOPose~\cite{Liu_2025_CVPR}. 
+Extensive experiments on six challenging datasets further demonstrate the superiority of our method over existing state-of-the-art approaches and validate the effectiveness of the proposed mechanism.
 
 The main contributions of this work are as follows:
 \begin{itemize}
-    \item We propose GFCPose, an RGB-only multi-view 6D pose estimation framework that establishes multi-view geometry through dense keypoints.
+    \item We propose a GC-CVSI mechanism for single-reference unseen object 6D pose estimation. 
+    It changes the conventional parallel processing of query and reference features into explicit cross-view interaction before geometric fusion, providing a more discriminative feature basis for subsequent point cloud matching.
 
-    \item We formulate an MLE-based multi-view pose estimation method over dense keypoints and further develop a three-stage progressive optimization strategy for final pose solving.
+    \item We introduce CVSI on VFM tokens to construct a cross-view semantic prior before geometric fusion. 
+    By enabling query features to interact with reference semantics, CVSI guides the model to emphasize semantically related object regions across views. 
+    A token structure preservation loss is further incorporated to stabilize this interaction and avoid token structure collapse.
 
-    \item We design a keypoint localization strategy to improve single-view prediction reliability, in which a SSP explicitly models local geometric relations among dense keypoints.
-
-    \item We introduce the GFCRM with GCA to establish feature-level cross-view consistency.
-    Through end-to-end differentiable point cloud reconstruction, it corrects single-view predictions and provides more accurate inputs for the final MLE-based pose estimation.
+    \item We design RACC loss as auxiliary geometric supervision for the fused point features. 
+    RACC couples the semantic prior produced by CVSI with coordinate constraints in the reference frame, further enhancing the consistency and discriminability of cross-view point cloud features for reliable correspondence estimation.
 \end{itemize}

@@ -1,11 +1,11 @@
-\begin{strip}
-  \centering
+\begin{center}
   \refstepcounter{figure}
-  \vspace*{-4pt}
+  \vspace{-20pt}
   \includegraphics[width=\textwidth]{Figures/teaser.png}
   \label{teaser}
-  \vspace{-5pt}
-  \begin{justify}
-  \small \textbf{Fig. 1: Comparison with existing methods.} (a) Overview of existing methods~\cite{Liu_2025_CVPR,che2026cog}. Their query and reference visual and geometric features are fed into GeoTransformer in parallel, without explicit cross-view semantic interaction. Consequently, the accuracy of point cloud matching is easily degraded by mask errors. (b) Overview of our method. We introduce cross-view semantic interaction to build a semantic prior across views and guide point cloud matching. A geometric correspondence consistency loss further regularizes the resulting features to improve matching accuracy. (c) Visualization of attention maps. For each query token, cross-view interaction guides the model to focus more on semantically similar regions in the reference view. (d) Qualitative comparison between our method and UNOPose~\cite{Liu_2025_CVPR}. Our method produces more accurate pose estimates. The heatmap shows the depth error of each detected object relative to the ground truth, computed as the distance between each 3D point in the ground-truth depth map and its position under the predicted pose.
-  \end{justify}
-\end{strip}
+  \vspace{-3pt}
+  \begin{minipage}{\textwidth}
+    \justifying
+    \noindent\small \textbf{Fig. 1: Comparison with existing methods.} (a) Overview of existing methods~\cite{Liu_2025_CVPR,che2026cog}. Their query and reference visual and geometric features are fed into Geometric Transformer in parallel, without explicit cross-view semantic interaction. Consequently, the accuracy of point cloud matching is easily degraded by mask errors. (b) Overview of our method. We propose the GC-CVSI mechanism. Specifically, CVSI builds a prior for semantic correspondence across views, while the RACC loss turns this prior into a geometric consistency constraint, leading to enhanced consistency of point cloud features. (c) Visualization of cross-view attention maps. For each query token, CVSI guides the model to focus on semantically related regions in the reference view, revealing the learned cross-view semantic prior. (d) Qualitative comparison with UNOPose~\cite{Liu_2025_CVPR}. \textcolor{blue}{Blue} and \textcolor{green!60!black}{green} contours denote GT and estimated poses, respectively. Our method produces more accurate pose estimates. The heatmap shows the depth error of each detected object relative to the ground truth, computed as the distance between each 3D point in the ground-truth depth map and its position under the predicted pose.
+  \end{minipage}
+\end{center}
