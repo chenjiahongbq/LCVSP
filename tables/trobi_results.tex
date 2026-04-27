@@ -1,0 +1,27 @@
+\begin{table}[ht]
+	\centering
+    \refstepcounter{table}
+    \begin{justify}
+    \small Table \uppercase\expandafter{\romannumeral3}: Performance on occluded YCB-V \cite{posecnn} dataset. We compare with point cloud registration methods, multi-view methods, and one-view methods. Predator \cite{huang2021predator}, LoFTR \cite{sun2021loftr} and FS6D \cite{he2022fs6d} are fine-tuned on the YCB-Video dataset. We evaluate ADD-S AUC and ADD AUC metrics. Results of multi-view methods are adopted from \cite{wen2024foundationpose}. For one-view methods, we provide the first image in the test set as the reference. We group objects into 5 categories, the best performance among multi-view methods and one-view methods are highlighted in bold. Detailed results can be found in the supplements.
+    \end{justify}
+    \label{tab:3}
+	\setlength{\tabcolsep}{4.3pt}
+	\begin{tabular}{@{}lccc@{}}
+    \toprule
+        Method & Ref. Images & AUC of ADD-S $\uparrow$ & AUC of ADD $\uparrow$ \\
+        \midrule
+        Predator~\cite{huang2021predator} & 16 & 71.0 & 24.3 \\
+        LoFTR~\cite{sun2021loftr} & 16 & 52.5 & 26.2 \\
+        FS6D~\cite{he2022fs6d} & 16 & 88.4 & 42.1 \\
+        FoundationPose~\cite{wen2024foundationpose} & 16 - CAD & \textbf{97.4} & \textbf{91.5} \\
+        \midrule
+        FoundationPose~\cite{wen2024foundationpose} & 1 - CAD & 90.4 & 76.1 \\
+        Oryon~\cite{corsetti2024open} & 1 & 13.3 & 7.4 \\
+        NOPE~\cite{nguyen2024nope} & 1 + GT trans & 86.0 & 25.1 \\
+        One2Any~\cite{one2any2025} & 1 & 93.7 & 84.4 \\
+        UNOPose~\cite{Liu_2025_CVPR} & 1 & 96.0 & 82.8 \\
+		\midrule
+		Ours & 1 & \textbf{96.3} & \textbf{89.2} \\
+        \bottomrule
+    \end{tabular}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{table}[ht]
+		\centering
+    \refstepcounter{table}
+    \begin{justify}
+    \small Table \Roman{table}: Pose estimation performance under different numbers of keypoints on the Ensenso test set.
+    \end{justify}
+    \label{tab:num_point}
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{ccccc|cccc}
+    \toprule
+    \multirow{2}{*}{Point num} & \multicolumn{4}{c|}{4 Views}          & \multicolumn{4}{c}{8 Views}           \\ \cmidrule{2-9}
+                                & (5, 10) & (2, 3)  & (2, 2)  & (1, 1)  & (5, 10) & (2, 3)  & (2, 2)  & (1, 1)  \\ \midrule
+    64                         & 85.5    & 58.2    & 38.0    & 10.9    & 91.3    & 63.4    & 45.7    & 14.9    \\
+    128                        & 87.0    & 55.6    & 38.9    & 9.3     & 91.6    & 65.1    & 47.4    & 13.9    \\
+    256                        & \textbf{89.8}    & \textbf{59.2}    & \textbf{43.7}    & \textbf{12.2}    & 92.6    & \textbf{66.2}    & \textbf{50.4}    & 15.2    \\
+    512                        & 88.4    & 58.7    & 40.8    & 9.7     & \textbf{92.8}    & 64.6    & 48.3    & \textbf{15.9}    \\ \bottomrule
+	\end{tabular}
+\end{table}

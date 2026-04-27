@@ -1,0 +1,18 @@
+\begin{table}[ht]
+	\centering
+    \refstepcounter{table}
+    \begin{justify}
+    \small Table \Roman{table}: Comparison with representative methods on three objects. We report the per-object results and the overall mean.
+    \end{justify}
+    \label{tab:ssp}
+	\setlength{\tabcolsep}{6.5pt}
+	\begin{tabular}{@{}lcccc@{}}
+		\toprule
+		Method & Dragon & Frog & Watering Can & Mean \\
+        \midrule
+		UnoPose~[41] & 70.0 & 72.2 & 59.1 & 67.1 \\
+		COG (Supervised) & 72.9 & 68.3 & 83.9 & 75.0 \\
+		Ours & 75.4 & 74.1 & 86.7 & 78.7 \\
+        \bottomrule
+	\end{tabular}
+\end{table}

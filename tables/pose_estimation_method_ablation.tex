@@ -1,0 +1,18 @@
+\begin{table}[ht]
+		\centering
+    \refstepcounter{table}
+    \begin{justify}
+    \small Table \Roman{table}: Comparing our method with Min3P~\cite{lee2015minimal} on Ensenso test set. We adopt RANSAC followed by nonlinear optimization (NO) for Min3P to suppress outliers and refine the estimated poses, thereby ensuring a fair comparison.
+    \end{justify}
+    \label{tab:pose_estimation_method}
+    \setlength{\tabcolsep}{5pt}
+	\begin{tabular}{cccccccc}
+		\toprule
+		\multirow{2}{*}{} & \multirow{2}{*}{Min3p} & \multirow{2}{*}{MLE (Ours)}       & \multirow{2}{*}{NO} & \multicolumn{2}{c}{4 views}     & \multicolumn{2}{c}{8 views}     \\ \cmidrule{5-8}
+		                  &                        &    &                     & (5, 10)        & (2, 3)         & (5, 10)        & (2, 3)         \\ \midrule
+		1                 &  \cmark      &  \xmark   & \xmark         & 65.3           & 13.4           & 80.6           & 23.8            \\
+		2                 & \cmark             &  \xmark      & \cmark          & 88.5           & 47.2           & 90.1           & 57.0           \\
+		3                 &   \xmark                & \cmark &  \xmark           & \textbf{89.8}           & 58.3           & \textbf{92.6}           & \textbf{66.2}           \\
+		4                 & \xmark                & \cmark & \cmark          & \textbf{89.8}           & \textbf{59.2}           & \textbf{92.6}           & \textbf{66.2}           \\ \bottomrule
+	\end{tabular}
+\end{table}

@@ -1,0 +1,17 @@
+\begin{table}[ht]
+		\centering
+    \refstepcounter{table}
+    \begin{justify}
+    \small Table \Roman{table}: Ablation studies on GFCRM under 4-view settings. SSP denotes that an additional SSP module is inserted into each view before GCA.
+    \end{justify}
+    \label{tab:GFCRM}
+	\begin{tabular}{cccccccc}
+		\toprule
+		Row & SSP        & GCA        & 2D Loss    & (2, 3) & (2, 2) & (1, 1) & Mean \\ \midrule
+		0   & \xmark  & \xmark     & \cmark & 59.4   & 47.4   & 17.5   & 41.4 \\
+		1   & \cmark & \xmark     & \cmark & 61.0   & 47.9   & 17.4   & 42.1 \\
+		2   & \xmark  & \cmark & \cmark & \textbf{63.7}   & 48.1   & \textbf{18.8}   & \textbf{43.5} \\
+		3   & \cmark & \cmark & \cmark & 61.4   & \textbf{48.3}   & 16.4   & 42.0 \\
+		4   & \cmark & \cmark & \xmark  & 59.7   & 46.0   & 17.8   & 41.2 \\ \bottomrule
+	\end{tabular}
+\end{table}

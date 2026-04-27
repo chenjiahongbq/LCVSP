@@ -1,0 +1,16 @@
+\begin{table}[ht]
+		\centering
+    \refstepcounter{table}
+    \begin{justify}
+    \small Table \Roman{table}: Parameter count and pose estimation performance with different numbers of GCA modules under 4-view settings.
+    \end{justify}
+    \label{tab:num_gca}
+	\begin{tabular}{cccccc}
+		\toprule
+		Num & Params (M) & (2, 3) & (2, 2) & (1, 1) & Mean \\ \midrule
+		0   & 2.3        & 59.4   & 47.4   & 17.5   & 41.4 \\
+		1   & 2.9        & 61.3   & \textbf{48.5}   & 16.9   & 42.2 \\
+		2   & 3.6        & 62.1   & 48.4   & 16.7   & 42.4 \\
+		3   & 4.2        & \textbf{63.7}   & 48.1   & \textbf{18.8}   & \textbf{43.5} \\ \bottomrule
+	\end{tabular}
+\end{table}

@@ -1,0 +1,11 @@
+\begin{strip}
+  \centering
+  \refstepcounter{figure}
+  \vspace*{-4pt}
+  \includegraphics[width=\textwidth]{Figures/teaser.png}
+  \label{teaser}
+  \vspace{-5pt}
+  \begin{justify}
+  \small \textbf{Fig. 1: Comparison with existing methods.} (a) Overview of existing methods~\cite{Liu_2025_CVPR,che2026cog}. Their query and reference visual and geometric features are fed into GeoTransformer in parallel, without explicit cross-view semantic interaction. Consequently, the accuracy of point cloud matching is easily degraded by mask errors. (b) Overview of our method. We introduce cross-view semantic interaction to build a semantic prior across views and guide point cloud matching. A geometric correspondence consistency loss further regularizes the resulting features to improve matching accuracy. (c) Visualization of attention maps. For each query token, cross-view interaction guides the model to focus more on semantically similar regions in the reference view. (d) Qualitative comparison between our method and UNOPose~\cite{Liu_2025_CVPR}. Our method produces more accurate pose estimates. The heatmap shows the depth error of each detected object relative to the ground truth, computed as the distance between each 3D point in the ground-truth depth map and its position under the predicted pose.
+  \end{justify}
+\end{strip}

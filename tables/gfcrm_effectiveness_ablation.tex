@@ -1,0 +1,18 @@
+\begin{table}[ht]
+		\centering
+    \refstepcounter{table}
+    \begin{justify}
+    \small Table \Roman{table}: Comparison of pose estimation performance with and without GFCRM. The model is trained using only 4-view inputs and evaluated under both 4-view and 8-view settings.
+    \end{justify}
+    \label{tab:effectiveness_GFCRM}
+    \setlength{\tabcolsep}{4.5pt}
+	\begin{tabular}{ccccc|ccc}
+		\toprule
+		\multirow{2}{*}{Test set}  & \multirow{2}{*}{GFCRM} & \multicolumn{3}{c|}{4 Views}         & \multicolumn{3}{c}{8 Views}       \\ \cmidrule{3-8}
+		                           &                        & (2, 3)     & (2, 2)     & (1, 1)     & (2, 3)    & (2, 2)    & (1, 1)    \\ \midrule
+		\multirow{2}{*}{Ensenso}   & w/o                    & 59.2       & 43.7       & 12.2       & 66.2      & 50.4      & 15.2      \\
+		                           & w/                     & \textbf{63.7}       & \textbf{48.1}       & \textbf{18.8}       & \textbf{68.8}      & \textbf{51.4}      & \textbf{23.5}      \\ \midrule
+		\multirow{2}{*}{RealSense} & w/o                    & 52.4       & 40.4       & 4.8        & 70.5      & 50.7      & \textbf{11.7}      \\
+		                           & w/                     & \textbf{54.6}       & \textbf{43.3}       & \textbf{7.9}        & \textbf{70.7}      & \textbf{54.0}      & 11.0      \\ \bottomrule
+	\end{tabular}
+\end{table}

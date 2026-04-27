@@ -1,0 +1,74 @@
+\section{EXPERIMENTS}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+\textbf{Implementation Details.} 
+
+\textbf{Datasets.} 
+
+\textbf{Evaluation Metrics.} 
+
+\subsection{Comparison with State-of-the-Art Methods}
+\textbf{Comparison under the Predefined View Pair Protocol.} 
+
+\input{tables/robi_ensenso_results}
+
+\input{tables/robi_realsense_results}
+
+\textbf{Comparison under the One Reference Per Category Setting.} 
+
+\input{tables/trobi_results}
+
+\textbf{Overlapping Prediction.} 
+
+\input{tables/xyzibd_bop_results}
+
+\textbf{Pose Tracking Performance.} 
+
+\subsection{Ablation Studies}
+\label{ablation}
+
+\textbf{Effect of Cross-View Semantic Interaction.} 
+
+\input{tables/sat_ablation}
+
+\input{figs/7_sat}
+
+\textbf{Effect of Structure-Preserving Regularization.}
+
+\input{figs/8_kpt_ssp}
+
+\input{tables/ssp_ablation}
+
+\textbf{Effect of Reference-Anchored Semantic Grounding.} 
+
+\input{tables/num_point_ablation}
+
+\textbf{Ablation on Cross Attention Blocks.}
+
+\input{tables/pose_estimation_method_ablation}
+
+\textbf{Ablation on Reference-Anchored Semantic Grounding.}
+\input{tables/gfcrm_effectiveness_ablation}
+
+\input{figs/9_gfcrm_pointcloud}
+
+\textbf{Ablation on Segmentation.}
+\input{tables/gfcrm_components_ablation}
+
+\textbf{Ablation on Reference Rotation Distance.}
+\input{tables/num_gca_ablation}
+
+\textbf{Ablation on Random Reference View Selection.} 
+
+\input{figs/10_ablation_gfcrm}
+
+\input{tables/runtime_analysis}
+\subsection{Failure cases}
+
+\subsection{Limitations}
+Although we have demonstrated the effectiveness of GFCPose for multi-view pose estimation, several limitations remain.
+First, the method still depends considerably on the training data.
+For example, on the XYZIBD~\cite{huang2025xyz} dataset, removing real data from training leads to a substantial performance drop.
+Second, our method still requires prior camera poses and CAD models.
+Third, the inference speed of pose solving still needs further optimization.

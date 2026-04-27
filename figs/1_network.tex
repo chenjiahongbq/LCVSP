@@ -1,0 +1,10 @@
+\begin{figure*}[t]
+  \centering
+  \refstepcounter{figure}
+  \includegraphics[width=\linewidth]{Figures/Overview_GFCPose.png}
+  \label{fig:pipeline}
+  \vspace{-13pt}
+  \begin{justify}
+    \small \textbf{Fig. 2: Overview of GFCPose.} Given multi-view RGB images and 2D bounding boxes, we extract dense keypoints, and the detected keypoints are matched across views. The matched observations are then refined by GFCRM to enforce multi-view geometric and feature consistency, and finally fed into a three-stage progressive optimization pipeline for robust 6D pose estimation.
+  \end{justify}
+\end{figure*}

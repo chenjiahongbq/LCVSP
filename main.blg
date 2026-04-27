@@ -1,0 +1,73 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: biblatex.bst
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated field_info (elt_size=4) to 10600 items from 5000.
+Database file #1: main-blx.bib
+Database file #2: reference.bib
+Warning--string name "rss" is undefined
+--line 482 of file reference.bib
+Warning--string name "nips" is undefined
+--line 934 of file reference.bib
+Warning--I didn't find a database entry for "lee2015minimal"
+Warning--I didn't find a database entry for "huang2025xyz"
+Biblatex version: 3.21
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+You've used 38 entries,
+            6402 wiz_defined-function locations,
+            1396 strings with 16575 characters,
+and the built_in function-call counts, 402956 in all, are:
+= -- 35749
+> -- 4185
+< -- 731
++ -- 14646
+- -- 1678
+* -- 27285
+:= -- 52237
+add.period$ -- 0
+call.type$ -- 38
+change.case$ -- 337
+chr.to.int$ -- 49
+cite$ -- 74
+duplicate$ -- 46313
+empty$ -- 32342
+format.name$ -- 3265
+if$ -- 76836
+int.to.chr$ -- 0
+int.to.str$ -- 87
+missing$ -- 0
+newline$ -- 1579
+num.names$ -- 1513
+pop$ -- 15254
+preamble$ -- 1
+purify$ -- 736
+quote$ -- 0
+skip$ -- 6203
+stack$ -- 0
+substring$ -- 65375
+swap$ -- 5859
+text.length$ -- 853
+text.prefix$ -- 0
+top$ -- 1
+type$ -- 1280
+warning$ -- 0
+while$ -- 6908
+width$ -- 0
+write$ -- 1542
+(There were 4 warnings)
