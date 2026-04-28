@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.8)  27 APR 2026 22:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.8)  28 APR 2026 17:31
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -786,7 +786,32 @@ Package biblatex Info: ... file 'main.bbl' found.
  (./main.bbl
 
 Package biblatex Warning: BibTeX reported the following issues
+(biblatex)                with 'Tian_ECCV20_DeformNet':
+(biblatex)                - Invalid format of field 'month'.
+
+
+Package biblatex Warning: BibTeX reported the following issues
+(biblatex)                with 'Chen_CVPR21_FSNet':
+(biblatex)                - Invalid format of field 'month'.
+
+
+Package biblatex Warning: BibTeX reported the following issues
+(biblatex)                with 'Lin_ICCV21_DualPoseNet':
+(biblatex)                - Invalid format of field 'month'.
+
+
+Package biblatex Warning: BibTeX reported the following issues
+(biblatex)                with 'peng2022self':
+(biblatex)                - Invalid format of field 'month'.
+
+
+Package biblatex Warning: BibTeX reported the following issues
 (biblatex)                with 'one2any2025':
+(biblatex)                - Invalid format of field 'month'.
+
+
+Package biblatex Warning: BibTeX reported the following issues
+(biblatex)                with 'Bai_2021_CVPR_PointDSC':
 (biblatex)                - Invalid format of field 'month'.
 
 )
@@ -817,49 +842,75 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}
 
 
- <./Figures/teaser.png (PNG copy)>]) (./sec/03_relatedwork.tex (./figs/1_network.tex
-<Figures/Overview_GFCPose.png, id=42, 716.50543pt x 328.72525pt>
+ <./Figures/teaser.png (PNG copy)>]) (./sec/03_relatedwork.tex
+Underfull \hbox (badness 3930) in paragraph at lines 13--19
+[]\OT1/ptm/m/n/10 To im-prove gen-er-al-iza-tion be-yond spe-cific in-stances,
+ []
+
+[2]
+Underfull \hbox (badness 1769) in paragraph at lines 55--61
+\OT1/ptm/m/n/10 has been ex-plored in im-age match-ing [[][]113[][]], and ego-
+ []
+
+(./figs/1_network.tex
+<Figures/Overview_GFCPose.png, id=214, 716.50543pt x 328.72525pt>
 File: Figures/Overview_GFCPose.png Graphic file (type png)
 <use Figures/Overview_GFCPose.png>
 Package pdftex.def Info: Figures/Overview_GFCPose.png  used on input line 4.
 (pdftex.def)             Requested size: 516.0pt x 236.73215pt.
 )) (./sec/04_approach.tex (./figs/2_ssp.tex
-<Figures/SSP.png, id=43, 320.8788pt x 128.43411pt>
+<Figures/SSP.png, id=215, 320.8788pt x 128.43411pt>
 File: Figures/SSP.png Graphic file (type png)
 <use Figures/SSP.png>
 Package pdftex.def Info: Figures/SSP.png  used on input line 4.
 (pdftex.def)             Requested size: 252.0pt x 100.86409pt.
 ) (./figs/5_sym_trans.tex
-<Figures/sym_trans.png, id=45, 374.15211pt x 309.93506pt>
+<Figures/sym_trans.png, id=217, 374.15211pt x 309.93506pt>
 File: Figures/sym_trans.png Graphic file (type png)
 <use Figures/sym_trans.png>
 Package pdftex.def Info: Figures/sym_trans.png  used on input line 4.
 (pdftex.def)             Requested size: 239.39923pt x 198.31519pt.
-)) (./sec/05_experiments.tex (./tables/robi_ensenso_results.tex) (./tables/robi_realsense_results.tex) (./tables/trobi_results.tex) (./tables/xyzibd_bop_results.tex) (./tables/sat_ablation.tex) (./figs/7_sat.tex
-<Figures/sym_nosym.png, id=114, 419.57896pt x 293.00323pt>
+)) (./sec/05_experiments.tex (./tables/robi_ensenso_results.tex) (./tables/robi_realsense_results.tex) (./tables/trobi_results.tex [3]) (./tables/xyzibd_bop_results.tex) (./tables/sat_ablation.tex) (./figs/7_sat.tex
+<Figures/sym_nosym.png, id=340, 419.57896pt x 293.00323pt>
 File: Figures/sym_nosym.png Graphic file (type png)
 <use Figures/sym_nosym.png>
 Package pdftex.def Info: Figures/sym_nosym.png  used on input line 4.
 (pdftex.def)             Requested size: 234.35815pt x 163.66043pt.
 ) (./figs/8_kpt_ssp.tex
-<Figures/kpt_localization_ssp.png, id=115, 353.29706pt x 247.1634pt>
+<Figures/kpt_localization_ssp.png, id=341, 353.29706pt x 247.1634pt>
 File: Figures/kpt_localization_ssp.png Graphic file (type png)
 <use Figures/kpt_localization_ssp.png>
 Package pdftex.def Info: Figures/kpt_localization_ssp.png  used on input line 4.
 (pdftex.def)             Requested size: 234.35815pt x 163.95804pt.
 ) (./tables/ssp_ablation.tex) (./tables/num_point_ablation.tex) (./tables/pose_estimation_method_ablation.tex) (./tables/gfcrm_effectiveness_ablation.tex) (./figs/9_gfcrm_pointcloud.tex
-<Figures/ablation_feature.png, id=116, 678.92503pt x 456.33344pt>
+<Figures/ablation_feature.png, id=342, 678.92503pt x 456.33344pt>
 File: Figures/ablation_feature.png Graphic file (type png)
 <use Figures/ablation_feature.png>
 Package pdftex.def Info: Figures/ablation_feature.png  used on input line 4.
 (pdftex.def)             Requested size: 505.6778pt x 339.88875pt.
 ) (./tables/gfcrm_components_ablation.tex) (./tables/num_gca_ablation.tex) (./figs/10_ablation_gfcrm.tex
-<Figures/ablation_gfcrm.png, id=117, 618.01175pt x 154.6578pt>
+<Figures/ablation_gfcrm.png, id=343, 618.01175pt x 154.6578pt>
 File: Figures/ablation_gfcrm.png Graphic file (type png)
 <use Figures/ablation_gfcrm.png>
 Package pdftex.def Info: Figures/ablation_gfcrm.png  used on input line 4.
 (pdftex.def)             Requested size: 516.0pt x 129.13052pt.
-) (./tables/runtime_analysis.tex)) (./sec/06_conclusions.tex) [2] [3 <./Figures/Overview_GFCPose.png (PNG copy)>] [4 <./Figures/SSP.png> <./Figures/sym_trans.png> <./Figures/sym_nosym.png> <./Figures/kpt_localization_ssp.png (PNG copy)>] [5 <./Figures/ablation_feature.png (PNG copy)>] [6 <./Figures/ablation_gfcrm.png (PNG copy)>] [7] (./main.aux)
+) (./tables/runtime_analysis.tex)) (./sec/06_conclusions.tex) [4 <./Figures/Overview_GFCPose.png (PNG copy)>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Overfull \vbox (0.78477pt too high) has occurred while \output is active []
+
+ [5 <./Figures/SSP.png> <./Figures/sym_trans.png> <./Figures/sym_nosym.png> <./Figures/kpt_localization_ssp.png (PNG copy)>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [6 <./Figures/ablation_feature.png (PNG copy)>] [7 <./Figures/ablation_gfcrm.png (PNG copy)>]
+Underfull \hbox (badness 10000) in paragraph at lines 69--69
+[]\OT1/ptm/m/n/8 Oriane Sim[]eoni et al. ``Di-nov3''. In: \OT1/ptm/m/it/8 arXiv preprint
+ []
+
+[8] [9] [10
+
+] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -878,18 +929,18 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 21154 strings out of 467525
- 377808 string characters out of 5418983
- 1054736 words of memory out of 5000000
- 49619 multiletter control sequences out of 15000+600000
- 684783 words of font info for 162 fonts, out of 8000000 for 9000
+ 21593 strings out of 467525
+ 396846 string characters out of 5418983
+ 1117778 words of memory out of 5000000
+ 49967 multiletter control sequences out of 15000+600000
+ 685861 words of font info for 163 fonts, out of 8000000 for 9000
  1145 hyphenation exceptions out of 8191
  75i,11n,79p,1948b,1674s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on main.pdf (7 pages, 13771220 bytes).
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
+Output written on main.pdf (10 pages, 13806355 bytes).
 PDF statistics:
- 346 PDF objects out of 1000 (max. 8388607)
- 299 compressed objects within 3 object streams
- 85 named destinations out of 1000 (max. 500000)
- 169 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 598 PDF objects out of 1000 (max. 8388607)
+ 543 compressed objects within 6 object streams
+ 175 named destinations out of 1000 (max. 500000)
+ 177 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -1,15 +1,16 @@
 \section{Introduction}
-\IEEEPARstart{O}{bject} 6D pose estimation is a fundamental capability for robotic manipulation, embodied perception, and augmented reality, where a system must recover the 3D rotation and translation of an object from visual observations. 
+\IEEEPARstart{O}{bject} 6D pose estimation is a fundamental capability for robotic manipulation~\cite{Kroemer_JMLR21_review_robot_learning,du2021vision,tremblay2018deep}, embodied perception~\cite{nie2020total3dunderstanding,huang2018cooperative} and augmented reality~\cite{marchand2015pose,su2019arvr}, where a system must recover the 3D rotation and translation of an object from visual observations. 
 Existing methods can be broadly grouped into three settings: instance-level, category-level, and unseen object pose estimation. 
-Instance-level methods target known objects and usually achieve high accuracy with object-specific supervision or CAD models~\cite{posecnn,pengs2022pvnet,lian2023checkerpose}. 
-Their limitation is scalability, since each new object often requires additional modeling, annotation, or adaptation. 
-Category-level methods improve generalization by learning shared priors within predefined semantic classes~\cite{wang2019normalized,he2022fs6d,chen2024secondpose}. 
-However, they are still restricted to seen categories and often struggle with intra-class variation and canonical alignment. 
-These limitations motivate unseen object pose estimation, which moves beyond both known instances and predefined categories~\cite{park2020latentfusion,nguyen2024nope,wen2024foundationpose,Liu_2025_CVPR,one2any2025}. 
+Instance-level methods target known objects and usually achieve high accuracy with object-specific supervision~\cite{kehl2017ssd,sundermeyer2018implicit,posecnn,PAMI2022pvnet,li2019cdpn,zakharov2019dpod,shugurov2021dpodv2,hybridpose,Wang_2021_GDRN,lian2023checkerpose}. 
+Their limitation is scalability, since each new object often requires additional modeling, annotation, or adaptation~\cite{liu2024deep,thalhammer2024challenges}. 
+Category-level methods improve generalization by learning shared priors within predefined semantic classes~\cite{wang2019normalized,Tian_ECCV20_DeformNet,Chen_CVPR20_CASS,Chen_CVPR21_FSNet,Lin_ICCV21_DualPoseNet,chen_ICCV21_sgpa,Akizuki_BMVC21_ASM,lee_RAL21_MSOSP,li_NeurIPS21_equipose,li2021leveraging,peng2022self,he2022fs6d,chen2024secondpose}. 
+However, they are still restricted to seen categories and often struggle with intra-class variation and canonical alignment~\cite{liu2024deep}. 
+These limitations motivate unseen object pose estimation, which moves beyond both known instances and predefined categories~\cite{park2020latentfusion,labbe2023megapose,nguyen2024nope,ornek2023foundpose,foundationposewen2024,lin2023sam6d}. 
 This setting is more practical, but also more challenging, because it must generalize to entirely novel objects without object-specific training.
 
-To reduce the onboarding cost of methods that rely on CAD models or multiple reference views, recent unseen object pose estimation research has further moved toward the more challenging single-reference setting~\cite{Liu_2025_CVPR,one2any2025}. 
-The key difficulty is to establish reliable cross-view correspondences under large viewpoint changes. Existing methods have begun to exploit vision foundation models (VFM). 
+To reduce the onboarding cost of methods that rely on CAD models or multiple reference views, recent unseen object pose estimation research has further moved toward the more challenging single-reference setting~\cite{Liu_2025_CVPR,one2any2025,zuo2026coordar,che2026cog,kuang2025conceptpose,liu2026scalable}. 
+The key difficulty is to establish reliable cross-view correspondences under large viewpoint changes~\cite{che2026cog}. 
+Existing methods have begun to exploit vision foundation models (VFM)~\cite{oquab2023dinov2,attention,simeoni2025dinov3}. 
 However, as illustrated in Fig.~\ref{teaser}a, the query and reference features are still fed into the geometric transformer largely in parallel. 
 They therefore lack an explicit cross-view semantic prior to guide the subsequent point cloud matching stage. 
 As a result, the model cannot effectively emphasize features within the overlapping region before matching. 
