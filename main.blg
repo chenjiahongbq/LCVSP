@@ -17,7 +17,7 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated field_info (elt_size=4) to 22780 items from 5000.
+Reallocated field_info (elt_size=4) to 22920 items from 5000.
 Database file #1: main-blx.bib
 Database file #2: reference.bib
 Warning--string name "aaai" is undefined
@@ -69,45 +69,45 @@ Warning--string name "nips" is undefined
 Biblatex version: 3.21
 Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
-You've used 127 entries,
+You've used 128 entries,
             6402 wiz_defined-function locations,
-            1786 strings with 34867 characters,
-and the built_in function-call counts, 1513491 in all, are:
-= -- 136749
-> -- 14690
-< -- 2319
-+ -- 56461
-- -- 6030
-* -- 102950
-:= -- 199410
+            1790 strings with 35083 characters,
+and the built_in function-call counts, 1524929 in all, are:
+= -- 137777
+> -- 14800
+< -- 2342
++ -- 56731
+- -- 6080
+* -- 103910
+:= -- 200752
 add.period$ -- 0
-call.type$ -- 127
-change.case$ -- 1058
+call.type$ -- 128
+change.case$ -- 1065
 chr.to.int$ -- 54
-cite$ -- 252
-duplicate$ -- 174641
-empty$ -- 119881
-format.name$ -- 12065
-if$ -- 286380
+cite$ -- 254
+duplicate$ -- 175535
+empty$ -- 120932
+format.name$ -- 12138
+if$ -- 288717
 int.to.chr$ -- 0
 int.to.str$ -- 315
 missing$ -- 0
-newline$ -- 5809
-num.names$ -- 5127
-pop$ -- 53557
+newline$ -- 5841
+num.names$ -- 5159
+pop$ -- 53931
 preamble$ -- 1
-purify$ -- 2574
+purify$ -- 2590
 quote$ -- 0
-skip$ -- 21053
+skip$ -- 21216
 stack$ -- 0
-substring$ -- 251867
-swap$ -- 20898
-text.length$ -- 2857
+substring$ -- 254188
+swap$ -- 21040
+text.length$ -- 2883
 text.prefix$ -- 2
 top$ -- 1
-type$ -- 4306
+type$ -- 4340
 warning$ -- 0
-while$ -- 26374
+while$ -- 26493
 width$ -- 0
-write$ -- 5683
+write$ -- 5714
 (There were 23 warnings)

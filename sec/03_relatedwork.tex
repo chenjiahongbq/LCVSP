@@ -26,11 +26,11 @@ GigaPose~\cite{nguyen2024gigaPose} improves CAD-based novel object pose estimati
 Recent methods further exploit vision foundation models~\cite{oquab2023dinov2,simeoni2025dinov3} and general segmentation priors~\cite{kirillov2023segment}. 
 SAM-6D~\cite{lin2023sam6d} combines SAM-based object proposal generation with semantic, appearance, and geometric matching, and formulates pose estimation as partial-to-partial point matching. 
 FoundPose~\cite{ornek2023foundpose} leverages foundation features to establish correspondences for unseen object pose estimation, while FreeZe~\cite{caraffa2024freeze} explores a training-free zero-shot pipeline with geometric and vision foundation models. 
-When CAD models are unavailable, another direction represents the target object using multiple reference observations~\cite{sun2022onepose,he2022onepose++,liu2022gen6d,he2022fs6d,lin2023relpose++,wang2023posediffusion,wen2024foundationpose}. 
+When CAD models are unavailable, another direction represents the target object using multiple reference observations~\cite{sun2022onepose,he2022onepose++,liu2022gen6d,he2022fs6d,lin2023relpose++,wang2023posediffusion,foundationposewen2024}. 
 OnePose~\cite{sun2022onepose} builds a sparse object model from a video scan through SfM and estimates pose via 2D-3D feature matching. 
 OnePose++~\cite{he2022onepose++} removes the dependence on repeatable keypoint detection by using keypoint-free matching and reconstructing a semi-dense object point cloud. 
 Gen6D~\cite{liu2022gen6d} assumes several posed reference images and estimates pose through detection, viewpoint selection, and refinement. 
-FS6D~\cite{he2022fs6d} studies few-shot pose estimation for novel objects, and FoundationPose~\cite{wen2024foundationpose} unifies model-based and model-free pose estimation by using either a CAD model or a small set of reference images. 
+FS6D~\cite{he2022fs6d} studies few-shot pose estimation for novel objects, and FoundationPose~\cite{foundationposewen2024} unifies model-based and model-free pose estimation by using either a CAD model or a small set of reference images. 
 These methods improve generalization to novel objects, but they still typically rely on either CAD models or multiple reference views.
 
 More recent works therefore move toward the more challenging single-reference setting~\cite{nguyen2024nope,fan2023pope,corsetti2024oryon,Horyon,Liu_2025_CVPR,lee2025any6d,one2any2025,che2026cog,kuang2025conceptpose}. 
@@ -58,5 +58,3 @@ Recent object-level methods further exploit foundation features for cross-view a
 O-MaMa~\cite{mur2025omama} formulates ego-exo correspondence as mask matching, using DINOv2 features~\cite{oquab2023dinov2} and cross-attention for contrastive object-level alignment. 
 V$^2$-SAM~\cite{pan2025v} adapts SAM2 to cross-view object correspondence by combining geometry-aware anchor prompts from DINOv3~\cite{simeoni2025dinov3} with visual prompts for appearance alignment. 
 These works indicate that explicit cross-view interaction is effective for transferring object cues across large viewpoint changes.
-
-\input{figs/1_network}

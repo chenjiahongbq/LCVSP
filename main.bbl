@@ -4227,43 +4227,6 @@
     \field{year}{2023}
   \endentry
 
-  \entry{wen2024foundationpose}{inproceedings}{}{}
-    \name{author}{4}{}{%
-      {{hash=WB}{%
-         family={Wen},
-         familyi={W\bibinitperiod},
-         given={Bowen},
-         giveni={B\bibinitperiod},
-      }}%
-      {{hash=YW}{%
-         family={Yang},
-         familyi={Y\bibinitperiod},
-         given={Wei},
-         giveni={W\bibinitperiod},
-      }}%
-      {{hash=KJ}{%
-         family={Kautz},
-         familyi={K\bibinitperiod},
-         given={Jan},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=BS}{%
-         family={Birchfield},
-         familyi={B\bibinitperiod},
-         given={Stan},
-         giveni={S\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{WB+1}
-    \strng{fullhash}{WBYWKJBS1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}
-    \field{pages}{17868\bibrangedash 17879}
-    \field{title}{Foundationpose: Unified 6d pose estimation and tracking of novel objects}
-    \field{year}{2024}
-  \endentry
-
   \entry{fan2023pope}{inproceedings}{}{}
     \name{author}{7}{}{%
       {{hash=FZ}{%
@@ -5359,6 +5322,75 @@
     \field{title}{{V\textsuperscript{2}-SAM}: Marrying SAM2 with Multi-Prompt Experts for Cross-View Object Correspondence}
     \field{journaltitle}{arXiv preprint arXiv:2511.20886}
     \field{year}{2025}
+  \endentry
+
+  \entry{qi2017pointnet}{article}{}{}
+    \name{author}{4}{}{%
+      {{hash=QCR}{%
+         family={Qi},
+         familyi={Q\bibinitperiod},
+         given={Charles\bibnamedelima R},
+         giveni={C\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=SH}{%
+         family={Su},
+         familyi={S\bibinitperiod},
+         given={Hao},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=MK}{%
+         family={Mo},
+         familyi={M\bibinitperiod},
+         given={Kaichun},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=GLJ}{%
+         family={Guibas},
+         familyi={G\bibinitperiod},
+         given={Leonidas\bibnamedelima J},
+         giveni={L\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{QCR+1}
+    \strng{fullhash}{QCRSHMKGLJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{2}
+    \field{pages}{4}
+    \field{title}{{PointNet}: Deep learning on point sets for {3D} classification and segmentation}
+    \field{volume}{1}
+    \field{journaltitle}{CVPR}
+    \field{year}{2017}
+  \endentry
+
+  \entry{oord2018representation}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=OAvd}{%
+         family={Oord},
+         familyi={O\bibinitperiod},
+         given={Aaron van\bibnamedelima den},
+         giveni={A\bibinitperiod\bibinitdelim v\bibinitperiod\bibinitdelim d\bibinitperiod},
+      }}%
+      {{hash=LY}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Yazhe},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=VO}{%
+         family={Vinyals},
+         familyi={V\bibinitperiod},
+         given={Oriol},
+         giveni={O\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{OAvdLYVO1}
+    \strng{fullhash}{OAvdLYVO1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Representation learning with contrastive predictive coding}
+    \field{journaltitle}{arXiv preprint arXiv:1807.03748}
+    \field{year}{2018}
   \endentry
 
   \entry{brachmann2014learning}{inproceedings}{}{}

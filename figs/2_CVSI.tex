@@ -1,0 +1,10 @@
+\begin{figure}[t]
+  \centering
+  \refstepcounter{figure}
+  \includegraphics[width=0.85\linewidth]{Figures/CVSI.pdf}
+  \label{fig:cvsi}
+  \vspace{-2pt}
+  \begin{justify}
+    \small \textbf{Fig. 3: Illustration of cross-view semantic interaction.} The input image tokens $X^{q}$ and $X^{r}$ are first projected to a lower-dimensional space by linear layers. The reduced features are then normalized and fed into bidirectional multi-head cross-attention modules, where the query and reference tokens interact with each other explicitly. The attended features are further refined by feed-forward networks (FFN), yielding cross-view enhanced tokens $\tilde{X}^{q}$ and $\tilde{X}^{r}$ that encode a cross-view semantic prior. Standard residual connections are adopted throughout the block for stable optimization.
+  \end{justify}
+\end{figure}
