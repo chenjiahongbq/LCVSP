@@ -8,14 +8,17 @@ However, they are still restricted to seen categories and often struggle with in
 These limitations motivate unseen object pose estimation, which moves beyond both known instances and predefined categories~\cite{park2020latentfusion,labbe2023megapose,nguyen2024nope,ornek2023foundpose,foundationposewen2024,lin2023sam6d}. 
 This setting is more practical, but also more challenging, because it must generalize to entirely novel objects without object-specific training.
 
-To reduce the onboarding cost of methods that rely on CAD models or multiple reference views, recent unseen object pose estimation research has further moved toward the more challenging single-reference setting~\cite{Liu_2025_CVPR,one2any2025,zuo2026coordar,che2026cog,kuang2025conceptpose,liu2026scalable}. 
-The key difficulty is to establish reliable cross-view correspondences under large viewpoint changes~\cite{che2026cog}. 
-Existing methods have begun to exploit vision foundation models (VFM)~\cite{oquab2023dinov2,attention,simeoni2025dinov3}. 
-However, as illustrated in Fig.~\ref{teaser}a, the query and reference features are still fed into the geometric transformer largely in parallel. 
-They therefore lack an explicit cross-view semantic prior to guide the subsequent point cloud matching stage. 
-As a result, the model cannot effectively emphasize features within the overlapping region before matching. 
-Consequently, features from truly overlapping object regions are not sufficiently prioritized before similarity computation, while non-overlapping or mask-induced distractor points may retain comparable matching salience. 
-This weakness becomes more pronounced under noisy masks, where falsely sampled points are not explicitly suppressed by cross-view semantic evidence and can interfere with the estimation of reliable correspondences.
+To reduce the onboarding cost of methods that rely on CAD models or multiple reference views, recent unseen object pose estimation research has moved toward the more challenging single-reference setting~\cite{Liu_2025_CVPR,one2any2025,zuo2026coordar,che2026cog,kuang2025conceptpose,liu2026scalable}. 
+The key difficulty is to establish reliable cross-view correspondences under large viewpoint changes, partial overlap, and noisy observations. 
+Existing methods have begun to exploit vision foundation models (VFMs)~\cite{oquab2023dinov2,simeoni2025dinov3}. 
+However, as illustrated in Fig.~\ref{teaser}(a), the query and reference VFM features are first projected onto independently sampled point clouds and are then processed by the geometric decoder largely in parallel. 
+Cross-view information is exchanged only at this decoding stage through sparse sampled point features. 
+Such delayed interaction underuses the dense VFM feature maps, which contain rich semantic and structural cues for inferring cross-view overlap before point sampling. 
+These cues could condition the sampled point features toward mutually visible object regions and provide an overlap-aware prior for subsequent matching. 
+Without this early cross-view semantic conditioning, the geometric decoder has to infer correspondences mainly from geometry-guided point features, limiting its ability to enhance feature discriminability and focus similarity computation on truly overlapping regions. 
+This limitation becomes more evident under noisy masks. 
+As shown in Fig.~\ref{teaser}(a), points from other objects may be sampled together with the target, introducing geometrically similar distractors into the matching stage. 
+When such distractors share local geometric structures with the target object, geometry-guided encoding alone may assign them comparable matching salience, leading to erroneous correspondences. 
 
 To address this limitation, we propose a geometry-consistent cross-view semantic interaction mechanism (GC-CVSI), as illustrated in Fig.~\ref{teaser}b. 
 GC-CVSI changes the conventional parallel processing of query and reference features into explicit cross-view interaction before geometric fusion, providing a more discriminative feature basis for subsequent point cloud matching. 

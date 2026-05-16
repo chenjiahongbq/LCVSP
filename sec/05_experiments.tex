@@ -3,10 +3,29 @@
 
 \subsection{Experimental Setup}
 \textbf{Implementation Details.} 
+Our method is implemented in PyTorch~\cite{paszke2019pytorch}. For image encoding, we use a DINOv3~\cite{simeoni2025dinov3} pretrained ViT-Base backbone~\cite{dosovitskiy2020image}. 
+For geometric correspondence extraction, we follow prior single-reference pipelines~\cite{Liu_2025_CVPR,che2026cog} and adopt a coarse-to-fine design based on GeoTransformer~\cite{qin2023geotransformer}: the coarse stage uses standard attention~\cite{attention}, while the fine stage uses sparse-to-dense linear attention~\cite{lin2023sam6d}. 
+Following~\cite{Liu_2025_CVPR,che2026cog}, the network is trained on the standard MegaPose synthetic dataset~\cite{labbe2023megapose} for the BOP unseen object pose estimation track~\cite{hodan2024bop}. 
+This dataset contains about 2M images of about 50K objects from GSO~\cite{downs2022google} and ShapeNet~\cite{chang2015shapenet}. 
+We train the network for 440K steps with a batch size of 8 on RTX 4090 GPUs. Optimization is performed with Adam~\cite{KingmaB_adam_iclr15} and cosine annealing~\cite{loshchilov-ICLR17SGDR}, using a base learning rate of $10^{-4}$. 
+Unless otherwise specified, the number of CVSI blocks is set to $L=3$, the number of attention heads is set to $H=8$, and the loss weights are fixed to $\lambda_{\text{racc}}=1$ and $\lambda_{\text{tsp}}=1$. In the coarse stage, we sample $N_c=196$ points and generate 300 pose hypotheses. In the fine stage, we increase the number of sampled points to $N_f=2048$.
 
 \textbf{Datasets.} 
+We conduct experiments on six benchmark datasets: LM-O~\cite{brachmann2014learning}, TUD-L~\cite{hodan2018bop}, YCB-V~\cite{posecnn}, Real275~\cite{wang2019normalized}, Toyota-Light~\cite{hodan2018bop}, and LINEMOD~\cite{hinterstoisser2012model}. 
+Among them, LM-O, TUD-L, and YCB-V are used to evaluate pose estimation under the predefined reference-query view-pair protocol following~\cite{Liu_2025_CVPR}. 
+LM-O consists of 200 test images from a cluttered scene, where eight objects with occlusion are provided for evaluation. TUD-L contains three moving objects with mild occlusion and diverse lighting conditions. YCB-V is more challenging due to severe occlusion and sensor noise, and contains 900 test images from 12 scenes involving 21 objects.
+We further evaluate on Real275 and Toyota-Light under the protocol of Oryon~\cite{corsetti2024oryon}, where each test set provides 2,000 reference-query pairs. 
+Real275 contains 18 objects from six categories in diverse indoor environments, such as tabletops and floor scenes, with substantial viewpoint variation. 
+Toyota-Light contains 21 objects captured under challenging illumination conditions across different scenes. 
+To further assess generalization to the reference view, we additionally evaluate single-reference pose estimation and full-sequence tracking on YCB-V by using only the first frame as the reference, following~\cite{foundationposewen2024,one2any2025}. 
+We also report results on LINEMOD~\cite{hinterstoisser2012model} under the same single-reference protocol to evaluate robustness under large viewpoint changes. 
+LINEMOD consists of 13 sequences, each containing about 1.2K images with ground-truth poses for a single object under clutter and mild occlusion. 
+% For a more challenging occlusion setting, we further report results on the occluded subset of YCB-V.
 
 \textbf{Evaluation Metrics.} 
+For LM-O, TUD-L, and YCB-V, we follow the BOP evaluation protocol and report Average Recall (AR) over three standard BOP pose metrics: Visible Surface Discrepancy (VSD), Maximum Symmetry-Aware Surface Distance (MSSD), and Maximum Symmetry-Aware Projection Distance (MSPD)~\cite{hodan2018bop}. For the large-view-variation evaluation on LINEMOD, we report ADD-0.1d, namely the recall of predictions whose ADD error is below $0.1d$, where $d$ denotes the object diameter, following~\cite{foundationposewen2024,one2any2025}. 
+
+For Real275 and Toyota-Light, we report both AR and ADD(-S), following the evaluation protocol in~\cite{corsetti2024oryon,one2any2025}. Here, ADD is used for asymmetric objects, while ADD-S is used for symmetric ones. On occluded YCB-V and the single-reference YCB-V setting, we use ADD AUC and ADD-S AUC, i.e., the area under the accuracy-threshold curves of ADD and ADD-S, respectively, following~\cite{foundationposewen2024,one2any2025}. Unless otherwise stated, higher values indicate better performance for all reported metrics.
 
 \subsection{Comparison with State-of-the-Art Methods}
 \textbf{Comparison under the Predefined View Pair Protocol.} 

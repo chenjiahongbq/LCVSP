@@ -4,17 +4,13 @@
 
 Given a query RGB-D image $[I^{q}\,|\,D^{q}]$ and a single reference RGB-D image $[I^{r}\,|\,D^{r}]$ of the same unseen rigid object, our goal is to estimate the relative object pose from the query view to the reference view, denoted by $\Delta T_{q\rightarrow r} \in SE(3)$. The reference image is accompanied by an object mask $M^{r}$ indicating the target object. For the query image, the object mask $M^{q}$ can be obtained either by a segmentation foundation model~\cite{kirillov2023segment} in the full pipeline or by ground-truth annotation when evaluating the pose estimator in isolation.
 
-Using $M^{q}$ and $M^{r}$, we filter out background pixels, back-project the masked depth maps into 3D space, and sample the same number of foreground points to construct a query point cloud $\mathcal{P}^{q} = \{p_i^{q}\}_{i=1}^{N}$ and a reference point cloud $\mathcal{P}^{r} = \{p_i^{r}\}_{i=1}^{N}$, where $p_i^{q}, p_i^{r} \in \mathbb{R}^{3}$. Our method takes these sampled partial observations as input and predicts their relative rigid transformation $\Delta T_{q\rightarrow r}$. If the absolute pose of the reference object is available, the absolute pose of the query object can be recovered as
-\begin{equation}
-T^{q} = \Delta T_{q\rightarrow r}\, T^{r}
-\end{equation}
-where $T^{r}$ denotes the absolute pose of the reference object.
+Using $M^{q}$ and $M^{r}$, we filter out background pixels, back-project the masked depth maps into 3D space, and sample the same number of foreground points to construct a query point cloud $\mathcal{P}^{q} = \{p_i^{q}\}_{i=1}^{N}$ and a reference point cloud $\mathcal{P}^{r} = \{p_i^{r}\}_{i=1}^{N}$, where $p_i^{q}, p_i^{r} \in \mathbb{R}^{3}$. Our method takes these sampled partial observations as input and predicts their relative rigid transformation $\Delta T_{q\rightarrow r}$. If the absolute pose of the reference object is available, the absolute pose of the query object can be recovered by $T^{q} = \Delta T_{q\rightarrow r}\, T^{r}$, where $T^{r}$ denotes the absolute pose of the reference object.
 
 \subsection{Overview}
 \input{figs/1_pipeline}
-As shown in Fig.~\ref{fig:pipeline}, our framework adopts a coarse-to-fine strategy, similar to prior single-reference pose estimation methods~\cite{Liu_2025_CVPR,che2026cog}. For clarity, we describe the coarse stage below. The fine stage follows the same overall pipeline, but uses denser observations for refinement.
+As shown in Fig.~\ref{fig:pipeline}, our framework adopts a coarse-to-fine strategy, similar to prior single-reference pose estimation methods~\cite{Liu_2025_CVPR,che2026cog}. For clarity, we describe the coarse stage below. The fine stage follows the same pipeline, but uses denser observations for refinement.
 
-In the coarse stage, we sample two sparse point clouds $\mathcal{P}_{c}^{q}=\{p_{i,c}^{q}\}_{i=1}^{N_c}$ and $\mathcal{P}_{c}^{r}=\{p_{i,c}^{r}\}_{i=1}^{N_c}$ from the query and reference observations. Given the corresponding RGB images $I^{q}$ and $I^{r}$, we first extract image tokens $X^{q}$ and $X^{r}$ with a vision foundation model~\cite{oquab2023dinov2,simeoni2025dinov3}. The tokens are then processed by $K$ CVSI blocks to produce cross-view enhanced tokens $\tilde{X}^{q}$ and $\tilde{X}^{r}$ with an explicit cross-view semantic prior. After upsampling, we obtain pixel-aligned features $\tilde{X}^{q}_{p}$ and $\tilde{X}^{r}_{p}$ for the sampled points.
+In the coarse stage, we sample two sparse point clouds $\mathcal{P}_{c}^{q}=\{p_{i,c}^{q}\}_{i=1}^{N_c}$ and $\mathcal{P}_{c}^{r}=\{p_{i,c}^{r}\}_{i=1}^{N_c}$ from the query and reference observations. Given the corresponding RGB images $I^{q}$ and $I^{r}$, we first extract image tokens $\mathbf{X}^{q}$ and $\mathbf{X}^{r}$ with a vision foundation model~\cite{oquab2023dinov2,simeoni2025dinov3}. The tokens are then processed by $L$ CVSI blocks to produce cross-view enhanced tokens $\tilde{\mathbf{X}}^{q}$ and $\tilde{\mathbf{X}}^{r}$ with an explicit cross-view semantic prior. After upsampling, we obtain pixel-aligned features $\tilde{\mathbf{X}}^{q}_{p}$ and $\tilde{\mathbf{X}}^{r}_{p}$ for the sampled points.
 For geometric processing, we transform the sampled point clouds into a pose-invariant global reference frame (GRF), following~\cite{Liu_2025_CVPR}. Specifically, the transformed point clouds are written as
 \begin{equation}
 \begin{aligned}
@@ -32,130 +28,143 @@ For geometric processing, we transform the sampled point clouds into a pose-inva
 \right\}
 \end{aligned}
 \end{equation}
-where $t_{G}$ and $s_{G}$ denote the object center and radius, respectively. The transformed point clouds $\mathcal{P}^{q}_{c,G}$ and $\mathcal{P}^{r}_{c,G}$ are then fed into a geometric encoder~\cite{qin2023geotransformer} to obtain geometric features $G^{q}$ and $G^{r}$.
+where $t_{G}$ and $s_{G}$ denote the object center and radius, respectively. The transformed point clouds $\mathcal{P}^{q}_{c,G}$ and $\mathcal{P}^{r}_{c,G}$ are then fed into a geometric encoder~\cite{qin2023geotransformer} to obtain geometric features $\mathbf{G}^{q}$ and $\mathbf{G}^{r}$.
 
-Next, we concatenate the geometric features with their corresponding pixel features and feed them into a $3$-layer geometric transformer~\cite{qin2023geotransformer} for cross-view interaction. The transformer outputs the final point features $F^{q}\in\mathbb{R}^{(N_c+1)\times D}$ and $F^{r}\in\mathbb{R}^{(N_c+1)\times D}$, together with the predicted overlap confidences $O^{q}\in\mathbb{R}^{N_c+1}$ and $O^{r}\in\mathbb{R}^{N_c+1}$, where the extra entry accounts for the background token. 
-During training, $F^{q}$ and $F^{r}$ are further fed into a reference-anchored coordinate decoder (RACD), which predicts reference-anchored coordinates (RAC) for auxiliary supervision. 
-Based on $F^{q}$, $F^{r}$, $O^{q}$, and $O^{r}$, we then construct an overlap-aware correlation matrix
+Next, we concatenate the geometric features with their corresponding pixel features and feed them into a $3$-layer geometric transformer~\cite{qin2023geotransformer} for cross-view interaction. The transformer outputs the final point features $\mathbf{F}^{q}\in\mathbb{R}^{(N_c+1)\times D}$ and $\mathbf{F}^{r}\in\mathbb{R}^{(N_c+1)\times D}$, together with the predicted overlap confidences $\mathbf{O}^{q}\in\mathbb{R}^{N_c+1}$ and $\mathbf{O}^{r}\in\mathbb{R}^{N_c+1}$, where the extra entry models the background token. During training, $\mathbf{F}^{q}$ and $\mathbf{F}^{r}$ are further fed into a reference-anchored coordinate decoder (RACD), which predicts RAC coordinates for auxiliary supervision. Based on $\mathbf{F}^{q}$, $\mathbf{F}^{r}$, $\mathbf{O}^{q}$, and $\mathbf{O}^{r}$, we then construct an overlap-aware correlation matrix
 \begin{equation}
-A=
+\mathbf{A}=
 \mathrm{softmax}
 \left[
-\left(O^{q}\odot F^{q}\right)
-\left(O^{r}\odot F^{r}\right)^{\top}
+\left(\mathbf{O}^{q}\odot \mathbf{F}^{q}\right)
+\left(\mathbf{O}^{r}\odot \mathbf{F}^{r}\right)^{\top}
 \right]
 \end{equation}
 where $\odot$ denotes element-wise multiplication and the softmax is applied row-wise.
 
-Following~\cite{Liu_2025_CVPR}, in the coarse pose estimation stage we sample $N_h$ pose hypotheses according to the distribution induced by $A$ and score them by the reciprocal of their registration distances. 
-We select the highest-scoring hypothesis as the initial pose prediction $\Delta T_{\text{init}}=\{\Delta R_{\text{init}},\Delta t_{\text{init}}\}$, and use it to transform the point cloud for the fine stage.
-Finally, the relative pose is estimated by point cloud registration over the inferred correspondences~\cite{lin2023sam6d,haugaard2022surfemb}. 
-This can be formulated as
+Following~\cite{Liu_2025_CVPR}, the coarse stage samples $N_h$ pose hypotheses from the distribution induced by $\mathbf{A}$ and scores them by the reciprocal registration distance~\cite{lin2023sam6d,haugaard2022surfemb}. 
+We select the highest-scoring hypothesis as the initial pose prediction $\Delta T_{\text{init}}=\{\Delta R_{\text{init}},\Delta t_{\text{init}}\}$ and use it to transform the point cloud for the fine stage.
+Finally, the relative pose is estimated by point cloud registration over the inferred correspondences:
 \begin{equation}
 \min_{\Delta R,\Delta t}
 \sum_{(p_i^{q},p_j^{r})\in\mathcal{C}}
 \left\|
 \Delta R\,p_i^{q}+\Delta t-p_j^{r}
-\right\|_{2},
+\right\|_{2}
 \end{equation}
-where $\mathcal{C}$ denotes the correspondence set extracted from $A$.
+where $\mathcal{C}$ denotes the correspondence set extracted from $\mathbf{A}$.
 
-The fine stage differs from the coarse stage in two main aspects. First, it uses denser sampled point clouds $\mathcal{P}_{f}^{q}=\{p_{i,f}^{q}\}_{i=1}^{N_f}$ and $\mathcal{P}_{f}^{r}=\{p_{i,f}^{r}\}_{i=1}^{N_f}$, where $N_f > N_c$. 
+The fine stage differs from the coarse stage in two main aspects. First, it uses denser sampled point clouds $\mathcal{P}_{f}^{q}=\{p_{i,f}^{q}\}_{i=1}^{N_f}$ and $\mathcal{P}_{f}^{r}=\{p_{i,f}^{r}\}_{i=1}^{N_f}$, where $N_f > N_c$.
 Second, for geometric encoding, it further concatenates local reference frame (LRF)~\cite{Liu_2025_CVPR} features and global position features encoded by a mini-PointNet~\cite{qi2017pointnet}, enabling more precise correspondence estimation and pose refinement.
 
 
 \subsection{Cross-view Semantic Interaction}
 \input{figs/2_CVSI.tex}
-As illustrated in Fig.~\ref{fig:cvsi}, CVSI injects cross-view semantic evidence into the image tokens before geometric matching. 
-Instead of encoding the two views independently, CVSI lets each query token actively retrieve semantically relevant context from the reference view, while the reference token stream simultaneously receives feedback from the query view. 
-In this way, the token representation is no longer view-isolated; it becomes conditioned on the semantic layout of the opposite view and therefore carries an explicit prior about potentially corresponding object regions. 
-Given the query and reference tokens $X^{q}$ and $X^{r}$, we first project them to a lower-dimensional space. 
-After layer normalization (LN), we compute projected queries, keys, and values, and then perform bidirectional multi-head cross-attention. At the $l$-th CVSI block, the attention outputs are computed as
+As illustrated in Fig.~\ref{fig:cvsi}, CVSI injects cross-view semantic evidence into the image tokens before geometric matching. Instead of encoding the two views independently, CVSI lets each query token retrieve semantically relevant context from the reference view, while the reference tokens simultaneously receive feedback from the query view. In this way, the token representation is no longer view-isolated. It becomes conditioned on the semantic layout of the opposite view and therefore carries an explicit prior about potentially corresponding object regions.
+Given the query and reference tokens $\mathbf{X}^{q}$ and $\mathbf{X}^{r}$, we first project them to a lower-dimensional space. After layer normalization, we compute projected queries, keys, and values, and then perform bidirectional multi-head cross-attention. At the $l$-th CVSI block, the attention outputs are computed as
 \begin{equation}
 \begin{aligned}
-\Delta X^{q,l}
+\Delta \mathbf{X}^{q,l}
 &=
 \mathrm{softmax}
 \left(
-\frac{Q^{q,l}{K^{r,l}}^{\top}}{\sqrt{d}}
-\right)V^{r,l},\\
-\Delta X^{r,l}
+\frac{\mathbf{Q}^{q,l}{\mathbf{K}^{r,l}}^{\top}}{\sqrt{d}}
+\right)\mathbf{V}^{r,l},\\
+\Delta \mathbf{X}^{r,l}
 &=
 \mathrm{softmax}
 \left(
-\frac{Q^{r,l}{K^{q,l}}^{\top}}{\sqrt{d}}
-\right)V^{q,l}
+\frac{\mathbf{Q}^{r,l}{\mathbf{K}^{q,l}}^{\top}}{\sqrt{d}}
+\right)\mathbf{V}^{q,l}
 \end{aligned}
 \end{equation}
-where $Q^{q,l},Q^{r,l},K^{q,l},K^{r,l},V^{q,l}$, and $V^{r,l}$ denote the projected queries, keys, and values. The two directions are computed in parallel, so semantic evidence can flow simultaneously from reference to query and from query to reference. The attended responses are then injected back into the original token streams through residual updates and feed-forward refinement:
+where $\mathbf{Q}^{q,l}$, $\mathbf{Q}^{r,l}$, $\mathbf{K}^{q,l}$, $\mathbf{K}^{r,l}$, $\mathbf{V}^{q,l}$, and $\mathbf{V}^{r,l}$ denote the projected queries, keys, and values. The two directions are computed in parallel, allowing semantic evidence to flow simultaneously from reference to query and from query to reference. The attended responses are then injected back into the original token streams through residual updates and feed-forward refinement:
 \begin{equation}
 \begin{aligned}
-X^{q,l+1}
+\mathbf{X}^{q,l+1}
 &=
-X^{q,l}
-+ \Delta X^{q,l}
+\mathbf{X}^{q,l}
++ \Delta \mathbf{X}^{q,l}
 + \mathrm{FFN}\!\left(
-\mathrm{LN}(X^{q,l}+\Delta X^{q,l})
+\mathrm{LN}(\mathbf{X}^{q,l}+\Delta \mathbf{X}^{q,l})
 \right),\\
-X^{r,l+1}
+\mathbf{X}^{r,l+1}
 &=
-X^{r,l}
-+ \Delta X^{r,l}
+\mathbf{X}^{r,l}
++ \Delta \mathbf{X}^{r,l}
 + \mathrm{FFN}\!\left(
-\mathrm{LN}(X^{r,l}+\Delta X^{r,l})
+\mathrm{LN}(\mathbf{X}^{r,l}+\Delta \mathbf{X}^{r,l})
 \right)
 \end{aligned}
 \end{equation}
-After $L$ blocks, we obtain the cross-view enhanced tokens $\tilde{X}^{q}=X^{q,L}$ and $\tilde{X}^{r}=X^{r,L}$. They are then upsampled to produce the pixel-aligned features $\tilde{X}^{q}_{p}$ and $\tilde{X}^{r}_{p}$ used in the subsequent point-level matching stage. As a result, the following geometric matcher does not start from purely local appearance descriptors; it starts from token features that already encode a view-conditioned semantic bias toward overlapping and semantically compatible regions.
+After $L$ blocks, we obtain the cross-view enhanced tokens $\tilde{\mathbf{X}}^{q}=\mathbf{X}^{q,L}$ and $\tilde{\mathbf{X}}^{r}=\mathbf{X}^{r,L}$. They are then upsampled to produce the pixel-aligned features $\tilde{\mathbf{X}}^{q}_{p}$ and $\tilde{\mathbf{X}}^{r}_{p}$ used in the subsequent point-level matching stage. As a result, the downstream geometric matcher no longer starts from view-isolated appearance descriptors. Instead, it operates on token features that already encode a view-conditioned bias toward overlapping and semantically compatible regions.
 
-To stabilize CVSI, we further introduce token structure preservation within the same module. Its role is not to suppress interaction, but to constrain how the interaction reshapes the token space. In particular, CVSI should enhance cross-view semantic compatibility without destroying the intrinsic neighborhood structure already captured by the VFM within each single view. We therefore treat $X^{q}$ and $X^{r}$ as teacher tokens before CVSI, and $\tilde{X}^{q}$ and $\tilde{X}^{r}$ as student tokens after CVSI. For each view $v\in\{q,r\}$, we define the teacher and student similarity matrices as
+\subsection{Token Structure Preservation}
+To stabilize CVSI, we further introduce token structure preservation (TSP) within the same module. Its role is not to suppress interaction, but to constrain how the interaction reshapes the token space. 
+In particular, CVSI should enhance cross-view semantic compatibility without destroying the intrinsic neighborhood structure already captured by the VFM within each view. 
+Raw DINO~\cite{oquab2023dinov2,simeoni2025dinov3} features already carry meaningful semantic correspondence cues, but their cosine similarities often have limited dynamic range and insufficient discrimination for directly supervising the post-interaction token space. 
+We therefore treat $\mathbf{X}^{q}$ and $\mathbf{X}^{r}$ as teacher tokens before CVSI, and $\tilde{\mathbf{X}}^{q}$ and $\tilde{\mathbf{X}}^{r}$ as student tokens after CVSI. 
+For each view $v\in\{q,r\}$, let $M_v$ denote the number of tokens in that view. We define the teacher and student similarity matrices as
 \begin{equation}
 \begin{aligned}
-A_{D}^{v}(i,j)
+\mathbf{A}_{D}^{v}(i,j)
 &=
 \left\langle
-\frac{X_{i}^{v}}{\|X_{i}^{v}\|_{2}},
-\frac{X_{j}^{v}}{\|X_{j}^{v}\|_{2}}
+\frac{\mathbf{X}_{i}^{v}}{\|\mathbf{X}_{i}^{v}\|_{2}},
+\frac{\mathbf{X}_{j}^{v}}{\|\mathbf{X}_{j}^{v}\|_{2}}
 \right\rangle,\\
-A_{S}^{v}(i,j)
+\mathbf{A}_{S}^{v}(i,j)
 &=
 \max\!\left(
 \left\langle
-\frac{\tilde{X}_{i}^{v}}{\|\tilde{X}_{i}^{v}\|_{2}},
-\frac{\tilde{X}_{j}^{v}}{\|\tilde{X}_{j}^{v}\|_{2}}
+\frac{\tilde{\mathbf{X}}_{i}^{v}}{\|\tilde{\mathbf{X}}_{i}^{v}\|_{2}},
+\frac{\tilde{\mathbf{X}}_{j}^{v}}{\|\tilde{\mathbf{X}}_{j}^{v}\|_{2}}
 \right\rangle, 0
 \right).
 \end{aligned}
 \end{equation}
-We then regularize their structural consistency by
+Here, $i,j\in\{1,\dots,M_v\}$ index token pairs within the same view.
+We center the teacher similarity matrix to remove the global cosine bias of the pretrained VFM features and retain relative intra-view structure:
 \begin{equation}
-\mathcal{L}_{\text{tsp}}
+\bar{\mathbf{A}}_{D}^{v}(i,j)
 =
-\sum_{v\in\{q,r\}}
+\mathbf{A}_{D}^{v}(i,j)
+- \frac{1}{M_v^2}\sum_{m,n}\mathbf{A}_{D}^{v}(m,n)
+\end{equation}
+where $m,n\in\{1,\dots,M_v\}$ enumerate all token pairs in view $v$.
+For the student branch, we keep only the nonnegative part of the cosine similarity, so that it behaves as an affinity response rather than a signed correlation. This avoids forcing weakly related token pairs into artificial anti-correlation and instead encourages them to receive low response. We then regularize the intra-view structure for each view by
+\begin{equation}
+\mathcal{L}_{\text{tsp}}^{v}
+=
 \frac{1}{M_v^2}
 \sum_{i,j}
 -
-\bigl(\bar{A}_{D}^{v}(i,j)-b\bigr)
-A_{S}^{v}(i,j)
-+ 2(1-b),
+\bigl(\bar{\mathbf{A}}_{D}^{v}(i,j)-b\bigr)
+\mathbf{A}_{S}^{v}(i,j)
++ (1-b)
 \end{equation}
-where $\bar{A}_{D}^{v}$ denotes the centered teacher similarity matrix and $b$ is a bias term. 
+The final token structure preservation loss averages the two views:
+\begin{equation}
+\mathcal{L}_{\text{tsp}}
+=
+\frac{1}{2}
+\left(
+\mathcal{L}_{\text{tsp}}^{q}
++
+\mathcal{L}_{\text{tsp}}^{r}
+\right)
+\end{equation}
+where $\bar{\mathbf{A}}_{D}^{v}$ denotes the centered teacher similarity matrix and $b$ is a bias term. 
 This regularization preserves the structural topology of the original token manifold, so that CVSI learns to reweight semantically relevant regions across views rather than collapsing unrelated tokens into an over-smoothed representation.
 
 \subsection{Reference-anchored Coordinate Consistency}
-CVSI encourages cross-view semantic compatibility, but semantic interaction alone does not guarantee that the fused point features remain geometrically organized in a stable 3D frame. 
-We therefore introduce RACC, which anchors the learned point features to a normalized coordinate system defined by the reference object. 
-This gives the model an explicit geometric target on top of the semantic prior produced by CVSI.
+CVSI encourages cross-view semantic compatibility, but semantic interaction alone does not guarantee that the fused point features remain geometrically organized in a stable 3D frame. We therefore introduce RACC to anchor the learned point features in a normalized coordinate system defined by the reference object. This gives the model an explicit geometric target on top of the semantic prior produced by CVSI.
 
-Inspired by the reference-anchored coordinate (RAC) construction in~\cite{one2any2025}, we define an RAC space from the original unsampled reference point cloud $\mathcal{P}^{r}=\{p_i^r\}_{i=1}^{N}$. 
-Unlike~\cite{one2any2025}, we do not use RAC as a primary prediction space for pose estimation. 
-Instead, we use it as an auxiliary supervisory signal to enforce geometric consistency in the learned point features. 
-Let $\mathbf{c}^{r}$ and $w^{r}$ denote the center and scale of $\mathcal{P}^{r}$, respectively. 
+Inspired by the reference-anchored coordinate construction in~\cite{one2any2025}, we define an RAC space from the original unsampled reference point cloud $\mathcal{P}^{r}=\{p_i^r\}_{i=1}^{N}$. Unlike~\cite{one2any2025}, we do not use RAC as a primary prediction space for pose estimation. Instead, we use it as an auxiliary supervisory signal to enforce geometric consistency in the learned point features. Let $\mathbf{c}^{r}$ and $w^{r}$ denote the center and scale of $\mathcal{P}^{r}$, respectively. 
 The corresponding affine normalization matrix is
 \begin{equation}
 \begin{gathered}
 s^{r} = \frac{1}{1.1\,w^{r}}, \qquad
-\mathbf{t}_{\mathrm{rac}}^{r} = -\mathbf{c}^{r}/s^{r},\\
+\mathbf{t}_{\mathrm{rac}}^{r} = -\mathbf{c}^{r}/s^{r}\\
 \mathbf{S}^{r}
 =
 \begin{bmatrix}
@@ -166,34 +175,34 @@ s^{r} & 0 & 0 & t_x^{r}\\
 \end{bmatrix}
 \end{gathered}
 \end{equation}
-which maps the reference object into a normalized RAC space. 
-Importantly, $\mathbf{S}^{r}$ is computed from the original unsampled reference point cloud rather than the sampled coarse or fine points, so that the target coordinate system remains stable across different sampling stages.
+which maps the reference object into a normalized RAC space. Importantly, $\mathbf{S}^{r}$ is computed from the original unsampled reference point cloud rather than the sampled coarse or fine points, so that the target coordinate system remains stable across different sampling stages.
 Based on $\mathbf{S}^{r}$, we define the RAC targets for the reference and query points as $\mathbf{U}^{r}=\{u_i^{r}\}_{i=1}^{N}$ and $\mathbf{U}^{q}=\{u_i^{q}\}_{i=1}^{N}$, respectively:
 \begin{equation}
 \begin{aligned}
 u_i^{r} &= \mathcal{T}_{\mathbf{S}^{r}}(p_i^{r}),\\
-u_i^{q} &= \mathcal{T}_{\mathbf{S}^{r}}(R^{*}p_i^{q}+t^{*}),
+u_i^{q} &= \mathcal{T}_{\mathbf{S}^{r}}(R^{*}p_i^{q}+t^{*})
 \end{aligned}
 \end{equation}
 where $\mathcal{T}_{\mathbf{S}^{r}}(\cdot)$ denotes the RAC transform induced by $\mathbf{S}^{r}$, and $(R^{*},t^{*})$ is the ground-truth relative pose. In this way, both views are supervised in the same anchored geometry, so semantically matched regions are encouraged to converge to nearby RAC locations.
 
-To inject this constraint into feature learning, we feed the fused point features $F^{q}$ and $F^{r}$ into RACD, implemented as a multi-layer MLP. 
-The decoder predicts RAC coordinates $\hat{\mathbf{U}}^{q}=\{\hat{u}_i^{q}\}$ and $\hat{\mathbf{U}}^{r}=\{\hat{u}_i^{r}\}$ from the point features, and we supervise them with
+To inject this constraint into feature learning, we feed the fused point features $\mathbf{F}^{q}$ and $\mathbf{F}^{r}$ into RACD, implemented as a multi-layer MLP. Concretely, the decoder predicts RAC coordinates by $\hat{\mathbf{U}}^{q}=f(\mathbf{F}^{q})$ and $\hat{\mathbf{U}}^{r}=f(\mathbf{F}^{r})$, where $f(\cdot)$ denotes the RACD mapping. We then supervise the predicted coordinates $\hat{\mathbf{U}}^{q}=\{\hat{u}_i^{q}\}$ and $\hat{\mathbf{U}}^{r}=\{\hat{u}_i^{r}\}$ with
 \begin{equation}
+\begin{aligned}
 \mathcal{L}_{\text{racc}}
-=
+&=
 \frac{1}{N}\sum_{i=1}^{N}
-\mathrm{SmoothL1}(\hat{u}_{i}^{q},u_{i}^{q})
-+ \frac{1}{N}\sum_{i=1}^{N}
+\mathrm{SmoothL1}(\hat{u}_{i}^{q},u_{i}^{q})\\
+&\quad + \frac{1}{N}\sum_{i=1}^{N}
 \mathrm{SmoothL1}(\hat{u}_{i}^{r},u_{i}^{r})
+\end{aligned}
 \end{equation}
 This loss makes RAC a geometric consensus signal for the fused representation. As a result, the model is encouraged to organize semantically matched regions from the two views into a common reference-anchored geometry, which improves the stability and discriminability of cross-view correspondence estimation.
 
 \subsection{Training objective}
 
 Following UNOPose~\cite{Liu_2025_CVPR}, we supervise correspondence learning with two terms. 
-The first term, denoted by $\mathcal{L}_{A}$, uses the InfoNCE~\cite{oord2018representation} loss to constrain the overlap-aware correlation matrix. 
-The second term, denoted by $\mathcal{L}_{o}$, supervises the predicted overlap confidences with the weighted binary cross-entropy (WBCE) loss. 
+The matching term $\mathcal{L}_{A}$ uses the InfoNCE~\cite{oord2018representation} loss to supervise the overlap-aware correlation matrix. 
+The overlap term $\mathcal{L}_{o}$ supervises the predicted overlap confidences with the weighted binary cross-entropy (WBCE) loss. 
 For the $t$-th transformer block, these two terms are applied at both the coarse and fine stages.
 The resulting matching loss is written as
 \begin{equation}
@@ -211,7 +220,7 @@ The resulting matching loss is written as
 \mathcal{L}_{A}^{f,t}
 +
 \mathcal{L}_{o}^{f,t}
-\right),
+\right)
 \end{equation}
 where the superscripts $c$ and $f$ denote the coarse and fine stages, respectively.
 
@@ -223,6 +232,6 @@ The full training objective combines the matching loss with the two auxiliary re
 +
 \lambda_{\text{racc}}\,\mathcal{L}_{\text{racc}}
 +
-\lambda_{\text{tsp}}\,\mathcal{L}_{\text{tsp}},
+\lambda_{\text{tsp}}\,\mathcal{L}_{\text{tsp}}
 \end{equation}
 where $\lambda_{\text{racc}}$ and $\lambda_{\text{tsp}}$ balance the contribution of the geometric and structural regularization terms.

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.8)  29 APR 2026 15:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.8)  16 MAY 2026 16:23
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -849,7 +849,7 @@ Underfull \hbox (badness 3930) in paragraph at lines 13--19
 
 [2]) (./sec/04_approach.tex
 Underfull \hbox (badness 1769) in paragraph at lines 55--1
-\OT1/ptm/m/n/10 has been ex-plored in im-age match-ing [[][]112[][]], and ego-
+\OT1/ptm/m/n/10 has been ex-plored in im-age match-ing [[][]111[][]], and ego-
  []
 
 [3] (./figs/1_pipeline.tex
@@ -864,48 +864,68 @@ File: Figures/CVSI.pdf Graphic file (type pdf)
 <use Figures/CVSI.pdf>
 Package pdftex.def Info: Figures/CVSI.pdf  used on input line 4.
 (pdftex.def)             Requested size: 214.20154pt x 212.26796pt.
-) [5 <./Figures/CVSI.pdf>]
-Overfull \hbox (1.5229pt too wide) detected at line 189
-[][][]\OMS/cmsy/m/n/10 L[] \OT1/cmr/m/n/10 = [] [] []([]\OML/cmm/m/it/10 ; u[]\OT1/cmr/m/n/10 ) + [] [] []([]\OML/cmm/m/it/10 ; u[]\OT1/cmr/m/n/10 )
+) [5 <./Figures/CVSI.pdf>]) (./sec/05_experiments.tex [6]
+Underfull \hbox (badness 1629) in paragraph at lines 13--24
+[]\OT1/ptm/b/n/10 Datasets. \OT1/ptm/m/n/10 We con-duct ex-per-i-ments on six bench-mark
  []
 
-) (./sec/05_experiments.tex (./tables/robi_ensenso_results.tex) (./tables/robi_realsense_results.tex) (./tables/trobi_results.tex) (./tables/xyzibd_bop_results.tex) (./tables/sat_ablation.tex) (./figs/7_sat.tex
-<Figures/sym_nosym.png, id=593, 419.57896pt x 293.00323pt>
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--24
+\OT1/ptm/m/n/10 datasets: LM-O [[][]124[][]], TUD-L [[][]125[][]], YCB-V [[][]12[][]],
+ []
+
+
+Underfull \hbox (badness 1496) in paragraph at lines 13--24
+\OT1/ptm/m/n/10 Real275 [[][]22[][]], Toyota-Light [[][]125[][]], and LINEMOD [[][]47[][]].
+ []
+
+
+Underfull \hbox (badness 2564) in paragraph at lines 13--24
+\OT1/ptm/m/n/10 con-di-tions. YCB-V is more chal-leng-ing due to se-vere
+ []
+
+(./tables/robi_ensenso_results.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+) (./tables/robi_realsense_results.tex) (./tables/trobi_results.tex) (./tables/xyzibd_bop_results.tex) (./tables/sat_ablation.tex) (./figs/7_sat.tex
+<Figures/sym_nosym.png, id=650, 419.57896pt x 293.00323pt>
 File: Figures/sym_nosym.png Graphic file (type png)
 <use Figures/sym_nosym.png>
 Package pdftex.def Info: Figures/sym_nosym.png  used on input line 4.
 (pdftex.def)             Requested size: 234.35815pt x 163.66043pt.
 ) (./figs/8_kpt_ssp.tex
-<Figures/kpt_localization_ssp.png, id=595, 353.29706pt x 247.1634pt>
+<Figures/kpt_localization_ssp.png, id=652, 353.29706pt x 247.1634pt>
 File: Figures/kpt_localization_ssp.png Graphic file (type png)
 <use Figures/kpt_localization_ssp.png>
 Package pdftex.def Info: Figures/kpt_localization_ssp.png  used on input line 4.
 (pdftex.def)             Requested size: 234.35815pt x 163.95804pt.
 ) (./tables/ssp_ablation.tex) (./tables/num_point_ablation.tex) (./tables/pose_estimation_method_ablation.tex) (./tables/gfcrm_effectiveness_ablation.tex) (./figs/9_gfcrm_pointcloud.tex
-<Figures/ablation_feature.png, id=596, 678.92503pt x 456.33344pt>
+<Figures/ablation_feature.png, id=653, 678.92503pt x 456.33344pt>
 File: Figures/ablation_feature.png Graphic file (type png)
 <use Figures/ablation_feature.png>
 Package pdftex.def Info: Figures/ablation_feature.png  used on input line 4.
 (pdftex.def)             Requested size: 505.6778pt x 339.88875pt.
 ) (./tables/gfcrm_components_ablation.tex) (./tables/num_gca_ablation.tex) (./figs/10_ablation_gfcrm.tex
-<Figures/ablation_gfcrm.png, id=597, 618.01175pt x 154.6578pt>
+<Figures/ablation_gfcrm.png, id=654, 618.01175pt x 154.6578pt>
 File: Figures/ablation_gfcrm.png Graphic file (type png)
 <use Figures/ablation_gfcrm.png>
 Package pdftex.def Info: Figures/ablation_gfcrm.png  used on input line 4.
 (pdftex.def)             Requested size: 516.0pt x 129.13052pt.
-) (./tables/runtime_analysis.tex)) (./sec/06_conclusions.tex [6 <./Figures/sym_nosym.png>]
+) (./tables/runtime_analysis.tex)) (./sec/06_conclusions.tex) [7 <./Figures/sym_nosym.png>]
 
-LaTeX Warning: Text page 7 contains only floats.
+LaTeX Warning: Text page 8 contains only floats.
 
-) [7 <./Figures/kpt_localization_ssp.png (PNG copy)>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [8 <./Figures/ablation_feature.png (PNG copy)>] [9 <./Figures/ablation_gfcrm.png (PNG copy)>]
+[8 <./Figures/kpt_localization_ssp.png (PNG copy)>] [9 <./Figures/ablation_feature.png (PNG copy)>] [10 <./Figures/ablation_gfcrm.png (PNG copy)>]
 Underfull \hbox (badness 10000) in paragraph at lines 69--69
 []\OT1/ptm/m/n/8 Oriane Sim[]eoni et al. ``Di-nov3''. In: \OT1/ptm/m/it/8 arXiv preprint
  []
 
-[10] [11] [12
+[11]
+Underfull \hbox (badness 2707) in paragraph at lines 69--69
+[]\OT1/ptm/m/n/8 Adam Paszke et al. ``Py-Torch: An Im-per-a-tive Style, High-
+ []
+
+[12] [13
 
 ] (./main.aux)
  ***********
@@ -926,18 +946,18 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 21606 strings out of 467525
- 397063 string characters out of 5418983
- 1122149 words of memory out of 5000000
- 49966 multiletter control sequences out of 15000+600000
+ 21646 strings out of 467525
+ 398687 string characters out of 5418983
+ 1128830 words of memory out of 5000000
+ 49996 multiletter control sequences out of 15000+600000
  685861 words of font info for 163 fonts, out of 8000000 for 9000
  1145 hyphenation exceptions out of 8191
  75i,12n,79p,1948b,1674s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on main.pdf (12 pages, 7402666 bytes).
+Output written on main.pdf (13 pages, 7412233 bytes).
 PDF statistics:
- 904 PDF objects out of 1000 (max. 8388607)
- 706 compressed objects within 8 object streams
- 192 named destinations out of 1000 (max. 500000)
- 188 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 959 PDF objects out of 1000 (max. 8388607)
+ 760 compressed objects within 8 object streams
+ 202 named destinations out of 1000 (max. 500000)
+ 196 words of extra memory for PDF output out of 10000 (max. 10000000)
 
