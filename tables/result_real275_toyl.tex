@@ -2,13 +2,14 @@
 	\centering
     \refstepcounter{table}
     \begin{justify}
-    \small Table \uppercase\expandafter{\romannumeral2}: Performance on Real275 \cite{wang2019normalized} and Toyota-Light \cite{hodan2018bop}. We compare our method with RGB and RGBD-based approaches when given only a single view as the reference. Each test set provides 2000 reference-query image pairs for evaluation.
+    \small Table \uppercase\expandafter{\romannumeral2}: Pose estimation results on Real275 \cite{wang2019nocs} and Toyota-Light \cite{hodan2018bop} under the view-pair setting of Oryon~\cite{corsetti2024oryon} and Horyon~\cite{Horyon}, where object masks are obtained by ground-truth. 
+    We compare our method with RGB and RGBD-based approaches when given only a single view as the reference.
     \end{justify}
-    \label{tab:2}
+    \label{tab:sota_2}
 	\setlength{\tabcolsep}{4.0pt}
 	\begin{tabular}{lccccc}
     \toprule
-       \multirow{2}{*}{Methods}  & \multirow{2}{*}{Modality} & \multicolumn{2}{c}{Real275~\cite{wang2019normalized}} & \multicolumn{2}{c}{Toyota-Light~\cite{hodan2018bop}} \\
+       \multirow{2}{*}{Methods}  & \multirow{2}{*}{Modality} & \multicolumn{2}{c}{Real275~\cite{wang2019nocs}} & \multicolumn{2}{c}{Toyota-Light~\cite{hodan2018bop}} \\
       \cmidrule(lr){3-6}
       &  & AR $\uparrow$  & ADD(-S) $\uparrow$ & AR $\uparrow$    & ADD(-S) $\uparrow$  \\
         \midrule
@@ -21,11 +22,12 @@
 		One2Any~\cite{one2any2025} & RGB-D & 54.9 &  41.0 & 42.0 & 34.6 \\
         Horyon~\cite{Horyon} & RGB-D & 57.9 &  51.6 & 33.0 & 25.1 \\
         Any6D~\cite{lee2025any6d} & RGB-D & 51.0 &  53.5 & 43.3 & 32.2 \\
-        UNOPose~\cite{Liu_2025_CVPR} & RGB-D & \textbf{77.9} &  84.4 & 45.3 & 42.1 \\
-        ConceptPose~\cite{kuang2025conceptpose} & RGB-D & 60.4 &  71.5 & \textbf{51.6} & \textbf{55.0} \\
-        ConceptPose*~\cite{kuang2025conceptpose} & RGB-D & 52.6 &  62.3 & - & - \\
+        UNOPose~\cite{Liu_2025_CVPR} & RGB-D & \underline{77.9} &  \underline{84.4} & \underline{74.9} & 73.2 \\
+        SinRef-6D~\cite{liu2026scalable} & RGB-D & 74.4 &  81.1 & 66.7 & 67.1 \\
+        ConceptPose~\cite{kuang2025conceptpose} & RGB-D & 60.4 &  71.5 & 51.6 & 55.0 \\
+        CoordAR~\cite{zuo2026coordar} & RGB-D & 71.0 &  82.2 & 62.5 & \textbf{82.6} \\
         \midrule
-        \textbf{Ours} & RGB-D & \textbf{77.9} &  \textbf{85.5} & \underline{50.1} & \underline{43.2} \\
+        \textbf{Ours} & RGB-D & \textbf{78.1} &  \textbf{86.2} & \textbf{78.4} & \underline{80.0} \\
         \bottomrule
     \end{tabular}
 \end{table}

@@ -17,27 +17,17 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated field_info (elt_size=4) to 23900 items from 5000.
+Reallocated field_info (elt_size=4) to 20120 items from 5000.
 Database file #1: main-blx.bib
 Database file #2: reference.bib
-Warning--string name "aaai" is undefined
---line 12 of file reference.bib
 Warning--string name "iclr" is undefined
 --line 25 of file reference.bib
 Warning--string name "cvprw" is undefined
 --line 95 of file reference.bib
-Warning--string name "bmvc" is undefined
---line 193 of file reference.bib
-Warning--string name "ral" is undefined
---line 200 of file reference.bib
 Warning--string name "neurips" is undefined
 --line 211 of file reference.bib
-Warning--string name "ijcv" is undefined
---line 219 of file reference.bib
 Warning--string name "tpami" is undefined
 --line 315 of file reference.bib
-Warning--string name "neurips" is undefined
---line 341 of file reference.bib
 Warning--string name "neurips" is undefined
 --line 368 of file reference.bib
 Warning--string name "jmlr" is undefined
@@ -48,8 +38,6 @@ Warning--string name "rss" is undefined
 --line 482 of file reference.bib
 Warning--string name "iclr" is undefined
 --line 554 of file reference.bib
-Warning--string name "ral" is undefined
---line 598 of file reference.bib
 Warning--string name "rss" is undefined
 --line 624 of file reference.bib
 Warning--string name "tvcg" is undefined
@@ -58,16 +46,10 @@ Warning--string name "corl" is undefined
 --line 727 of file reference.bib
 Warning--string name "neurips" is undefined
 --line 753 of file reference.bib
-Warning--string name "tpami" is undefined
---line 839 of file reference.bib
 Warning--string name "corl" is undefined
 --line 891 of file reference.bib
-Warning--string name "tpami" is undefined
---line 914 of file reference.bib
 Warning--string name "nips" is undefined
 --line 934 of file reference.bib
-Warning--string name "nips" is undefined
---line 1000 of file reference.bib
 Warning--string name "tmlr" is undefined
 --line 1011 of file reference.bib
 Warning--string name "cvprw" is undefined
@@ -77,45 +59,45 @@ Warning--string name "nips" is undefined
 Biblatex version: 3.21
 Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
-You've used 135 entries,
+You've used 108 entries,
             6402 wiz_defined-function locations,
-            1818 strings with 36791 characters,
-and the built_in function-call counts, 1639766 in all, are:
-= -- 148650
-> -- 15689
-< -- 2455
-+ -- 61104
-- -- 6502
-* -- 111898
-:= -- 216399
+            1709 strings with 32001 characters,
+and the built_in function-call counts, 1347415 in all, are:
+= -- 122719
+> -- 12616
+< -- 1973
++ -- 50183
+- -- 5270
+* -- 92327
+:= -- 178308
 add.period$ -- 0
-call.type$ -- 135
-change.case$ -- 1119
-chr.to.int$ -- 54
-cite$ -- 268
-duplicate$ -- 188404
-empty$ -- 129883
-format.name$ -- 12957
-if$ -- 310213
+call.type$ -- 108
+change.case$ -- 882
+chr.to.int$ -- 53
+cite$ -- 214
+duplicate$ -- 153955
+empty$ -- 106671
+format.name$ -- 10505
+if$ -- 254733
 int.to.chr$ -- 0
-int.to.str$ -- 332
+int.to.str$ -- 258
 missing$ -- 0
-newline$ -- 6252
-num.names$ -- 5437
-pop$ -- 57225
+newline$ -- 5094
+num.names$ -- 4311
+pop$ -- 46054
 preamble$ -- 1
-purify$ -- 2756
+purify$ -- 2223
 quote$ -- 0
-skip$ -- 22381
+skip$ -- 17900
 stack$ -- 0
-substring$ -- 275036
-swap$ -- 22366
-text.length$ -- 3045
-text.prefix$ -- 2
+substring$ -- 228464
+swap$ -- 18088
+text.length$ -- 2473
+text.prefix$ -- 1
 top$ -- 1
-type$ -- 4578
+type$ -- 3660
 warning$ -- 0
-while$ -- 28506
+while$ -- 23383
 width$ -- 0
-write$ -- 6118
-(There were 27 warnings)
+write$ -- 4987
+(There were 18 warnings)

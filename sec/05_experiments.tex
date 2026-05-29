@@ -8,81 +8,247 @@ For geometric correspondence extraction, we follow prior single-reference pipeli
 Following~\cite{Liu_2025_CVPR,che2026cog}, the network is trained on the standard MegaPose synthetic dataset~\cite{labbe2023megapose} for the BOP unseen object pose estimation track~\cite{hodan2024bop}. 
 This dataset contains about 2M images of about 50K objects from GSO~\cite{downs2022google} and ShapeNet~\cite{chang2015shapenet}. 
 We train the network for 440K steps with a batch size of 8 on RTX 4090 GPUs. Optimization is performed with Adam~\cite{KingmaB_adam_iclr15} and cosine annealing~\cite{loshchilov-ICLR17SGDR}, using a base learning rate of $10^{-4}$. 
-Unless otherwise specified, the number of CVSI blocks is set to $L=3$, the number of attention heads is set to $H=8$, and the loss weights are fixed to $\lambda_{\text{racc}}=1$ and $\lambda_{\text{tsp}}=1$. In the coarse stage, we sample $N_c=196$ points and generate 300 pose hypotheses. In the fine stage, we increase the number of sampled points to $N_f=2048$.
+Unless otherwise specified, the number of CVSI blocks is set to $L=3$, the number of attention heads is set to $H=8$, and the loss weights are fixed to $\lambda_{\text{RAGC}}=1$ and $\lambda_{\text{ISP}}=1$. In the coarse stage, we sample $N_c=196$ points and generate 300 pose hypotheses. In the fine stage, we increase the number of sampled points to $N_f=2048$.
 
 \textbf{Datasets.} 
-We conduct experiments on six benchmark datasets: LM-O~\cite{brachmann2014learning}, TUD-L~\cite{hodan2018bop}, YCB-V~\cite{posecnn}, Real275~\cite{wang2019normalized}, Toyota-Light~\cite{hodan2018bop}, and LINEMOD~\cite{hinterstoisser2012model}. 
+We conduct experiments on six benchmark datasets: LM-O~\cite{brachmann2014learning}, TUD-L~\cite{hodan2018bop}, YCB-V~\cite{posecnn}, Real275~\cite{wang2019nocs}, Toyota-Light~\cite{hodan2018bop}, and LINEMOD~\cite{hinterstoisser2012model}. 
 Among them, LM-O, TUD-L, and YCB-V are used to evaluate pose estimation under the predefined reference-query view-pair protocol following~\cite{Liu_2025_CVPR}. 
-LM-O consists of 200 test images from a cluttered scene, where eight objects with occlusion are provided for evaluation. TUD-L contains three moving objects with mild occlusion and diverse lighting conditions. YCB-V is more challenging due to severe occlusion and sensor noise, and contains 900 test images from 12 scenes involving 21 objects.
+For these three datasets, object masks are obtained by SAM~\cite{kirillov2023segment}, and thus contain realistic segmentation noise. 
+LM-O consists of 200 test images from a cluttered scene, where eight objects with occlusion are provided for evaluation. 
+TUD-L contains three moving objects with mild occlusion and diverse lighting conditions. 
+YCB-V is more challenging due to severe occlusion and sensor noise, and contains 900 test images from 12 scenes involving 21 objects.
 We further evaluate on Real275 and Toyota-Light under the protocol of Oryon~\cite{corsetti2024oryon}, where each test set provides 2,000 reference-query pairs. 
+For these two datasets, ground-truth object masks are used. 
 Real275 contains 18 objects from six categories in diverse indoor environments, such as tabletops and floor scenes, with substantial viewpoint variation. 
 Toyota-Light contains 21 objects captured under challenging illumination conditions across different scenes. 
-To further assess generalization to the reference view, we additionally evaluate single-reference pose estimation and full-sequence tracking on YCB-V by using only the first frame as the reference, following~\cite{foundationposewen2024,one2any2025}. 
+To further assess generalization to the reference view, we additionally evaluate single-reference pose estimation on YCB-V by using only the first frame as the reference, following~\cite{foundationposewen2024,one2any2025}. 
 We also report results on LINEMOD~\cite{hinterstoisser2012model} under the same single-reference protocol to evaluate robustness under large viewpoint changes. 
 LINEMOD consists of 13 sequences, each containing about 1.2K images with ground-truth poses for a single object under clutter and mild occlusion. 
-% For a more challenging occlusion setting, we further report results on the occluded subset of YCB-V.
 
 \textbf{Evaluation Metrics.} 
-For LM-O, TUD-L, and YCB-V, we follow the BOP evaluation protocol and report Average Recall (AR) over three standard BOP pose metrics: Visible Surface Discrepancy (VSD), Maximum Symmetry-Aware Surface Distance (MSSD), and Maximum Symmetry-Aware Projection Distance (MSPD)~\cite{hodan2018bop}. For the large-view-variation evaluation on LINEMOD, we report ADD-0.1d, namely the recall of predictions whose ADD error is below $0.1d$, where $d$ denotes the object diameter, following~\cite{foundationposewen2024,one2any2025}. 
-
-For Real275 and Toyota-Light, we report both AR and ADD(-S), following the evaluation protocol in~\cite{corsetti2024oryon,one2any2025}. Here, ADD is used for asymmetric objects, while ADD-S is used for symmetric ones. On occluded YCB-V and the single-reference YCB-V setting, we use ADD AUC and ADD-S AUC, i.e., the area under the accuracy-threshold curves of ADD and ADD-S, respectively, following~\cite{foundationposewen2024,one2any2025}. Unless otherwise stated, higher values indicate better performance for all reported metrics.
+For LM-O, TUD-L, and YCB-V under the predefined reference-query view-pair protocol, we follow the BOP evaluation protocol and report Average Recall (AR) over the three standard BOP pose metrics, namely Visible Surface Discrepancy (VSD), Maximum Symmetry-Aware Surface Distance (MSSD), and Maximum Symmetry-Aware Projection Distance (MSPD)~\cite{hodan2018bop}. 
+For Real275, Toyota-Light, and the large-view-variation evaluation on LINEMOD, we report ADD(-S) at $0.1d$, where the ADD metric measures whether the average deviation of the transformed model points is below $10\%$ of the object diameter $d$. 
+For symmetric objects, ADD-S is used instead, where the error is defined as the average distance to the closest model point~\cite{hinterstoisser2012model,hodavn2016evaluation}. 
+For single-reference pose estimation on YCB-V, we report AUC of ADD and AUC of ADD-S, computed as the area under curve (AUC) for ADD and ADD-S metrics, from PoseCNN~\cite{posecnn}. 
+Unless otherwise stated, higher values indicate better performance for all reported metrics.
 
 \subsection{Comparison with State-of-the-Art Methods}
-\textbf{Comparison under the Predefined View Pair Protocol.} 
+Since COG~\cite{che2026cog} does not provide the checkpoint of its best-performing model, we compare with this method only in Table~\ref{tab:sota_1}, using the results reported in the original paper.
 
-\input{tables/robi_ensenso_results}
+\textbf{Comparison under the Predefined View Pair Protocol.} Table~\ref{tab:sota_1} compares all methods under the same reference-query view pairs following UNOPose~\cite{Liu_2025_CVPR}. 
+For fairness, all methods use the same SAM-generated object masks~\cite{kirillov2023segment}. 
+Model-based methods that take CAD models as input remain highly competitive under this protocol. 
+For example, Koenig-PPF~\cite{konig2020hybrid} achieves 75.1\% AR. 
+Our method still surpasses it with 76.5\% AR, despite using only a single reference image instead of an object model. 
+This result is important because it shows that the proposed single-reference formulation can even outperform strong CAD-based baselines under the same evaluation setting. 
+Among classical descriptor-based image-reference methods, FPFH+RANSAC~\cite{rusu2009fast}, FPFH+MAC~\cite{zhang20233d}, PPF~\cite{drost2010model}, and PPF\_3D\_ICP~\cite{drost2010model} perform substantially worse. 
+The best result in this group is obtained by PPF\_3D\_ICP~\cite{drost2010model} with 46.9\% AR. 
+This gap indicates that hand-crafted geometric descriptors remain sensitive to heavy occlusion, noisy masks, and large cross-view variation. 
+Learned geometric registration methods, including FCGF+RANSAC~\cite{choy2019fcgf}, FCGF+MAC~\cite{zhang20233d}, and GeDi~\cite{poiesi2022gedi}, improve the results but still lag behind the strongest single-reference pipelines. 
+UTOPIC~\cite{chen2022utopic}, although built on GeoTransformer, performs poorly in this setting because it relies only on point cloud data. 
+This suggests that for object-level partial registration, geometric information alone is insufficient without further integration of RGB cues under noisy masks and large appearance changes. 
+FreeZe~\cite{caraffa2024freeze} follows a different route. 
+It is a training-free method that combines vision and geometric foundation models, but it still relies on CAD renderings.
 
-\input{tables/robi_realsense_results}
+In contrast, recent correspondence-based methods, including SAM-6D~\cite{lin2023sam6d}, SinRef-6D~\cite{liu2026scalable}, UNOPose~\cite{Liu_2025_CVPR}, and COG~\cite{che2026cog}, achieve much stronger results with the same reference input. 
+Among them, COG~\cite{che2026cog} further improves pose estimation by casting correspondence estimation as an optimal transport (OT) problem. 
+Compared with UNOPose~\cite{Liu_2025_CVPR}, it improves the results on LM-O and TUD-L. 
+However, its performance drops noticeably on YCB-V, which contains a larger number of objects and more severe ambiguity. 
+SinRef-6D~\cite{liu2026scalable}, although equipped with state space models (SSM), also performs poorly in this setting with noisy SAM masks. 
+In contrast, our method improves correspondence-based pose estimation directly at the feature level through cross-view semantic interaction. 
+This design yields consistent gains on all three datasets. 
+The gain is relatively limited on LM-O, where severe occlusion makes correspondence estimation difficult for all correspondence-based methods. 
+The improvement becomes larger on TUD-L, which contains dynamic scenes with moderate occlusion. 
+The most significant gain appears on YCB-V, where our method reaches 86.7\% AR, compared with 83.1\% for UNOPose and 80.5\% for COG. 
+Since YCB-V contains 21 objects and exhibits severe occlusion and sensor noise, this result further validates the effectiveness and generalization capability of our method.
 
-\textbf{Comparison under the One Reference Per Category Setting.} 
+\textbf{Runtime Analysis}. Evaluated on a single RTX 3090 GPU, our pipeline runs at 3.70s for one image, including 2.68s for segmentation and 1.02s for pose estimation (Tab. 1 - 2).
+\input{tables/result_lmo_tudl_ycbv}
 
-\input{tables/trobi_results}
+\input{tables/result_real275_toyl}
 
-\textbf{Overlapping Prediction.} 
+Table~\ref{tab:sota_2} reports the results on Real275 and Toyota-Light under the Oryon~\cite{corsetti2024oryon} protocol with ground-truth masks. 
+Our method almost uniformly surpasses all RGB and RGB-D baselines across the reported metrics. 
+The gap between RGB-only and RGB-D methods is particularly clear. 
+PoseDiffusion~\cite{wang2023posediffusion}, RelPose++~\cite{lin2023relpose++}, and LatentFusion~\cite{park2020latentfusion} are consistently much weaker than the stronger RGB-D methods, which indicates that depth information is essential for accurate pose estimation. 
+Among the RGB-D methods, correspondence based pipelines, e.g., UNOPose~\cite{Liu_2025_CVPR} and SinRef-6D~\cite{liu2026scalable}, substantially outperform earlier baselines. 
+Oryon~\cite{corsetti2024oryon} and its improved version Horyon~\cite{Horyon}, as well as ConceptPose~\cite{kuang2025conceptpose}, improve semantic generalization through language-conditioned localization and matching. 
+However, their performance remains sensitive to prompt ambiguity, segmentation masks, and local depth distortion. 
+One2Any~\cite{one2any2025} and CoordAR~\cite{zuo2026coordar} avoid explicit matching by predicting dense coordinates in a reference defined space. 
+However, local coordinate errors can be directly propagated to the closed form pose solver. 
+Any6D~\cite{lee2025any6d} follows a generative and render compare route, which depends on intermediate object reconstruction and metric scale recovery. 
+In contrast, our method improves correspondence estimation directly at the feature level through cross-view semantic interaction. 
+The learned features are therefore more discriminative for correspondence estimation and lead to more accurate and robust pose prediction. 
+Quantitatively, our method achieves the best AR on both Real275 and Toyota-Light, and also the best ADD(-S) on Real275. 
+Compared with UNOPose, our method improves AR from 77.9\% to 78.1\% and ADD(-S) from 84.4\% to 86.2\% on Real275. 
+The gain becomes larger on Toyota-Light, where our method improves AR from 74.9\% to 78.4\% and ADD(-S) from 73.2\% to 80.0\%. 
+This result shows that our method is also robust under challenging illumination changes. 
 
-\input{tables/xyzibd_bop_results}
+\textbf{Comparison under the One-Reference Per Object Setting.} To evaluate the robustness of our method to the reference view, we further fix one reference image for each object and test under a stricter single-reference protocol on YCB-V~\cite{posecnn} and LINEMOD~\cite{hinterstoisser2012model}. 
+Table~\ref{tab:sota_3} reports the YCB-V results under this setting. 
+Among the multi-view methods, FoundationPose~\cite{foundationposewen2024} achieves the best results. 
+However, it relies on high-quality CAD models to generate reference views. 
+When reduced to only one reference view, its performance drops substantially from 97.4\% to 90.4\% in AUC of ADD-S and from 91.5\% to 76.1\% in AUC of ADD. 
+In contrast, our method uses only a single reference image and still achieves 95.7\% AUC of ADD-S and 88.1\% AUC of ADD. 
+This result is already comparable to the multi-view version of FoundationPose, while removing the dependence on CAD models and reducing the deployment cost in real environments. 
+Compared with the previous strongest single-reference baselines, the overall trend is consistent with the results in the previous tables. 
+Representative one-view baselines such as UNOPose~\cite{Liu_2025_CVPR} and One2Any~\cite{one2any2025} remain strong, whereas Oryon~\cite{corsetti2024oryon} and NOPE~\cite{nguyen2024nope} lag far behind. 
+Among the single-reference methods, our method achieves the best AUC of ADD and the second-best AUC of ADD-S. 
+In particular, our AUC of ADD exceeds the second-best One2Any~\cite{one2any2025} by 3.7\%. 
+These results further show that the proposed cross-view semantic interaction leads to more accurate and robust pose estimation under a highly constrained single-reference setting. 
+\input{tables/result_ycbv_first_view}
 
-\textbf{Pose Tracking Performance.} 
+\input{tables/result_lm_first_view}
+
+Table~\ref{tab:sota_4} reports the pose estimation results on LINEMOD~\cite{hinterstoisser2012model}, which contains substantial viewpoint changes. 
+We compare both multi-reference and single-reference methods. 
+Among the multi-reference methods, OnePose~\cite{sun2022onepose} and OnePose++~\cite{he2022onepose++} rely on multi-view reconstruction of the object model. 
+They require a large number of reference views and are also limited by reconstruction quality, resulting in 63.6\% and 76.9\%, respectively, which are both lower than the 83.6\% achieved by LatentFusion~\cite{park2020latentfusion}. 
+FS6D~\cite{he2022fs6d} with ICP achieves the best performance of 91.5\%. 
+However, it uses 16 reference views, which limits its practical deployment. 
+Among the single-reference methods, FoundationPose~\cite{foundationposewen2024}, when restricted to a single CAD-based reference, drops to 48.3\%. 
+This result shows that the single-reference setting becomes much more challenging under large viewpoint changes. 
+One2Any~\cite{one2any2025} and Oryon~\cite{corsetti2024oryon} also suffer from substantial performance degradation in this setting, reaching only 52.6\% and 9.8\%, respectively. 
+In contrast, our method shows much stronger robustness. 
+It achieves the best overall performance among all single-reference methods, with 77.4\%. 
+It exceeds the second-best CoordAR~\cite{zuo2026coordar} by 2.4\% and outperforms UNOPose~\cite{Liu_2025_CVPR} by 7.7\%. 
+These results show that introducing a cross-view semantic prior can effectively improve pose estimation performance under large viewpoint variation. 
+
+\textbf{Comparison under Our Predefined Challenging View Pair Protocol.} 
+\input{tables/result_our_tudl_ycbv}
+To further evaluate the robustness of our method under challenging view pairs, we conduct additional experiments on TUD-L and YCB-V using our predefined protocol. 
+This protocol explicitly includes large viewpoint changes and noisy object masks. 
+As shown in Table~\ref{tab:sota_our_tudl_ycbv}, the advantage of our method becomes even more pronounced in this setting. 
+Our method achieves 67.0\% AR on TUD-L~\cite{hodan2018bop} and 64.2\% AR on YCB-V~\cite{posecnn}, yielding an overall AR of 65.6\%. 
+This result exceeds the second-best UNOPose~\cite{Liu_2025_CVPR} by 11.1\% on TUD-L, 5.7\% on YCB-V, and 8.4\% on the overall AR. 
+This margin is more pronounced than that under the original UNOPose~\cite{Liu_2025_CVPR} view pair protocol, which restricts the relative rotation between paired views to within 50 degrees. 
+The gain over CoordAR~\cite{zuo2026coordar} and SinRef-6D~\cite{liu2026scalable} is even larger. 
+We attribute this improvement to the proposed cross-view semantic interaction, which effectively captures appearance, boundary, and spatial structure correlations across views. 
+These cues provide stronger guidance for point cloud matching when overlap is limited and mask noise is present. 
+
+\subsection{Qualitative Results Analysis}
+\label{Qualitative}
+We present extensive qualitative results, including pose estimation visual comparisons on each dataset, results under the challenging view pair protocol, and visualizations of cross-view interaction, to better analyze and demonstrate the superiority of our method.
+
+\textbf{Qualitative Results on Six Datasets.}
+Figs.~\ref{fig:comparison_lmo_ycbv_tudl} and~\ref{fig:comparison_real275_tyol} show the qualitative results on the six evaluated datasets. 
+These datasets cover diverse challenges, including heavy occlusion, illumination variation, textureless objects, and geometric ambiguity. 
+Compared with UNOPose~\cite{Liu_2025_CVPR} and SinRef-6D~\cite{liu2026scalable}, our method shows superior performance in most scenes. 
+In Fig.~\ref{fig:comparison_lmo_ycbv_tudl}, following the BOP evaluation setting, we visualize the full scene results. 
+Our method shows clear advantages under severe occlusion, locally similar distractor objects, and illumination changes. 
+Fig.~\ref{fig:comparison_real275_tyol} further presents object-level qualitative results, which verify the generalization ability of our method across different objects and datasets. 
+These qualitative results clearly show that our method achieves more accurate and more robust pose estimation for unseen objects.
+\input{figs/vis_lmo_ycbv_tudl}
+\input{figs/vis_real275_tyol}
+
+\textbf{Qualitative Results under the Challenging View Pair Protocol.}
+To further demonstrate the robustness of our method, Fig.~\ref{fig:vis_challenge} shows pose estimation results under the challenging view pair protocol across different datasets.
+This protocol includes both large viewpoint changes and cluttered observations with heavy mask noise.
+As shown in Fig.~\ref{fig:vis_challenge}(a), our method still achieves clearly better results than UNOPose~\cite{Liu_2025_CVPR} and SinRef-6D~\cite{liu2026scalable} when the viewpoint change is large.
+The projected contours of our predictions are nearly aligned with the ground truth in most cases.
+This advantage comes from the cross-view semantic prior, which guides the model to focus on overlapping regions across the two views.
+Such guidance is particularly important when the overlap between the two point clouds is limited.
+Fig.~\ref{fig:vis_challenge}(b) further highlights the case of heavy mask noise, as indicated by the red boxes.
+In these cases, two objects with highly similar geometry, both having cylindrical shapes, appear in the same scene and also share a similar blue appearance, making the correspondence estimation highly ambiguous.
+Under this condition, geometry guided decoding alone is not sufficient to distinguish the correct point features.
+Our token-level cross-view interaction instead integrates denser appearance and spatial structure cues before geometric decoding, forming joint semantic and geometric guidance.
+The qualitative results support this observation.
+UNOPose and SinRef-6D collapse under such severe ambiguity, whereas our method still maintains accurate pose estimation.
+\input{figs/vis_challenge}
+
+\textbf{Visualization of Cross-View Interaction.}
+As shown in Fig.~\ref{fig:vis_attention_map}, we visualize the attention maps of cross-view interaction to better analyze its mechanism.
+We take the cat example in the third row for discussion.
+Given a query token, different attention heads exhibit diverse yet complementary cross-view response patterns.
+Some heads respond more strongly to semantically relevant object parts.
+Some heads emphasize object contours, shape structure, or broader contextual regions.
+This observation shows that cross-view interaction does not simply fuse the query and reference features.
+Instead, it decomposes cross-view semantic understanding into multiple complementary semantic subspaces.
+These responses are all important for subsequent point cloud matching.
+Semantic responses help localize potentially overlapping regions.
+Contour and structural responses help suppress incorrect correspondences caused by repeated textures and locally similar regions.
+Contextual responses help suppress interference from background and non-overlapping regions.
+Together, these strong cross-view semantic cues enhance the discriminability of point cloud features and lead to more accurate point cloud matching.
+This in turn enables our method to achieve robust pose estimation across different scenes.
+
+\input{figs/vis_attention_map}
 
 \subsection{Ablation Studies}
 \label{ablation}
+\textbf{Impact of Backbone Networks.}
+We first conduct ablation experiments on different backbone networks to better analyze the actual contribution of our components.
+As shown in Table~\ref{tab:ablation_main}, replacing DINOv2~\cite{oquab2023dinov2} with DINOv3~\cite{simeoni2025dinov3} yields a modest gain, improving AR$_{\text{BOP}}$ from 83.1\% (A0) to 84.2\% (B0).
+This improvement can be attributed to the stronger high-level semantic representation of DINOv3, which benefits from more efficient training strategies and larger scale training data.
+However, we find that our components can almost eliminate this backbone gap.
+After introducing all the proposed components, the performance becomes 86.0\% for A1 and 86.2\% for B3.
+This result shows that our design reduces the dependence on the backbone network and directly verifies the effectiveness of the proposed method.
+Since DINOv3 uses a patch size of 16 whereas DINOv2 uses 14, it is also computationally lighter.
+We therefore choose DINOv3 as the default backbone in the remaining experiments.
 
-\textbf{Effect of Cross-View Semantic Interaction.} 
+\textbf{Effectiveness of Cross-View Semantic Interaction.} 
+Table~\ref{tab:ablation_main} further studies the individual and synergistic effects of cross-view semantic interaction (CVSI).
+When only CVSI is introduced, the pose estimation performance improves from 84.2\% to 85.7\% in AR$_{\text{BOP}}$ (B1 vs. B0).
+This gain shows that CVSI effectively injects dense semantic information, such as appearance similarity and spatial structure, into the query and reference point features.
+As a result, the correspondence estimation process is better guided before geometric decoding.
+When CVSI is further combined with the reference-anchored geometric consistency (RAGC) loss, the performance increases from 85.7\% to 86.2\% (B3 vs. B1).
+This improvement indicates that RAGC further enhances the 3D consistency of point features in point cloud space.
+Together, CVSI and RAGC strengthen both the semantic and geometric content of the point features, thereby improving their discriminability.
+We further observe that sharing the cross-attention weights between the query and reference branches brings an additional gain from 86.2\% to 86.7\% (B4 vs. B3).
+We attribute this effect to a more consistent interaction pattern across the two branches, which is beneficial for learning feature representations with stronger consistency.
+This design also reduces the number of network parameters.
+We therefore adopt shared cross-attention weights as the default setting.
+\input{tables/ablation_main}
 
-\input{tables/sat_ablation}
+\textbf{Effectiveness of Reference-Anchored Geometric Consistency Loss.} 
+Although geometric transformer~\cite{qin2023geotransformer} adjusts attention weights through geometry-aware encoding, it does not explicitly impose consistency constraints on the decoded point features.
+We therefore further investigate the effectiveness of this consistency supervision.
+As shown in Table~\ref{tab:ablation_main}, adding only the RAGC loss improves AR$_{\text{BOP}}$ from 84.2\% to 84.7\% (B2 vs. B0), which directly verifies the effectiveness of the proposed RAGC loss.
+Moreover, this loss can be naturally combined with CVSI to improve the discriminability of point features from both semantic and geometric aspects.
+This combination further raises the performance from 85.7\% to 86.2\% (B3 vs. B1).
+It is also worth noting that this loss is used only during training and introduces no additional computation during inference.
 
-\input{figs/7_sat}
+\textbf{Effectiveness of Intra-view Structure Preservation Loss.}
+As discussed in Sec.~\ref{Qualitative}, CVSI also captures object structure and contextual information across views.
+It is therefore necessary to prevent this interaction from distorting the original intra-view semantic feature distribution.
+For this reason, we introduce the Intra-view Structure Preservation (ISP) loss.
+As shown in Table~\ref{tab:ablation_main}, removing ISP decreases AR$_{\text{BOP}}$ from 86.2\% to 85.7\% (B3 vs. B5).
+This result shows that ISP effectively preserves the intra-view spatial structure, which is also important for subsequent point cloud matching.
+It further confirms that ISP is an important auxiliary loss for CVSI to achieve its full performance.
+In addition, ISP is used only during training and does not increase the computation cost during inference.
 
-\textbf{Effect of Structure-Preserving Regularization.}
+\textbf{Number of Cross-View Semantic Interaction Layers.}
+Table~\ref{tab:number_CVSI} shows the effect of the number of CVSI layers on pose estimation performance.
+As the number of layers increases from 0 to 3, AR$_{\text{BOP}}$ gradually improves from 84.7\% to 86.2\%.
+This trend shows that stacking more CVSI layers progressively enhances the semantic representation ability of point features.
+When such semantic features are combined with geometric features, the resulting point features become more discriminative.
+This in turn improves correspondence estimation and pose estimation performance.
+To balance efficiency and accuracy, we choose $L=3$ as the default setting.
+\input{tables/number_CVSI}
 
-\input{figs/8_kpt_ssp}
-
-\input{tables/ssp_ablation}
-
-\textbf{Effect of Reference-Anchored Semantic Grounding.} 
-
-\input{tables/num_point_ablation}
-
-\textbf{Ablation on Cross Attention Blocks.}
-
-\input{tables/pose_estimation_method_ablation}
-
-\textbf{Ablation on Reference-Anchored Semantic Grounding.}
-\input{tables/gfcrm_effectiveness_ablation}
-
-\input{figs/9_gfcrm_pointcloud}
-
-\textbf{Ablation on Segmentation.}
-\input{tables/gfcrm_components_ablation}
+\textbf{Number of Geometric Decoder Layers.}
+We further study the effect of the number of geometric decoder layers to verify its complementary role with the proposed semantic prior.
+As shown in Table~\ref{tab:number_Geotrans}, when the number of GeoTransformer layers increases from 1 to 3, AR$_{\text{BOP}}$ improves from 84.6\% to 86.7\% (C0, D0, and E1).
+This result shows that geometric decoding is important, and that point features should jointly fuse semantic and geometric information.
+\textbf{Can performance continue to improve by only strengthening geometric decoding without introducing semantic priors?}
+We further test this setting by removing the cross-view semantic prior and only increasing the depth of the geometric decoder.
+As shown by E0-G0 in Table~\ref{tab:number_Geotrans}, when the number of layers increases from 3 to 5, the performance improves only marginally, from 84.2\% to 84.6\%, while the runtime rises substantially from 0.686\,s to 0.777\,s.
+Moreover, even with the cross-view semantic prior, simply increasing the number of geometric decoder layers is still not optimal.
+As shown by E1-G1, the performance instead drops slightly from 86.7\% to 86.5\%.
+This observation indicates that point features must maintain a proper balance between semantic and geometric information.
+Overly strong geometric decoding can weaken the contribution of semantic features and reduce the final discriminability of point features.
+These results directly support our motivation and further verify the necessity of introducing the cross-view semantic prior.
+In addition, comparing E0 and E1 shows that our method introduces only 0.025\,s of extra latency while achieving a favorable balance between accuracy and efficiency.
+\input{tables/number_Geotrans}
 
 \textbf{Ablation on Reference Rotation Distance.}
-\input{tables/num_gca_ablation}
+To further study the performance gain of our method under different viewpoint changes, we randomly select reference views with relative rotations from 0 to 90 degrees for each query object on YCB-V and divide the results into nine groups.
+As shown in Fig.~\ref{fig:ablation_rotation_distance}, our method consistently improves the performance across different rotation ranges, and the overall AR increases from 77.4\% to 80.4\%.
+It is worth noting that the gain becomes more pronounced when the rotation angle increases to 70--90 degrees.
+For example, the improvement reaches 6.8\% at both 70 degrees and 80 degrees.
+These results verify the robustness of our method under large viewpoint changes and further support the necessity of introducing the cross-view semantic prior.
 
-\textbf{Ablation on Random Reference View Selection.} 
+\input{figs/ablation_rotation_distance}
 
-\input{figs/10_ablation_gfcrm}
-
-\input{tables/runtime_analysis}
 \subsection{Failure cases}
 
 \subsection{Limitations}

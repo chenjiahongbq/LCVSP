@@ -1,0 +1,19 @@
+\begin{table}[ht]
+	\centering
+    \refstepcounter{table}
+    \begin{justify}
+    \small Table \Roman{table}: Pose estimation performance under different numbers of cross-view semantic interaction layers. The study is built upon B3 in Table~\ref{tab:ablation_main}.
+    \end{justify}
+    \label{tab:number_CVSI}
+    \setlength{\tabcolsep}{6.5pt}
+    \begin{tabular}{@{}ccccc@{}}
+    \toprule
+    Number of $L$ & VSD & MSSD & MSPD & AR$_{\text{BOP}}$ \\
+    \midrule
+    0 & 83.0 & 89.0 & 82.2 & 84.7 \\
+    1 & 82.8 & 90.2 & 84.0 & 85.7 \\
+    2 & 83.1 & 90.2 & 84.0 & 85.8 \\
+    3 & \textbf{83.5} & \textbf{90.7} & \textbf{84.5} & \textbf{86.2} \\
+    \bottomrule
+	\end{tabular}
+\end{table}

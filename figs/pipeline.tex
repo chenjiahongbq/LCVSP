@@ -1,0 +1,14 @@
+\begin{figure*}[t]
+  \centering
+  \refstepcounter{figure}
+  \includegraphics[width=\linewidth]{Figures/pipeline.pdf}
+  \label{fig:pipeline}
+  \vspace{-13pt}
+  \begin{justify}
+    \small \textbf{Fig. 2: Overview of the proposed pipeline.} Given query and reference RGB-D observations after mask filtering, denoted by $[I^{q}\,|\,D^{q}]$ and $[I^{r}\,|\,D^{r}]$, we first extract image tokens $X^{q}$ and $X^{r}$ with a VFM~\cite{oquab2023dinov2,simeoni2025dinov3}. 
+    The sampled point clouds are then transformed into a global reference frame (GRF)~\cite{Liu_2025_CVPR} and processed by a geometric encoder~\cite{qin2023geotransformer} to produce geometric features $G^{q}$ and $G^{r}$. Meanwhile, the image tokens exchange cross-view semantic information through $L$ CVSI blocks. 
+    The resulting tokens and geometric features are fused in the geometric transformer to obtain the final point features $F^{q}$ and $F^{r}$. 
+    During training, the point features are further supervised by a reference-anchored geometric loss to enforce spatially consistent representations. 
+    Following~\cite{Liu_2025_CVPR,che2026cog}, the entire pipeline adopts a coarse-to-fine strategy.
+  \end{justify}
+\end{figure*}

@@ -2,20 +2,15 @@
 
 \subsection{Instance-level and Category-level Object Pose Estimation}
 Instance-level 6D object pose estimation has been extensively studied for known rigid objects with available CAD models. 
-Early and classical methods rely on template matching~\cite{hinterstoisser2012model}, local geometric descriptors~\cite{stein1992structural,frome2004recognizing,drost2010model,rusu2009fast}. 
-With the rise of deep learning, instance-level 6D pose estimation has gradually shifted from hand-crafted matching to learned geometric reasoning. 
-Early deep methods directly predicted object poses or discretized viewpoints from image features~\cite{posecnn,kehl2017ssd}, but such direct formulations are often sensitive to appearance variations, occlusion, and pose ambiguity. 
-Subsequent works introduced stronger geometric constraints through keypoint localization and voting, followed by PnP/RANSAC~\cite{lepetit2009ep} pose recovery~\cite{peng2019pvnet,hybridpose,PAMI2022pvnet,wang2022revisiting,wang2023bridging,zi2025high,wang2025deterministic}. 
-To improve robustness to occlusion, dense correspondence methods further predict pixel-wise object coordinates~\cite{li2019cdpn,zakharov2019dpod,shugurov2021dpodv2,Wang_2021_GDRN,su2022zebrapose,liu2025gdrnpp,wang2025hccepose}, dense keypoints~\cite{lian2023checkerpose,xu20246d} and surface embeddings~\cite{haugaard2022surfemb}. 
-RGB-D methods additionally exploit depth and point features to improve robustness in cluttered scenes~\cite{wang2019densefusion,he2020pvn3d,he2021ffb6d}, while iterative refinement methods reduce residual pose errors by repeatedly matching rendered or observed features~\cite{li2018deepim_ECCV,li20deepim_ijcv,iwase2021repose}. 
-Despite these advances, instance-level methods still rely on known objects or accurate CAD models, limiting their deployment to novel objects~\cite{liu2024deep}.
+Early methods rely on template matching~\cite{hinterstoisser2012model} or local geometric descriptors such as FPFH~\cite{rusu2009fast} and PPF~\cite{drost2010model}. 
+With deep learning, later methods learn pose related representations through direct pose prediction~\cite{posecnn}, keypoint voting~\cite{hybridpose,PAMI2022pvnet}, dense correspondence prediction~\cite{li2019cdpn,lian2023checkerpose,liu2025gdrnpp,Wang_2021_GDRN}, RGB-D feature fusion~\cite{wang2019densefusion,he2020pvn3d,he2021ffb6d}, or iterative refinement~\cite{li2018deepim_ECCV,iwase2021repose}. 
+Although these methods achieve strong accuracy for known objects, their dependence on object models or instance specific supervision limits their deployment to novel objects~\cite{liu2024deep,thalhammer2024challenges}.
 
-To improve generalization beyond specific instances, category-level pose estimation aims to estimate the pose and size of unseen instances within known object categories~\cite{liu2024deep}. 
-A common strategy is to introduce a canonical object representation, such as normalized object coordinates~\cite{wang2019nocs,wang2019normalized} or category-level shape priors~\cite{Tian_ECCV20_DeformNet,Chen_CVPR20_CASS}, and then align observations to this shared representation. 
-Subsequent works improve shape adaptation and prior deformation~\cite{Chen_CVPR21_FSNet,chen_ICCV21_sgpa,lin2022category}, pose consistency learning~\cite{Lin_ICCV21_DualPoseNet}, SE(3)-equivariant representation learning~\cite{li_NeurIPS21_equipose}, and iterative reconstruction-based reasoning~\cite{deng2022icaps}. 
-Recent methods further strengthen category-level pose estimation through point-wise voting~\cite{di2022gpv}, symmetry-aware shape deformation~\cite{zhang2022ssp}, Laplacian mixture shape modeling~\cite{zhang2024lapose}, and SE(3)-consistent dual-stream feature fusion~\cite{secondpose_cvpr24,chen2024secondpose}. 
-More recent efforts focus on eliminating intra-class variation~\cite{huang2025givepose}, enhancing global context~\cite{li2025gce}, improving causal robustness via knowledge distillation~\cite{lin2025cleanpose}, and improving correspondence-based pose estimation through pose-invariant feature learning and outlier-aware fitting~\cite{ren2025rethinking}. 
-However, they still depend on category-level supervision and predefined object categories.
+Category-level pose estimation relaxes this dependence by estimating the pose and size of unseen instances within predefined categories~\cite{liu2024deep}. 
+A common strategy is to learn a category shared representation, such as normalized object coordinates~\cite{wang2019nocs}, deformable shape priors~\cite{Tian_ECCV20_DeformNet}, or canonical shape spaces~\cite{Chen_CVPR20_CASS}. 
+Subsequent works improve shape adaptation~\cite{Chen_CVPR21_FSNet,chen_ICCV21_sgpa}, pose consistency~\cite{Lin_ICCV21_DualPoseNet}, equivariant representation learning~\cite{li_NeurIPS21_equipose}, and semantic geometry fusion~\cite{secondpose_cvpr24,chen2024secondpose}. 
+Recent studies further address intra class variation~\cite{huang2025givepose}, global context~\cite{li2025gce}, causal robustness~\cite{lin2025cleanpose}, and outlier aware correspondence fitting~\cite{ren2025rethinking}. 
+Nevertheless, category level methods still rely on category supervision and predefined semantic classes, limiting their generalization to objects outside seen categories.
 
 \subsection{Novel Object Pose Estimation}
 Novel object pose estimation aims to recover the 6D pose of arbitrary objects beyond known instances and predefined categories. 
@@ -33,23 +28,28 @@ Gen6D~\cite{liu2022gen6d} assumes several posed reference images and estimates p
 FS6D~\cite{he2022fs6d} studies few-shot pose estimation for novel objects, and FoundationPose~\cite{foundationposewen2024} unifies model-based and model-free pose estimation by using either a CAD model or a small set of reference images. 
 These methods improve generalization to novel objects, but they still typically rely on either CAD models or multiple reference views.
 
-More recent works therefore move toward the more challenging single-reference setting~\cite{nguyen2024nope,fan2023pope,corsetti2024oryon,Horyon,Liu_2025_CVPR,lee2025any6d,one2any2025,che2026cog,kuang2025conceptpose}. 
+More recent works therefore move toward the more challenging single-reference setting~\cite{nguyen2024nope,fan2023pope,corsetti2024oryon,zuo2026coordar,Horyon,Liu_2025_CVPR,lee2025any6d,one2any2025,che2026cog,kuang2025conceptpose,liu2026scalable}. 
 NOPE~\cite{nguyen2024nope} predicts pose-conditioned discriminative embeddings from a single reference image and estimates the query pose by matching its embedding to a set of generated viewpoint embeddings. 
 POPE~\cite{fan2023pope} formulates promptable 6D pose estimation with one reference by combining pre-trained 2D foundation models with hierarchical geometric reasoning.
 Oryon~\cite{corsetti2024oryon} and Horyon~\cite{Horyon} explore open-vocabulary relative pose estimation, where a text prompt identifies the target object across two scenes and visual-language features are used to establish cross-scene matches for 3D registration.
 One2Any~\cite{one2any2025} predicts reference object coordinates from the query observation, converting one-reference pose estimation into alignment in a shared reference coordinate space. 
 UNOPose~\cite{Liu_2025_CVPR} reformulates single-reference pose estimation as point cloud registration with an SE(3)-invariant representation for geometric matching. 
-COG~\cite{che2026cog} further improves this correspondence-based formulation by using confidence-aware optimal transport and VFM semantic priors~\cite{oquab2023dinov2} to obtain robust soft correspondences. 
-Although these methods have achieved promising performance, they still lack explicit cross-view feature interaction before geometric matching. 
-As a result, the model has limited ability to use cross-view semantic relations to enhance the discriminability of point cloud features, which remains problematic under large viewpoint changes and noisy masks. 
-We address this limitation with GC-CVSI, which introduces CVSI before geometric fusion to provide cross-view semantic guidance for subsequent point cloud matching, while RACC further regularizes the fused features with reference-frame coordinate consistency.
+COG~\cite{che2026cog} further improves this correspondence-based formulation by using confidence-aware optimal transport to obtain robust soft correspondences. 
+Although these methods have achieved promising performance, they still lack explicit cross-view semantic interaction before geometric matching. 
+As a result, cross-view semantic priors are not sufficiently exploited to condition point features, making matching vulnerable to geometrically similar distractors under large viewpoint changes and noisy masks. 
+We address this limitation by introducing CVSI before geometric fusion and further coupling the resulting semantic prior with reference-anchored geometric consistency.
 
 \subsection{Point Cloud Registration}
-Point cloud registration is closely related to single-reference unseen object pose estimation, since both require reliable correspondences between two partial 3D observations. 
-Classical methods mainly rely on iterative alignment or hand-crafted geometric cues, such as ICP~\cite{ICP_tpami92,segal2009generalized,rusinkiewicz2001efficient}, FPFH~\cite{rusu2009fast}, and PPF~\cite{drost2010model}. 
-These methods remain competitive in some object-level settings and are still widely used as registration baselines in our experiments.
-Learning-based registration methods improve robustness by learning descriptors, overlap awareness, or geometric consistency reasoning. Representative examples include DCP~\cite{Wang_iccv19_DCP}, PointNetLK~\cite{Aoki_cvpr19_PointNetLK}, PRNet~\cite{Wang_NeurIPS19_PRNet}, DeepVCP~\cite{Lu_ICCV19_DeepVCP}, DGR~\cite{Choy_CVPR20_DGR}, Predator~\cite{huang2021predator}, CoFiNet~\cite{yu2021cofinet}, PointDSC~\cite{Bai_2021_CVPR_PointDSC}, and GeoTransformer~\cite{qin2023geotransformer}. More recent works further study rotation-invariant descriptors~\cite{yu2023rotation}, clique-based consistency~\cite{RIGA_YHQS*24_tpami,zhang20233d}, partial object registration~\cite{lee2021deeppro,dang2022learning}, and object-level matching~\cite{gumeli2023objectmatch}. 
-However, directly applying these methods to single-reference unseen object pose estimation remains difficult, because the input point clouds are often noisy, only partially overlapping, and derived from imperfect masks under large viewpoint changes.
+Point cloud registration is closely related to single-reference unseen object pose estimation, as both recover a rigid transformation from two partially observed 3D point sets through reliable correspondences. 
+Classical methods such as ICP and its variants~\cite{ICP_tpami92,segal2009generalized,rusinkiewicz2001efficient} iteratively optimize closest-point alignment, while FPFH~\cite{rusu2009fast} and PPF~\cite{drost2010model} describe local 3D structures for feature matching or pose voting. 
+Although these geometry-only methods remain useful baselines, they are sensitive to outliers, repetitive structures, and limited overlap.
+Learning-based registration improves correspondence reliability by learning point features and matching confidence. 
+DCP~\cite{Wang_iccv19_DCP} and PointNetLK~\cite{Aoki_cvpr19_PointNetLK} learn feature-based alignment in an end-to-end manner, while DeepVCP~\cite{Lu_ICCV19_DeepVCP} and DGR~\cite{Choy_CVPR20_DGR} introduce learned correspondences or inlier confidence for robust transformation estimation. 
+To handle low-overlap cases, Predator~\cite{huang2021predator} predicts overlap-aware features, CoFiNet~\cite{yu2021cofinet} builds reliable coarse-to-fine correspondences, GeoTransformer~\cite{qin2023geotransformer} encodes transformation-invariant geometric structures, and PointDSC~\cite{Bai_2021_CVPR_PointDSC} rejects outliers through spatial consistency. 
+These works show that robust registration requires not only discriminative local features, but also overlap awareness and correspondence consistency. 
+Unlike standard point cloud registration, single-reference unseen object pose estimation relies on object-centric partial point clouds extracted by masks, with limited scene context. 
+Imperfect masks may introduce structured distractors from nearby objects, which can share similar local geometry with the target and remain competitive under geometry-dominated matching. 
+This motivates cross-view semantic interaction before geometric fusion, allowing dense VFM semantics to enhance the semantic and geometric discriminability of point features.
 
 \subsection{Cross-View Correspondence and Feature Interaction}
 Beyond geometric registration, cross-view correspondence has been explored in image matching~\cite{sun2021loftr}, and ego-exo object understanding~\cite{mur2025omama,pan2025v}. 
