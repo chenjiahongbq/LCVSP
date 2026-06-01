@@ -32,6 +32,7 @@ GRID_COLOR = "#D9DEE7"
 BACKGROUND_COLOR = "#FCFCFD"
 OURS_MEAN_LINE_COLOR = "#5E8C55"
 BASELINE_MEAN_LINE_COLOR = "#C19A2D"
+HIGHLIGHT_TEXT_COLOR = "#C73E1D"
 
 MAIN_BAR_WIDTH = 0.64
 MAIN_BAR_LINEWIDTH = 0.9
@@ -246,14 +247,15 @@ def plot_chart(
     )
 
     for x_pos, ours_value, delta in zip(x, ours_values, deltas):
+        text_color = HIGHLIGHT_TEXT_COLOR if x_pos >= 6 else EDGE_COLOR
         ax.text(
             x_pos,
             ours_value + 0.6,
             f"{delta:+.1f}",
             ha="center",
             va="bottom",
-            fontsize=7.8,
-            color=EDGE_COLOR,
+            fontsize=8.8,
+            color=text_color,
             zorder=6,
         )
 

@@ -352,6 +352,166 @@
     \field{year}{2018}
   \endentry
 
+  \entry{li2019cdpn}{inproceedings}{}{}
+    \name{author}{3}{}{%
+      {{hash=LZ}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Zhigang},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=WG}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Gu},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=JX}{%
+         family={Ji},
+         familyi={J\bibinitperiod},
+         given={Xiangyang},
+         giveni={X\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LZWGJX1}
+    \strng{fullhash}{LZWGJX1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{ICCV}
+    \field{pages}{7678\bibrangedash 7687}
+    \field{title}{{CDPN}: {C}oordinates-{B}ased {D}isentangled {P}ose {N}etwork for {R}eal-{T}ime {RGB}-{B}ased 6-{DoF} {O}bject {P}ose {E}stimation}
+    \field{year}{2019}
+  \endentry
+
+  \entry{hybridpose}{inproceedings}{}{}
+    \name{author}{3}{}{%
+      {{hash=SC}{%
+         family={Song},
+         familyi={S\bibinitperiod},
+         given={Chen},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Song},
+         familyi={S\bibinitperiod},
+         given={Jiaru},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=HQ}{%
+         family={Huang},
+         familyi={H\bibinitperiod},
+         given={Qixing},
+         giveni={Q\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SCSJHQ1}
+    \strng{fullhash}{SCSJHQ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{CVPR}
+    \field{pages}{431\bibrangedash 440}
+    \field{title}{{HybridPose: 6D} object pose estimation under hybrid representations}
+    \field{year}{2020}
+  \endentry
+
+  \entry{Wang_2021_GDRN}{inproceedings}{}{}
+    \name{author}{4}{}{%
+      {{hash=WG}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Gu},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=MF}{%
+         family={Manhardt},
+         familyi={M\bibinitperiod},
+         given={Fabian},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=TF}{%
+         family={Tombari},
+         familyi={T\bibinitperiod},
+         given={Federico},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=JX}{%
+         family={Ji},
+         familyi={J\bibinitperiod},
+         given={Xiangyang},
+         giveni={X\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WG+1}
+    \strng{fullhash}{WGMFTFJX1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{CVPR}
+    \field{pages}{16611\bibrangedash 16621}
+    \field{title}{{GDR-Net}: Geometry-Guided Direct Regression Network for Monocular {6D} Object Pose Estimation}
+    \field{year}{2021}
+  \endentry
+
+  \entry{su2022zebrapose}{inproceedings}{}{}
+    \name{author}{8}{}{%
+      {{hash=SY}{%
+         family={Su},
+         familyi={S\bibinitperiod},
+         given={Yongzhi},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={Saleh},
+         familyi={S\bibinitperiod},
+         given={Mahdi},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=FT}{%
+         family={Fetzer},
+         familyi={F\bibinitperiod},
+         given={Torben},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=RJ}{%
+         family={Rambach},
+         familyi={R\bibinitperiod},
+         given={Jason},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=NN}{%
+         family={Navab},
+         familyi={N\bibinitperiod},
+         given={Nassir},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=BB}{%
+         family={Busam},
+         familyi={B\bibinitperiod},
+         given={Benjamin},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=SD}{%
+         family={Stricker},
+         familyi={S\bibinitperiod},
+         given={Didier},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=TF}{%
+         family={Tombari},
+         familyi={T\bibinitperiod},
+         given={Federico},
+         giveni={F\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SY+1}
+    \strng{fullhash}{SYSMFTRJNNBBSDTF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}
+    \field{pages}{6738\bibrangedash 6748}
+    \field{title}{Zebrapose: Coarse to fine surface encoding for 6dof object pose estimation}
+    \field{year}{2022}
+  \endentry
+
   \entry{PAMI2022pvnet}{article}{}{}
     \name{author}{6}{}{%
       {{hash=PS}{%
@@ -405,74 +565,6 @@
     \field{volume}{44}
     \field{journaltitle}{IEEE Transactions on Pattern Analysis and Machine Intelligence}
     \field{year}{2022}
-  \endentry
-
-  \entry{li2019cdpn}{inproceedings}{}{}
-    \name{author}{3}{}{%
-      {{hash=LZ}{%
-         family={Li},
-         familyi={L\bibinitperiod},
-         given={Zhigang},
-         giveni={Z\bibinitperiod},
-      }}%
-      {{hash=WG}{%
-         family={Wang},
-         familyi={W\bibinitperiod},
-         given={Gu},
-         giveni={G\bibinitperiod},
-      }}%
-      {{hash=JX}{%
-         family={Ji},
-         familyi={J\bibinitperiod},
-         given={Xiangyang},
-         giveni={X\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{LZWGJX1}
-    \strng{fullhash}{LZWGJX1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{ICCV}
-    \field{pages}{7678\bibrangedash 7687}
-    \field{title}{{CDPN}: {C}oordinates-{B}ased {D}isentangled {P}ose {N}etwork for {R}eal-{T}ime {RGB}-{B}ased 6-{DoF} {O}bject {P}ose {E}stimation}
-    \field{year}{2019}
-  \endentry
-
-  \entry{Wang_2021_GDRN}{inproceedings}{}{}
-    \name{author}{4}{}{%
-      {{hash=WG}{%
-         family={Wang},
-         familyi={W\bibinitperiod},
-         given={Gu},
-         giveni={G\bibinitperiod},
-      }}%
-      {{hash=MF}{%
-         family={Manhardt},
-         familyi={M\bibinitperiod},
-         given={Fabian},
-         giveni={F\bibinitperiod},
-      }}%
-      {{hash=TF}{%
-         family={Tombari},
-         familyi={T\bibinitperiod},
-         given={Federico},
-         giveni={F\bibinitperiod},
-      }}%
-      {{hash=JX}{%
-         family={Ji},
-         familyi={J\bibinitperiod},
-         given={Xiangyang},
-         giveni={X\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{WG+1}
-    \strng{fullhash}{WGMFTFJX1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{CVPR}
-    \field{pages}{16611\bibrangedash 16621}
-    \field{title}{{GDR-Net}: Geometry-Guided Direct Regression Network for Monocular {6D} Object Pose Estimation}
-    \field{year}{2021}
   \endentry
 
   \entry{lian2023checkerpose}{inproceedings}{}{}
@@ -2042,7 +2134,9 @@
   \endentry
 
   \entry{oquab2023dinov2}{article}{}{}
-    \name{author}{26}{}{%
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{10}{}{%
       {{hash=OM}{%
          family={Oquab},
          familyi={O\bibinitperiod},
@@ -2061,11 +2155,11 @@
          given={Th{\'e}o},
          giveni={T\bibinitperiod},
       }}%
-      {{hash=VHV}{%
+      {{hash=VH}{%
          family={Vo},
          familyi={V\bibinitperiod},
-         given={Huy\bibnamedelima V.},
-         giveni={H\bibinitperiod\bibinitdelim V\bibinitperiod},
+         given={Huy},
+         giveni={H\bibinitperiod},
       }}%
       {{hash=SM}{%
          family={Szafraniec},
@@ -2086,7 +2180,7 @@
          giveni={P\bibinitperiod},
       }}%
       {{hash=HD}{%
-         family={HAZIZA},
+         family={Haziza},
          familyi={H\bibinitperiod},
          given={Daniel},
          giveni={D\bibinitperiod},
@@ -2103,110 +2197,14 @@
          given={Alaaeldin},
          giveni={A\bibinitperiod},
       }}%
-      {{hash=AM}{%
-         family={Assran},
-         familyi={A\bibinitperiod},
-         given={Mido},
-         giveni={M\bibinitperiod},
-      }}%
-      {{hash=BN}{%
-         family={Ballas},
-         familyi={B\bibinitperiod},
-         given={Nicolas},
-         giveni={N\bibinitperiod},
-      }}%
-      {{hash=GW}{%
-         family={Galuba},
-         familyi={G\bibinitperiod},
-         given={Wojciech},
-         giveni={W\bibinitperiod},
-      }}%
-      {{hash=HR}{%
-         family={Howes},
-         familyi={H\bibinitperiod},
-         given={Russell},
-         giveni={R\bibinitperiod},
-      }}%
-      {{hash=HPY}{%
-         family={Huang},
-         familyi={H\bibinitperiod},
-         given={Po-Yao},
-         giveni={P\bibinithyphendelim Y\bibinitperiod},
-      }}%
-      {{hash=LSW}{%
-         family={Li},
-         familyi={L\bibinitperiod},
-         given={Shang-Wen},
-         giveni={S\bibinithyphendelim W\bibinitperiod},
-      }}%
-      {{hash=MI}{%
-         family={Misra},
-         familyi={M\bibinitperiod},
-         given={Ishan},
-         giveni={I\bibinitperiod},
-      }}%
-      {{hash=RM}{%
-         family={Rabbat},
-         familyi={R\bibinitperiod},
-         given={Michael},
-         giveni={M\bibinitperiod},
-      }}%
-      {{hash=SV}{%
-         family={Sharma},
-         familyi={S\bibinitperiod},
-         given={Vasu},
-         giveni={V\bibinitperiod},
-      }}%
-      {{hash=SG}{%
-         family={Synnaeve},
-         familyi={S\bibinitperiod},
-         given={Gabriel},
-         giveni={G\bibinitperiod},
-      }}%
-      {{hash=XH}{%
-         family={Xu},
-         familyi={X\bibinitperiod},
-         given={Hu},
-         giveni={H\bibinitperiod},
-      }}%
-      {{hash=JH}{%
-         family={Jegou},
-         familyi={J\bibinitperiod},
-         given={Herve},
-         giveni={H\bibinitperiod},
-      }}%
-      {{hash=MJ}{%
-         family={Mairal},
-         familyi={M\bibinitperiod},
-         given={Julien},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=LP}{%
-         family={Labatut},
-         familyi={L\bibinitperiod},
-         given={Patrick},
-         giveni={P\bibinitperiod},
-      }}%
-      {{hash=JA}{%
-         family={Joulin},
-         familyi={J\bibinitperiod},
-         given={Armand},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=BP}{%
-         family={Bojanowski},
-         familyi={B\bibinitperiod},
-         given={Piotr},
-         giveni={P\bibinitperiod},
-      }}%
     }
     \strng{namehash}{OM+1}
-    \strng{fullhash}{OMDTMTVHVSMKVFPHDMFENAAMBNGWHRHPYLSWMIRMSVSGXHJHMJLPJABP1}
+    \strng{fullhash}{OMDTMTVHSMKVFPHDMFENA+1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{issn}{2835-8856}
-    \field{title}{{DINO}v2: Learning Robust Visual Features without Supervision}
-    \field{year}{2024}
+    \field{title}{Dinov2: Learning robust visual features without supervision}
+    \field{journaltitle}{arXiv preprint arXiv:2304.07193}
+    \field{year}{2023}
   \endentry
 
   \entry{simeoni2025dinov3}{article}{}{}
@@ -2648,37 +2646,6 @@
     \field{pages}{998\bibrangedash 1005}
     \field{title}{Model globally, match locally: Efficient and robust 3D object recognition}
     \field{year}{2010}
-  \endentry
-
-  \entry{hybridpose}{inproceedings}{}{}
-    \name{author}{3}{}{%
-      {{hash=SC}{%
-         family={Song},
-         familyi={S\bibinitperiod},
-         given={Chen},
-         giveni={C\bibinitperiod},
-      }}%
-      {{hash=SJ}{%
-         family={Song},
-         familyi={S\bibinitperiod},
-         given={Jiaru},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=HQ}{%
-         family={Huang},
-         familyi={H\bibinitperiod},
-         given={Qixing},
-         giveni={Q\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{SCSJHQ1}
-    \strng{fullhash}{SCSJHQ1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{CVPR}
-    \field{pages}{431\bibrangedash 440}
-    \field{title}{{HybridPose: 6D} object pose estimation under hybrid representations}
-    \field{year}{2020}
   \endentry
 
   \entry{wang2019densefusion}{inproceedings}{}{}
@@ -3579,73 +3546,6 @@
     \field{year}{2022}
   \endentry
 
-  \entry{lin2023relpose++}{inproceedings}{}{}
-    \name{author}{4}{}{%
-      {{hash=LA}{%
-         family={Lin},
-         familyi={L\bibinitperiod},
-         given={Amy},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=ZJY}{%
-         family={Zhang},
-         familyi={Z\bibinitperiod},
-         given={Jason\bibnamedelima Y},
-         giveni={J\bibinitperiod\bibinitdelim Y\bibinitperiod},
-      }}%
-      {{hash=RD}{%
-         family={Ramanan},
-         familyi={R\bibinitperiod},
-         given={Deva},
-         giveni={D\bibinitperiod},
-      }}%
-      {{hash=TS}{%
-         family={Tulsiani},
-         familyi={T\bibinitperiod},
-         given={Shubham},
-         giveni={S\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{LA+1}
-    \strng{fullhash}{LAZJYRDTS1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{3DV}
-    \field{title}{Relpose++: Recovering 6d poses from sparse-view observations}
-    \field{year}{2024}
-  \endentry
-
-  \entry{wang2023posediffusion}{inproceedings}{}{}
-    \name{author}{3}{}{%
-      {{hash=WJ}{%
-         family={Wang},
-         familyi={W\bibinitperiod},
-         given={Jianyuan},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=RC}{%
-         family={Rupprecht},
-         familyi={R\bibinitperiod},
-         given={Christian},
-         giveni={C\bibinitperiod},
-      }}%
-      {{hash=ND}{%
-         family={Novotny},
-         familyi={N\bibinitperiod},
-         given={David},
-         giveni={D\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{WJRCND1}
-    \strng{fullhash}{WJRCND1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF International Conference on Computer Vision}
-    \field{pages}{9773\bibrangedash 9783}
-    \field{title}{Posediffusion: Solving pose estimation via diffusion-aided bundle adjustment}
-    \field{year}{2023}
-  \endentry
-
   \entry{ICP_tpami92}{article}{}{}
     \name{author}{2}{}{%
       {{hash=BPJ}{%
@@ -3759,126 +3659,6 @@
     \field{year}{2019}
   \endentry
 
-  \entry{Aoki_cvpr19_PointNetLK}{inproceedings}{}{}
-    \name{author}{4}{}{%
-      {{hash=AY}{%
-         family={Aoki},
-         familyi={A\bibinitperiod},
-         given={Yasuhiro},
-         giveni={Y\bibinitperiod},
-      }}%
-      {{hash=GH}{%
-         family={Goforth},
-         familyi={G\bibinitperiod},
-         given={Hunter},
-         giveni={H\bibinitperiod},
-      }}%
-      {{hash=SRA}{%
-         family={Srivatsan},
-         familyi={S\bibinitperiod},
-         given={Rangaprasad\bibnamedelima Arun},
-         giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod},
-      }}%
-      {{hash=LS}{%
-         family={Lucey},
-         familyi={L\bibinitperiod},
-         given={Simon},
-         giveni={S\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{AY+1}
-    \strng{fullhash}{AYGHSRALS1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{CVPR}
-    \field{pages}{7163\bibrangedash 7172}
-    \field{title}{{PointNetLK}: Robust \& efficient point cloud registration using {PointNet}}
-    \field{year}{2019}
-  \endentry
-
-  \entry{Lu_ICCV19_DeepVCP}{inproceedings}{}{}
-    \name{author}{6}{}{%
-      {{hash=LW}{%
-         family={Lu},
-         familyi={L\bibinitperiod},
-         given={Weixin},
-         giveni={W\bibinitperiod},
-      }}%
-      {{hash=WG}{%
-         family={Wan},
-         familyi={W\bibinitperiod},
-         given={Guowei},
-         giveni={G\bibinitperiod},
-      }}%
-      {{hash=ZY}{%
-         family={Zhou},
-         familyi={Z\bibinitperiod},
-         given={Yao},
-         giveni={Y\bibinitperiod},
-      }}%
-      {{hash=FX}{%
-         family={Fu},
-         familyi={F\bibinitperiod},
-         given={Xiangyu},
-         giveni={X\bibinitperiod},
-      }}%
-      {{hash=YP}{%
-         family={Yuan},
-         familyi={Y\bibinitperiod},
-         given={Pengfei},
-         giveni={P\bibinitperiod},
-      }}%
-      {{hash=SS}{%
-         family={Song},
-         familyi={S\bibinitperiod},
-         given={Shiyu},
-         giveni={S\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{LW+2}
-    \strng{fullhash}{LWWGZYFXYPSS1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{ICCV}
-    \verb{doi}
-    \verb 10.1109/ICCV.2019.00010
-    \endverb
-    \field{pages}{12\bibrangedash 21}
-    \field{title}{{DeepVCP}: An End-to-End Deep Neural Network for Point Cloud Registration}
-    \field{year}{2019}
-  \endentry
-
-  \entry{Choy_CVPR20_DGR}{inproceedings}{}{}
-    \name{author}{3}{}{%
-      {{hash=CC}{%
-         family={Choy},
-         familyi={C\bibinitperiod},
-         given={Christopher},
-         giveni={C\bibinitperiod},
-      }}%
-      {{hash=DW}{%
-         family={Dong},
-         familyi={D\bibinitperiod},
-         given={Wei},
-         giveni={W\bibinitperiod},
-      }}%
-      {{hash=KV}{%
-         family={Koltun},
-         familyi={K\bibinitperiod},
-         given={Vladlen},
-         giveni={V\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{CCDWKV1}
-    \strng{fullhash}{CCDWKV1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{CVPR}
-    \field{pages}{2514\bibrangedash 2523}
-    \field{title}{Deep global registration}
-    \field{year}{2020}
-  \endentry
-
   \entry{huang2021predator}{inproceedings}{}{}
     \name{author}{5}{}{%
       {{hash=HS}{%
@@ -3920,110 +3700,6 @@
     \field{pages}{4267\bibrangedash 4276}
     \field{title}{Predator: Registration of 3d point clouds with low overlap}
     \field{year}{2021}
-  \endentry
-
-  \entry{yu2021cofinet}{article}{}{}
-    \name{author}{5}{}{%
-      {{hash=YH}{%
-         family={Yu},
-         familyi={Y\bibinitperiod},
-         given={Hao},
-         giveni={H\bibinitperiod},
-      }}%
-      {{hash=LF}{%
-         family={Li},
-         familyi={L\bibinitperiod},
-         given={Fu},
-         giveni={F\bibinitperiod},
-      }}%
-      {{hash=SM}{%
-         family={Saleh},
-         familyi={S\bibinitperiod},
-         given={Mahdi},
-         giveni={M\bibinitperiod},
-      }}%
-      {{hash=BB}{%
-         family={Busam},
-         familyi={B\bibinitperiod},
-         given={Benjamin},
-         giveni={B\bibinitperiod},
-      }}%
-      {{hash=IS}{%
-         family={Ilic},
-         familyi={I\bibinitperiod},
-         given={Slobodan},
-         giveni={S\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{YH+1}
-    \strng{fullhash}{YHLFSMBBIS1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{title}{CoFiNet: Reliable Coarse-to-fine Correspondences for Robust PointCloud Registration}
-    \field{volume}{34}
-    \field{year}{2021}
-  \endentry
-
-  \entry{Bai_2021_CVPR_PointDSC}{inproceedings}{}{}
-    \name{author}{8}{}{%
-      {{hash=BX}{%
-         family={Bai},
-         familyi={B\bibinitperiod},
-         given={Xuyang},
-         giveni={X\bibinitperiod},
-      }}%
-      {{hash=LZ}{%
-         family={Luo},
-         familyi={L\bibinitperiod},
-         given={Zixin},
-         giveni={Z\bibinitperiod},
-      }}%
-      {{hash=ZL}{%
-         family={Zhou},
-         familyi={Z\bibinitperiod},
-         given={Lei},
-         giveni={L\bibinitperiod},
-      }}%
-      {{hash=CH}{%
-         family={Chen},
-         familyi={C\bibinitperiod},
-         given={Hongkai},
-         giveni={H\bibinitperiod},
-      }}%
-      {{hash=LL}{%
-         family={Li},
-         familyi={L\bibinitperiod},
-         given={Lei},
-         giveni={L\bibinitperiod},
-      }}%
-      {{hash=HZ}{%
-         family={Hu},
-         familyi={H\bibinitperiod},
-         given={Zeyu},
-         giveni={Z\bibinitperiod},
-      }}%
-      {{hash=FH}{%
-         family={Fu},
-         familyi={F\bibinitperiod},
-         given={Hongbo},
-         giveni={H\bibinitperiod},
-      }}%
-      {{hash=TCL}{%
-         family={Tai},
-         familyi={T\bibinitperiod},
-         given={Chiew-Lan},
-         giveni={C\bibinithyphendelim L\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{BX+1}
-    \strng{fullhash}{BXLZZLCHLLHZFHTCL1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{CVPR}
-    \field{pages}{15859\bibrangedash 15869}
-    \field{title}{PointDSC: Robust Point Cloud Registration Using Deep Spatial Consistency}
-    \field{year}{2021}
-    \warn{\item Invalid format of field 'month'}
   \endentry
 
   \entry{sun2021loftr}{inproceedings}{}{}
@@ -4473,66 +4149,6 @@
     \field{year}{2021}
   \endentry
 
-  \entry{attention}{inproceedings}{}{}
-    \name{author}{8}{}{%
-      {{hash=VA}{%
-         family={Vaswani},
-         familyi={V\bibinitperiod},
-         given={Ashish},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=SN}{%
-         family={Shazeer},
-         familyi={S\bibinitperiod},
-         given={Noam},
-         giveni={N\bibinitperiod},
-      }}%
-      {{hash=PN}{%
-         family={Parmar},
-         familyi={P\bibinitperiod},
-         given={Niki},
-         giveni={N\bibinitperiod},
-      }}%
-      {{hash=UJ}{%
-         family={Uszkoreit},
-         familyi={U\bibinitperiod},
-         given={Jakob},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=JL}{%
-         family={Jones},
-         familyi={J\bibinitperiod},
-         given={Llion},
-         giveni={L\bibinitperiod},
-      }}%
-      {{hash=GAN}{%
-         family={Gomez},
-         familyi={G\bibinitperiod},
-         given={Aidan\bibnamedelima N.},
-         giveni={A\bibinitperiod\bibinitdelim N\bibinitperiod},
-      }}%
-      {{hash=KL}{%
-         family={Kaiser},
-         familyi={K\bibinitperiod},
-         given={Lukasz},
-         giveni={L\bibinitperiod},
-      }}%
-      {{hash=PI}{%
-         family={Polosukhin},
-         familyi={P\bibinitperiod},
-         given={Illia},
-         giveni={I\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{VA+1}
-    \strng{fullhash}{VASNPNUJJLGANKLPI1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{pages}{5998\bibrangedash 6008}
-    \field{title}{Attention is All you Need}
-    \field{year}{2017}
-  \endentry
-
   \entry{hodan2024bop}{inproceedings}{}{}
     \name{author}{10}{}{%
       {{hash=HT}{%
@@ -4830,34 +4446,6 @@
     \field{year}{2016}
   \endentry
 
-  \entry{konig2020hybrid}{inproceedings}{}{}
-    \name{author}{2}{}{%
-      {{hash=KR}{%
-         family={K{\"o}nig},
-         familyi={K\bibinitperiod},
-         given={Rebecca},
-         giveni={R\bibinitperiod},
-      }}%
-      {{hash=DB}{%
-         family={Drost},
-         familyi={D\bibinitperiod},
-         given={Bertram},
-         giveni={B\bibinitperiod},
-      }}%
-    }
-    \list{organization}{1}{%
-      {Springer}%
-    }
-    \strng{namehash}{KRDB1}
-    \strng{fullhash}{KRDB1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{ECCV}
-    \field{pages}{700\bibrangedash 706}
-    \field{title}{A hybrid approach for 6dof pose estimation}
-    \field{year}{2020}
-  \endentry
-
   \entry{zhang20233d}{inproceedings}{}{}
     \name{author}{4}{}{%
       {{hash=ZX}{%
@@ -4926,36 +4514,6 @@
     \field{year}{2019}
   \endentry
 
-  \entry{poiesi2022gedi}{article}{}{}
-    \name{author}{2}{}{%
-      {{hash=PF}{%
-         family={Poiesi},
-         familyi={P\bibinitperiod},
-         given={Fabio},
-         giveni={F\bibinitperiod},
-      }}%
-      {{hash=BD}{%
-         family={Boscaini},
-         familyi={B\bibinitperiod},
-         given={Davide},
-         giveni={D\bibinitperiod},
-      }}%
-    }
-    \list{publisher}{1}{%
-      {IEEE}%
-    }
-    \strng{namehash}{PFBD1}
-    \strng{fullhash}{PFBD1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{number}{3}
-    \field{pages}{3979\bibrangedash 3985}
-    \field{title}{Learning general and distinctive 3D local deep descriptors for point cloud registration}
-    \field{volume}{45}
-    \field{journaltitle}{IEEE Transactions on Pattern Analysis and Machine Intelligence}
-    \field{year}{2022}
-  \endentry
-
   \entry{chen2022utopic}{inproceedings}{}{}
     \name{author}{8}{}{%
       {{hash=CZ}{%
@@ -5021,20 +4579,101 @@
     \field{year}{2022}
   \endentry
 
-  \entry{zteppf}{misc}{}{}
-    \name{author}{1}{}{%
-      {{hash=A}{%
-         family={Anonymous},
-         familyi={A\bibinitperiod},
+  \entry{poiesi2022gedi}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=PF}{%
+         family={Poiesi},
+         familyi={P\bibinitperiod},
+         given={Fabio},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=BD}{%
+         family={Boscaini},
+         familyi={B\bibinitperiod},
+         given={Davide},
+         giveni={D\bibinitperiod},
       }}%
     }
-    \strng{namehash}{A1}
-    \strng{fullhash}{A1}
+    \list{publisher}{1}{%
+      {IEEE}%
+    }
+    \strng{namehash}{PFBD1}
+    \strng{fullhash}{PFBD1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{howpublished}{\url{https://bop.felk.cvut.cz/method_info/250/}}
-    \field{title}{ZTE-PPF}
+    \field{number}{3}
+    \field{pages}{3979\bibrangedash 3985}
+    \field{title}{Learning general and distinctive 3D local deep descriptors for point cloud registration}
+    \field{volume}{45}
+    \field{journaltitle}{IEEE Transactions on Pattern Analysis and Machine Intelligence}
     \field{year}{2022}
+  \endentry
+
+  \entry{wang2023posediffusion}{inproceedings}{}{}
+    \name{author}{3}{}{%
+      {{hash=WJ}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Jianyuan},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=RC}{%
+         family={Rupprecht},
+         familyi={R\bibinitperiod},
+         given={Christian},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=ND}{%
+         family={Novotny},
+         familyi={N\bibinitperiod},
+         given={David},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WJRCND1}
+    \strng{fullhash}{WJRCND1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the IEEE/CVF International Conference on Computer Vision}
+    \field{pages}{9773\bibrangedash 9783}
+    \field{title}{Posediffusion: Solving pose estimation via diffusion-aided bundle adjustment}
+    \field{year}{2023}
+  \endentry
+
+  \entry{lin2023relpose++}{inproceedings}{}{}
+    \name{author}{4}{}{%
+      {{hash=LA}{%
+         family={Lin},
+         familyi={L\bibinitperiod},
+         given={Amy},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=ZJY}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Jason\bibnamedelima Y},
+         giveni={J\bibinitperiod\bibinitdelim Y\bibinitperiod},
+      }}%
+      {{hash=RD}{%
+         family={Ramanan},
+         familyi={R\bibinitperiod},
+         given={Deva},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=TS}{%
+         family={Tulsiani},
+         familyi={T\bibinitperiod},
+         given={Shubham},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LA+1}
+    \strng{fullhash}{LAZJYRDTS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{3DV}
+    \field{title}{Relpose++: Recovering 6d poses from sparse-view observations}
+    \field{year}{2024}
   \endentry
 
   \entry{lowe1999object}{inproceedings}{}{}

@@ -34,7 +34,7 @@
 \begin{document}
 \title{Cross-View Semantic Interaction for Single-Reference Unseen Object Pose Estimation}
 \author{
-Jiahong Chen, Jinghao Wang, Yulan Guo, \textit{Senior Member, IEEE}, Zi Wang$^*$, Banglei Guan, \textit{Member, IEEE}, Zhang Li, \textit{Member, IEEE}, and Qifeng Yu
+Jiahong Chen, Jinghao Wang, Yulan Guo, \textit{Senior Member, IEEE}, Zi Wang$^*$, Zhang Li, \textit{Member, IEEE}, and Qifeng Yu
 \thanks{This work was supported in part by the National Natural Science Foundation of China under Grants 12302252 and 12372189, the Research Program of National University of Defense Technology under Grant ZK24-31, and the Hunan Provincial Natural Science Foundation of China under Grant 2025JJ60054.
 (Corresponding authors: Zi Wang.)}
 \thanks{Jiahong Chen, Jinghao Wang, Zi Wang, Banglei Guan, Zhang Li and Qifeng Yu are with the College of Aerospace Science and Engineering, National University of Defense Technology, Changsha 410073, China, and also with the Hunan Provincial Key Laboratory of Image Measurement and Vision Navigation, Changsha 410073, China (e-mail: chenjiahong@nudt.edu.cn; wangjinghao16@nudt.edu.cn; wangzi16@nudt.edu.cn; guanbanglei12@nudt.edu.cn; lizhang08@nudt.edu.cn; yuqifeng@nudt.edu.cn).
@@ -50,7 +50,7 @@ Jiahong Chen, Jinghao Wang, Yulan Guo, \textit{Senior Member, IEEE}, Zi Wang$^*$
 \input{sec/01_abstract}
 
 \begin{IEEEkeywords}
-Object pose estimation, Multi-view geometric, Deep learning for visual perception, Dense keypoint localization.
+Unseen object pose estimation, single-reference pose estimation, cross-view semantic interaction, vision foundation models.
 \end{IEEEkeywords}
 
 \input{sec/02_introduction_new}
@@ -62,36 +62,43 @@ Object pose estimation, Multi-view geometric, Deep learning for visual perceptio
 \renewcommand*{\bibfont}{\footnotesize}
 \printbibliography
 
-% \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{people_fig/wangjinghao.jpeg}}]{Jinghao Wang}
-%   received B.E. and ME. degrees from National University of Defense Technology (NUDT), Changsha, China, in 2020 and 2022, respectively. He is currently pursuing a Ph.D. in Aeronautical and Astronautical Science and Technology from National University of Defense Technology(NUDT), Changsha, China. His research interests include satellite pose estimation and object detection in remote sensing scene.
-% \end{IEEEbiography}
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{people_fig/jiahongchen.jpg}}]{Jiahong Chen}
+  received the B.E. degree in Mechanical Design, Manufacturing and Automation from Wuhan University of Technology in 2023, and the M.E. degree in Mechanical Engineering from Wuhan University in 2025. He is currently pursuing the Ph.D. degree in Aeronautical and Astronautical Science and Technology at the National University of Defense Technology. His research interests include 3D computer vision and object pose estimation.
+\end{IEEEbiography}
 
-% \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{people_fig/z_li.jpeg}}]{Zhang Li}
-%    received a Ph.D. in biomedical engineering from the Delft University of Technology, Delft, The Netherlands, in 2015.
-%    He is an Associate Professor with the College of Aerospace Science and Engineering, National University of Defense Technology, Changsha, China.
-%    He authored over 20 papers in high-ranking journals and conferences, such as IEEE Transactions on Medical Imaging and IEEE Transactions on Biomedical Engineering.
-%    His research interests include biomedical image analysis and particularly image registration.
-% \end{IEEEbiography}
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{people_fig/wangjinghao.jpeg}}]{Jinghao Wang}
+  received B.E. and ME. degrees from National University of Defense Technology (NUDT), Changsha, China, in 2020 and 2022, respectively. He is currently pursuing a Ph.D. in Aeronautical and Astronautical Science and Technology from National University of Defense Technology (NUDT), Changsha, China. His research interests include satellite pose estimation and object detection in remote sensing scene.
+\end{IEEEbiography}
 
-% \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{people_fig/z_wang.jpeg}}]{Zi Wang}
-% 	received a B.E. degree in measuring and controlling technologies and instruments from Tianjin University (TJU), Tianjin, China, in 2016,
-% 	and M.E. and Ph.D. degrees in Aeronautical and Astronautical Science and Technology from National University of Defense Technology (NUDT),
-%         Changsha, China, in 2018 and 2022, respectively.
-% 	He was a visiting Ph.D. student in Sun Yat-sen University from 2021 to 2022.
-%
-% 	His research interests include the development of machine learning techniques and navigation algorithms for spaceborne computer vision tasks,
-% specifically on robust and accurate estimation of the relative position and attitude of space objects and UAV using monocular vision and deep learning.
-% He won the 1st place on the sunlamp task of the second Satellite Pose Estimation Competition (SPEC2021).
-% \end{IEEEbiography}
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{people_fig/gyl.png}}]{Yulan Guo}
+is a Senior Member of IEEE, and received the BE and PhD degrees from the National University of Defense Technology (NUDT), in 2008 and 2015, respectively. He has authored more than 200 articles with highly referred journals and conferences. His current research interests focus on 3D vision, particularly on 3D feature learning, 3D modeling, 3D object recognition, and scene understanding. He served as an associate editor for IEEE Transactions on Image Processing, the Visual Computer, and Computers \& Graphics. He also served as an area chair for CVPR, ICCV, ECCV, NeurIPS, and ACM Multimedia. He is a senior member of ACM.\end{IEEEbiography}
 
-% \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{people_fig/yu_color.jpeg}}]{Qifeng Yu}
-%     received a B.S. degree from Northwestern Polytechnic University, Xi’an, China, in 1981,
-%     a M.S. degree from the National University of Defense Technology, Changsha, China, in 1984,
-%     and a Ph.D. from Bremen University, Bremen, Germany, in 1996.
-%     He is a Professor with the National University of Defense Technology.
-%     He has authored three books and published over 100 articles.
-%     His main research fields include image measurement, vision navigation, and close-range photogrammetry.
-%     Dr. Yu is a member of the Chinese Academy of Sciences.
-% \end{IEEEbiography}
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{people_fig/z_wang.jpeg}}]{Zi Wang}
+	received a B.E. degree in measuring and controlling technologies and instruments from Tianjin University (TJU), Tianjin, China, in 2016,
+	and M.E. and Ph.D. degrees in Aeronautical and Astronautical Science and Technology from National University of Defense Technology (NUDT),
+        Changsha, China, in 2018 and 2022, respectively.
+	He was a visiting Ph.D. student in Sun Yat-sen University from 2021 to 2022.
+
+	His research interests include the development of machine learning techniques and navigation algorithms for spaceborne computer vision tasks,
+specifically on robust and accurate estimation of the relative position and attitude of space objects and UAV using monocular vision and deep learning.
+He won the 1st place on the sunlamp task of the second Satellite Pose Estimation Competition (SPEC2021).
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{people_fig/z_li.jpeg}}]{Zhang Li}
+   received a Ph.D. in biomedical engineering from the Delft University of Technology, Delft, The Netherlands, in 2015.
+   He is an Associate Professor with the College of Aerospace Science and Engineering, National University of Defense Technology, Changsha, China.
+   He authored over 20 papers in high-ranking journals and conferences, such as IEEE Transactions on Medical Imaging and IEEE Transactions on Biomedical Engineering.
+   His research interests include biomedical image analysis and particularly image registration.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{people_fig/yu_color.jpeg}}]{Qifeng Yu}
+    received a B.S. degree from Northwestern Polytechnic University, Xi’an, China, in 1981,
+    a M.S. degree from the National University of Defense Technology, Changsha, China, in 1984,
+    and a Ph.D. from Bremen University, Bremen, Germany, in 1996.
+    He is a Professor with the National University of Defense Technology.
+    He has authored three books and published over 100 articles.
+    His main research fields include image measurement, vision navigation, and close-range photogrammetry.
+    Dr. Yu is a member of the Chinese Academy of Sciences.
+\end{IEEEbiography}
 
 \end{document}

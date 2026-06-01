@@ -1,12 +1,12 @@
-\begin{table}[!th]
+\begin{table}[!ht]
 	\centering
     \refstepcounter{table}
     \begin{justify}
-    \small Table \uppercase\expandafter{\romannumeral2}: Pose estimation results on Real275 \cite{wang2019nocs} and Toyota-Light \cite{hodan2018bop} under the view-pair setting of Oryon~\cite{corsetti2024oryon} and Horyon~\cite{Horyon}, where object masks are obtained by ground-truth. 
+    \small Table \Roman{table}: Pose estimation results on Real275 \cite{wang2019nocs} and Toyota-Light \cite{hodan2018bop} under the view-pair setting of Oryon~\cite{corsetti2024oryon} and Horyon~\cite{Horyon}, where object masks are obtained by ground-truth. 
     We compare our method with RGB and RGBD-based approaches when given only a single view as the reference.
     \end{justify}
     \label{tab:sota_2}
-	\setlength{\tabcolsep}{4.0pt}
+	\setlength{\tabcolsep}{3.6pt}
 	\begin{tabular}{lccccc}
     \toprule
        \multirow{2}{*}{Methods}  & \multirow{2}{*}{Modality} & \multicolumn{2}{c}{Real275~\cite{wang2019nocs}} & \multicolumn{2}{c}{Toyota-Light~\cite{hodan2018bop}} \\
@@ -16,6 +16,7 @@
         PoseDiffusion \cite{wang2023posediffusion} & RGB & 9.2  & 0.8 & 7.8   & 1.2\\
         RelPose++ \cite{lin2023relpose++} & RGB  & 22.8 & 11.9 & 30.9  & 11.6 \\
         LatentFusion \cite{park2020latentfusion} & RGB &22.6  & 9.6 & 28.2  & 10.2 \\
+        \midrule
         SIFT \cite{lowe1999object}& RGB-D& 34.1  & 16.4 & 30.3  & 14.1 \\
         ObjectMatch \cite{gumeli2023objectmatch}& RGB-D& 26.0 & 13.4 &9.8  & 5.4\\
         Oryon \cite{corsetti2024oryon}  & RGB-D& 46.5 & 34.9 & 34.1 & 22.9\\
@@ -27,7 +28,7 @@
         ConceptPose~\cite{kuang2025conceptpose} & RGB-D & 60.4 &  71.5 & 51.6 & 55.0 \\
         CoordAR~\cite{zuo2026coordar} & RGB-D & 71.0 &  82.2 & 62.5 & \textbf{82.6} \\
         \midrule
-        \textbf{Ours} & RGB-D & \textbf{78.1} &  \textbf{86.2} & \textbf{78.4} & \underline{80.0} \\
+        Ours & RGB-D & \textbf{78.1} &  \textbf{86.2} & \textbf{78.4} & \underline{80.0} \\
         \bottomrule
     \end{tabular}
 \end{table}

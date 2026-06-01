@@ -1,8 +1,8 @@
 \section{Introduction}
 \IEEEPARstart{O}{bject} 6D pose estimation recovers the 3D rotation and translation of an object from visual observations, and is a fundamental capability for robotic manipulation~\cite{Kroemer_JMLR21_review_robot_learning,du2021vision,tremblay2018deep}, embodied perception~\cite{nie2020total3dunderstanding,huang2018cooperative}, and augmented reality~\cite{marchand2015pose,su2019arvr}.
 Existing methods are commonly studied under instance-level, category-level, and unseen-object settings.
-Instance-level methods achieve high accuracy for known objects with object-specific supervision~\cite{posecnn,PAMI2022pvnet,li2019cdpn,Wang_2021_GDRN,lian2023checkerpose,,wang2022revisiting,wang2023bridging,zi2025high,wang2025deterministic,liu2025gdrnpp}, but their reliance on object models or annotations makes onboarding new objects costly~\cite{liu2024deep,thalhammer2024challenges}.
-Category-level methods improve transfer by learning shared priors within predefined semantic classes~\cite{wang2019nocs,Tian_ECCV20_DeformNet,Chen_CVPR20_CASS,Chen_CVPR21_FSNet,Lin_ICCV21_DualPoseNet,chen_ICCV21_sgpa,li_NeurIPS21_equipose,chen2024secondpose}, yet remain constrained by category-level supervision and often suffer from intra-class variation and canonical alignment ambiguity~\cite{liu2024deep}.
+Instance-level methods achieve high accuracy for known objects with object-specific supervision~\cite{posecnn,li2019cdpn,hybridpose,Wang_2021_GDRN,su2022zebrapose,PAMI2022pvnet,lian2023checkerpose,wang2022revisiting,wang2023bridging,zi2025high,wang2025deterministic,liu2025gdrnpp}, but their reliance on object models or annotations makes onboarding new objects costly~\cite{liu2024deep,thalhammer2024challenges}.
+Category-level methods improve transfer by learning shared priors within predefined semantic classes~\cite{wang2019nocs,Tian_ECCV20_DeformNet,Chen_CVPR20_CASS,Chen_CVPR21_FSNet,Lin_ICCV21_DualPoseNet,chen_ICCV21_sgpa,li_NeurIPS21_equipose,chen2024secondpose}, yet remain constrained by category-level supervision~\cite{liu2024deep}.
 These limitations motivate unseen object pose estimation, which targets arbitrary novel objects beyond known instances and predefined categories~\cite{park2020latentfusion,labbe2023megapose,ornek2023foundpose,foundationposewen2024,lin2023sam6d}.
 
 \input{figs/teaser}
@@ -15,25 +15,12 @@ In this pipeline, cross-view semantic exchange occurs only after dense VFM featu
 Consequently, the rich appearance, spatial structure, and contextual cues encoded by dense VFM semantic features are not fully exploited to condition point features before matching. 
 The final point features may therefore be insufficiently discriminative in both semantic and geometric spaces, making it difficult to emphasize truly corresponding object regions and suppress semantically irrelevant but geometrically similar distractors.
 
-This issue is particularly pronounced in two cases. 
-Under noisy masks, points from nearby objects may be sampled together with the target, as highlighted by the red solid boxes in Fig.~\ref{teaser}(a). 
-When these distractors share local geometric structures with the target object, geometry-guided decoding alone may assign them comparable matching salience and produce erroneous correspondences. 
-Under large viewpoint changes, the visible overlap between query and reference becomes sparse and spatially ambiguous, as shown in Fig.~\ref{fig:large_view}. 
-In such cases, cross-view semantic cues that capture appearance, spatial structure, and object-level context are crucial for conditioning point features before geometric matching.
-
+This issue is amplified under noisy masks and large viewpoint changes. 
+As highlighted by the red solid boxes in Fig.~\ref{teaser}(a), noisy masks may include points from nearby objects whose local geometry resembles the target, causing geometry-guided decoding to assign them comparable matching salience and produce false correspondences. 
+Large viewpoint changes further make the visible overlap sparse and spatially ambiguous, as shown in Fig.~\ref{fig:large_view}. 
+In both cases, cross-view semantic cues from appearance, spatial layout, and object-level context are needed to complement geometric embeddings and guide point matching with both semantic relevance and 3D geometric consistency.
 \input{figs/large_view}
 
-% To address this limitation, we introduce cross-view semantic interaction (CVSI) before geometric decoding, as illustrated in Fig.~\ref{teaser}(b). 
-% Instead of processing query and reference semantic features in parallel, CVSI enables the two token streams to exchange semantic context and condition each other before point cloud decoding, yielding a cross-view semantic prior. 
-% This prior is further coupled with geometric embeddings to jointly guide point cloud feature decoding and matching. 
-% As visualized in Fig.~\ref{teaser}(b), a query token tends to attend to semantically similar regions in the reference view, indicating that CVSI learns meaningful cross-view semantic cues.
-% To prevent cross-view interaction from disrupting the original structure of visual features, we further design an intra-view structure preservation (ISP) loss. 
-% It regularizes the structural similarity within each view before and after interaction, preventing oversmoothing of spatial structure and strengthening semantic feature representation. 
-% Furthermore, to make the enhanced semantic cues beneficial for 3D matching, we introduce an auxiliary reference-anchored geometric consistency (RAGC) loss inspired by the explicit 3D representation learning in~\cite{wang2025vggt}. 
-% The loss supervises the decoded point features to produce consistent coordinate representations in a shared reference frame, encouraging them to encode both cross-view semantic cues and discriminative 3D geometry. 
-% This makes the final point cloud features more reliable for correspondence estimation under large viewpoint changes and cluttered observations.
-% Together, CVSI, ISP, and the RAGC loss yield a strong single-reference unseen object 6D pose estimator. 
-% Extensive experiments on LM-O~\cite{brachmann2014learning}, TUD-L~\cite{hodan2018bop}, YCB-V~\cite{posecnn}, REAL275~\cite{wang2019nocs}, Toyota-Light~\cite{hodan2018bop}, and LM~\cite{hinterstoisser2012model} show that our method surpasses existing state-of-the-art approaches, highlighting its effectiveness and generalization capability.
 To address this limitation, we introduce cross-view semantic interaction (CVSI) before geometric decoding, as illustrated in Fig.~\ref{teaser}(b). 
 Instead of processing query and reference semantic features in parallel, CVSI enables the two token streams to exchange semantic context and condition each other before point cloud decoding, yielding a cross-view semantic prior for subsequent matching. 
 This prior is then combined with geometric embeddings in the decoder, allowing point cloud features to be guided by both semantic relations across views and geometry-aware structural cues. 
@@ -56,3 +43,8 @@ The main contributions of this work are as follows:
 
     \item We construct a new benchmark protocol from the BOP Challenge on YCB-V and TUD-L, focusing on robustness to noisy masks and large viewpoint changes. 
 \end{itemize}
+
+The remainder of this paper is organized as follows. Sec.~\ref{sec:rw_novel_pose} reviews prior work most relevant to unseen object pose estimation, point cloud registration, and cross-view correspondence learning. 
+Sec.~\ref{sec:method} defines the problem and describes the proposed method. 
+Sec.~\ref{sec:experiments} reports the experimental setup, quantitative and qualitative comparisons, ablation studies, and failure cases. 
+Finally, Sec.~\ref{sec:conclusion} concludes the paper.

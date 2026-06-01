@@ -1,6 +1,12 @@
 \section{CONCLUSIONS}
-This paper presented GFCPose, an RGB-only framework that establishes multi-view geometry through dense keypoints and formulates multi-view pose estimation under an MLE framework.
-To provide reliable inputs for MLE solving, we progressively improve dense keypoint localization with SSP and SAT to enhance the reliability of single-view predictions.
-We further introduce GFCRM to learn multi-view geometric and feature consistency, thereby providing more accurate inputs for the final three-stage MLE-based pose estimation.
-Extensive experiments on ROBI, TROBI, and XYZIBD demonstrate the effectiveness of GFCPose against both RGB and RGB-D baselines.
-In future work, we will focus on unseen object pose estimation to improve generalization, and explore more foundation model based solutions for pose estimation without CAD models or for joint object and camera pose estimation.
+\label{sec:conclusion}
+This paper studied single-reference unseen object pose estimation and identified insufficient cross-view semantic interaction as a key limitation of existing correspondence-based methods.
+To address this issue, we proposed a geometry-consistent cross-view semantic interaction framework that enhances point features before geometric decoding.
+Specifically, CVSI enables dense semantic information exchange across views, ISP preserves the intrinsic intra-view token structure during interaction, and RAGC further regularizes the decoded point features with reference-anchored geometric consistency.
+Together, these designs improve the discriminability and robustness of cross-view correspondence estimation under large viewpoint changes and noisy masks.
+Extensive experiments on six benchmark datasets, together with additional evaluations under a challenging view pair protocol, demonstrate that the proposed method achieves strong and consistent improvements over prior single-reference methods.
+
+\textbf{Limitations and Future Work.}
+Although the proposed method shows strong robustness, several limitations remain.
+The performance remains challenging under highly incomplete object masks and extremely large viewpoint changes.
+In future work, we plan to extend the single-reference setting by jointly taking multiple query views as input and explicitly modeling their geometric relationships, so that object reconstruction can be performed together with multi-view pose estimation. Such a direction may help alleviate the limitations caused by large viewpoint gaps and poor mask quality, while directly producing poses for multiple views.

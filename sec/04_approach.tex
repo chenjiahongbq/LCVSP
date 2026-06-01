@@ -1,12 +1,19 @@
 \section{Method}
+\label{sec:method}
+We first formulate the single-reference unseen object pose estimation problem in Sec.~\ref{sec:method_problem} and present an overview of the proposed pipeline in Sec.~\ref{sec:method_overview}. 
+We then introduce cross-view semantic interaction and the associated intra-view structure preservation regularization in Secs.~\ref{sec:method_cvsi} and~\ref{sec:method_isp}. 
+Afterwards, we describe the reference-anchored geometric consistency loss in Sec.~\ref{sec:method_ragc}. 
+Finally, we present the full training objective in Sec.~\ref{sec:method_training}.
 
 \subsection{Problem Formulation}
+\label{sec:method_problem}
 
 Given a query RGB-D image $[I^{q}\,|\,D^{q}]$ and a single reference RGB-D image $[I^{r}\,|\,D^{r}]$ of the same unseen rigid object, our goal is to estimate the relative object pose from the query view to the reference view, denoted by $\Delta T_{q\rightarrow r} \in SE(3)$. The reference image is accompanied by an object mask $M^{r}$ indicating the target object. For the query image, the object mask $M^{q}$ can be obtained either by a segmentation foundation model~\cite{kirillov2023segment} in the full pipeline or by ground-truth annotation when evaluating the pose estimator in isolation.
 
 Using $M^{q}$ and $M^{r}$, we filter out background pixels, back-project the masked depth maps into 3D space, and sample the same number of foreground points to construct a query point cloud $\mathcal{P}^{q} = \{p_i^{q}\}_{i=1}^{N}$ and a reference point cloud $\mathcal{P}^{r} = \{p_i^{r}\}_{i=1}^{N}$, where $p_i^{q}, p_i^{r} \in \mathbb{R}^{3}$. Our method takes these sampled partial observations as input and predicts their relative rigid transformation $\Delta T_{q\rightarrow r}$. If the absolute pose of the reference object is available, the absolute pose of the query object can be recovered by $T^{q} = \Delta T_{q\rightarrow r}\, T^{r}$, where $T^{r}$ denotes the absolute pose of the reference object.
 
 \subsection{Overview}
+\label{sec:method_overview}
 \input{figs/pipeline}
 As shown in Fig.~\ref{fig:pipeline}, our framework adopts a coarse-to-fine strategy, similar to prior single-reference pose estimation methods~\cite{Liu_2025_CVPR,che2026cog}. 
 For clarity, we describe the coarse stage below. The fine stage follows the same pipeline, but samples denser point clouds and extracts geometric embeddings after initially aligning the two point clouds with the coarse pose estimate.
@@ -58,9 +65,11 @@ Second, for geometric encoding, it further concatenates local reference frame (L
 
 
 \subsection{Cross-view Semantic Interaction}
+\label{sec:method_cvsi}
 \input{figs/CVSI.tex}
-To provide semantic guidance before point-level geometric decoding, we introduce CVSI to explicitly exchange cross-view information at the image-token level. 
-As illustrated in Fig.~\ref{fig:cvsi}, this interaction conditions each view on the other and yields a cross-view prior over potentially corresponding object regions.
+To further exploit cross-view semantic cues before point-level geometric decoding, we introduce cross-view semantic interaction (CVSI) to exchange semantic context between query and reference at the image token level.
+As illustrated in Fig.~\ref{fig:cvsi}, this interaction conditions each view on the other, enabling dense tokens to highlight semantically related object regions and provide a cross-view prior for subsequent geometric point matching.
+
 
 Given the semantic image tokens $\mathbf{X}^{q}$ and $\mathbf{X}^{r}$, we first project them to a lower-dimensional space through linear layers. Let $\bar{\mathbf{X}}^{q,l}$ and $\bar{\mathbf{X}}^{r,l}$ denote the resulting normalized low-dimensional features at the $l$-th block. 
 We then compute the projected queries, keys, and values and apply shared bidirectional multi-head cross-attention. Taking the query branch as an example, the query vectors are computed from the query tokens, while the key and value vectors are computed from the reference tokens:
@@ -93,11 +102,12 @@ The attended response is then injected back into the original token stream throu
 The reference update follows the same form. 
 This residual design stabilizes cross-view interaction by suppressing semantic noise while preserving the informative content of the original tokens. 
 After $L$ blocks, we obtain the cross-view enhanced tokens $\tilde{\mathbf{X}}^{q}=\mathbf{X}^{q,L}$ and $\tilde{\mathbf{X}}^{r}=\mathbf{X}^{r,L}$, which have already exchanged semantic information across views. 
-These cross-view enhanced tokens provide the point-wise semantic features for the subsequent geometric decoder, so the downstream matching process starts from features that are already conditioned by cross-view semantic compatibility over potentially overlapping object regions.
+These tokens are then projected to the sampled points as semantic features, allowing the geometric decoder to start from cross-view conditioned representations for point matching.
 
 \subsection{Intra-view Structure Preservation}
+\label{sec:method_isp}
 To stabilize CVSI, we further introduce intra-view structure preservation (ISP) to preserve the intrinsic intra-view organization of visual tokens during cross-view interaction. 
-The key idea is that CVSI should enhance cross-view semantic compatibility without destroying the rich semantic and structural information already encoded by the VFM within each view.
+The key idea is that CVSI should enhance cross-view semantic compatibility without destroying the rich structural information already encoded by the VFM within each view.
 
 We therefore treat $\mathbf{X}^{q}$ and $\mathbf{X}^{r}$ as teacher tokens before CVSI, and $\tilde{\mathbf{X}}^{q}$ and $\tilde{\mathbf{X}}^{r}$ as student tokens after CVSI. 
 For each view $v\in\{q,r\}$, let $M_v$ denote the number of tokens in that view. We first define the teacher similarity matrix from the pre-interaction tokens:
@@ -154,14 +164,14 @@ The final token structure preservation loss averages the two views:
 This regularization preserves the structural topology of the original token manifold, so that CVSI learns to reweight semantically relevant regions across views rather than collapsing unrelated tokens into an over-smoothed representation.
 
 \subsection{Reference-anchored Geometric Consistency}
-To make the semantic prior induced by CVSI beneficial for 3D matching, we further impose reference-anchored geometric consistency (RAGC) on the decoded point features to enhance the consistency of point cloud spatial representations, inspired by the explicit 3D representation learning in~\cite{wang2025vggt}. 
-Specifically, we introduce an auxiliary RAGC loss that regularizes the point features in a shared reference frame, so that semantically related regions are also encouraged to remain geometrically consistent.
+\label{sec:method_ragc}
 
-To stabilize network training, we adopt the reference-anchored coordinate (RAC) normalization strategy of~\cite{one2any2025} and define an RAC space from the reference point cloud $\mathcal{P}^{r}=\{p_i^r\}_{i=1}^{N}$. 
-Unlike~\cite{one2any2025}, we do not predict a full RAC map or use RAC as the primary pose prediction space. 
-Instead, we apply RAC supervision only to the sampled points as an auxiliary signal to enforce geometric consistency in the learned point features. 
+To make the CVSI prior beneficial for 3D matching, we impose a reference-anchored geometric consistency (RAGC) loss on the decoded point features, inspired by explicit 3D representation learning~\cite{wang2025vggt}.
+RAGC supervises auxiliary coordinate prediction in a shared reference frame, encouraging the features to couple cross-view semantic compatibility with geometric consistency for reliable correspondence estimation.
+
+To stabilize network training, we adopt the reference-anchored coordinate (RAC) normalization strategy of~\cite{one2any2025} and define an RAC space from the reference point cloud $\mathcal{P}^{r}=\{p_i^r\}_{i=1}^{N}$.  
 Let $\mathbf{c}^{r}$ denote the center of $\mathcal{P}^{r}$, and $w^{r}$ denote the maximum distance from the reference points to $\mathbf{c}^{r}$. 
-The corresponding affine normalization matrix is:
+The corresponding similarity normalization transform is:
 \begin{equation}
 \begin{gathered}
 s^{r} = \frac{1}{1.1\,w^{r}}, \qquad
@@ -182,7 +192,8 @@ Based on $\mathbf{S}^{r}$, we define the RAC targets for the reference and query
 u_j^{r} = \mathcal{T}_{\mathbf{S}^{r}}(p_j^{r}), \qquad
 u_i^{q} = \mathcal{T}_{\mathbf{S}^{r}}(R^{*}p_i^{q}+t^{*})
 \end{equation}
-where $\mathcal{T}_{\mathbf{S}^{r}}(\cdot)$ denotes the RAC transform induced by $\mathbf{S}^{r}$, and $(R^{*},t^{*})$ is the ground-truth relative pose. In this way, both views are supervised in the same anchored geometry, so semantically matched regions are encouraged to converge to nearby RAC locations.
+where $\mathcal{T}_{\mathbf{S}^{r}}(\cdot)$ denotes the RAC transform induced by $\mathbf{S}^{r}$, and $(R^{*},t^{*})$ is the ground-truth relative pose. 
+In this way, reference points and ground-truth aligned query points are represented in the same reference-anchored coordinate system. 
 
 To inject this constraint into feature learning, we feed the fused point features $\mathbf{F}^{q}$ and $\mathbf{F}^{r}$ into a multi-layer MLP. Concretely, the MLP predicts RAC coordinates by $\hat{\mathbf{U}}^{q}=f(\mathbf{F}^{q})$ and $\hat{\mathbf{U}}^{r}=f(\mathbf{F}^{r})$, where $f(\cdot)$ denotes the mapping function. Let $\rho(\cdot,\cdot)$ denote the SmoothL1 loss. We then supervise the predicted coordinates $\hat{\mathbf{U}}^{q}=\{\hat{u}_i^{q}\}_{i=1}^{N}$ and $\hat{\mathbf{U}}^{r}=\{\hat{u}_j^{r}\}_{j=1}^{N}$ with:
 \begin{equation}
@@ -195,9 +206,11 @@ To inject this constraint into feature learning, we feed the fused point feature
 \frac{1}{N}\sum_{j=1}^{N}\rho(\hat{u}_{j}^{r},u_{j}^{r})
 \right)
 \end{equation}
-This loss makes RAC a geometric consensus signal for the fused representation. As a result, the decoded point features are encouraged to form more consistent spatial representations in a common reference-anchored geometry, which improves the stability and discriminability of cross-view correspondence estimation.
+This loss turns RAC into a geometric consensus signal for the fused representation. 
+By anchoring the decoded point features to a common reference geometry, it complements the semantic compatibility learned by CVSI and improves the stability and discriminability of cross-view correspondence estimation.
 
 \subsection{Training objective}
+\label{sec:method_training}
 
 Our training objective consists of three parts: a matching loss for correspondence learning, the RAGC loss for geometric consistency, and the ISP loss for structural regularization.
 
