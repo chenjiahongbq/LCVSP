@@ -1,8 +1,10 @@
-\begin{table}[ht]
+\begin{table}[!t]
 	\centering
     \refstepcounter{table}
     \begin{justify}
-    \small Table \Roman{table}: Ablation on the main components on the YCB-V~\cite{posecnn} dataset. We report the results with both DINOv2~\cite{oquab2023dinov2} and DINOv3~\cite{simeoni2025dinov3} backbones. (*) denotes the use of shared cross-attention weights.
+    \small Table \Roman{table}: Ablation study of the backbone and proposed components on the YCB-V~\cite{posecnn} dataset. 
+	Results are reported with DINOv2~\cite{oquab2023dinov2} and DINOv3~\cite{simeoni2025dinov3} backbones. 
+	(*) denotes the variant with shared cross-attention weights between the query and reference branches.
     \end{justify}
     \label{tab:ablation_main}
 	\setlength{\tabcolsep}{4.2pt}

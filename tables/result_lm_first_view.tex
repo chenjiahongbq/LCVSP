@@ -3,8 +3,8 @@
     \refstepcounter{table}
     \begin{justify}
     \small Table \Roman{table}: Pose estimation results on LINEMOD~\cite{hinterstoisser2012model} dataset. 
-    In the top part of the table, we show results for multi-view approaches while in the bottom part, we compare single-view methods. 
-    Note that for all single-view methods, the first view is used as the reference. 
+    The upper block reports multi-reference methods, and the lower block reports single-reference methods. 
+    For all single-reference image methods, the first view is used as the reference. 
     We report the recall of ADD(-S)-0.1d metric. 
     Results of multi-view methods are taken from FoundationPose~\cite{foundationposewen2024}. 
     \end{justify}
@@ -12,7 +12,7 @@
     \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{lc c c c c c c c c c c c c c c c}
 \toprule
-Methods & Modality  & Ref. Images & \textbf{ape} & \textbf{benchwise} & \textbf{cam} & \textbf{can} & \textbf{cat} &  \textbf{driller} & \textbf{duck} & \textbf{eggbox} & \textbf{glue} & \textbf{holepuncher} & \textbf{iron} & \textbf{lamp} & \textbf{phone} & \textbf{Mean} \\
+Methods & Modality  & Ref. Images & \textbf{ape} & \textbf{benchvise} & \textbf{cam} & \textbf{can} & \textbf{cat} &  \textbf{driller} & \textbf{duck} & \textbf{eggbox} & \textbf{glue} & \textbf{holepuncher} & \textbf{iron} & \textbf{lamp} & \textbf{phone} & \textbf{Mean} \\
 \midrule
 OnePose \cite{sun2022onepose} & RGB & 200 & 11.8 & 92.6 & 88.1 & 77.2 & 47.9 & 74.5 & 34.2 & 71.3 & 37.5 & 54.9 & 89.2 & 87.6 & 60.6 & 63.6 \\
 OnePose++ \cite{he2022onepose++} & RGB  & 200 & 31.2 & \textbf{97.3} & 88.0 & \textbf{89.8} & 70.4 & \textbf{92.5} & 42.3 & \textbf{99.7} & 48.0 & 69.7 & \textbf{97.4} & \textbf{97.8} & 76.0 & 76.9 \\

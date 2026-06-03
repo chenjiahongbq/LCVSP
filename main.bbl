@@ -49,6 +49,7 @@
     \verb http://jmlr.org/papers/v22/19-804.html
     \endverb
     \field{volume}{22}
+    \field{journaltitle}{JMLR}
     \field{year}{2021}
   \endentry
 
@@ -134,6 +135,7 @@
     \strng{fullhash}{TJTTSBXYFDBS1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{CoRL}
     \field{pages}{306\bibrangedash 316}
     \field{title}{Deep Object Pose Estimation for Semantic Robotic Grasping of Household Objects}
     \field{year}{2018}
@@ -188,7 +190,7 @@
     \field{year}{2020}
   \endentry
 
-  \entry{huang2018cooperative}{article}{}{}
+  \entry{huang2018cooperative}{inproceedings}{}{}
     \name{author}{6}{}{%
       {{hash=HS}{%
          family={Huang},
@@ -231,8 +233,8 @@
     \strng{fullhash}{HSQSXYZYWYNZSC1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{NeurIPS}
     \field{title}{Cooperative holistic scene understanding: Unifying 3d object, layout, and camera pose estimation}
-    \field{volume}{31}
     \field{year}{2018}
   \endentry
 
@@ -265,6 +267,7 @@
     \field{pages}{2633\bibrangedash 2651}
     \field{title}{Pose estimation for augmented reality: a hands-on survey}
     \field{volume}{22}
+    \field{journaltitle}{IEEE Transactions on Visualization and Computer Graphics}
     \field{year}{2015}
   \endentry
 
@@ -317,7 +320,7 @@
     \field{year}{2019}
   \endentry
 
-  \entry{posecnn}{article}{}{}
+  \entry{posecnn}{inproceedings}{}{}
     \name{author}{4}{}{%
       {{hash=XY}{%
          family={Xiang},
@@ -348,6 +351,7 @@
     \strng{fullhash}{XYSTNVFD1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{RSS}
     \field{title}{{PoseCNN}: A Convolutional Neural Network for {6D} Object Pose Estimation in Cluttered Scenes}
     \field{year}{2018}
   \endentry
@@ -506,7 +510,7 @@
     \strng{fullhash}{SYSMFTRJNNBBSDTF1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}
+    \field{booktitle}{CVPR}
     \field{pages}{6738\bibrangedash 6748}
     \field{title}{Zebrapose: Coarse to fine surface encoding for 6dof object pose estimation}
     \field{year}{2022}
@@ -790,7 +794,7 @@
     \strng{fullhash}{WJLZWZGBSYYQ1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF International Conference on Computer Vision}
+    \field{booktitle}{ICCV}
     \field{pages}{14866\bibrangedash 14875}
     \field{title}{Deterministic Object Pose Confidence Region Estimation}
     \field{year}{2025}
@@ -851,6 +855,32 @@
     \field{title}{Gdrnpp: A geometry-guided and fully learning-based object pose estimator}
     \field{journaltitle}{IEEE Transactions on Pattern Analysis and Machine Intelligence}
     \field{year}{2025}
+  \endentry
+
+  \entry{Ha_2026_CVPR}{inproceedings}{}{}
+    \name{author}{2}{}{%
+      {{hash=HY}{%
+         family={Ha},
+         familyi={H\bibinitperiod},
+         given={Yoonwoo},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=MH}{%
+         family={Moon},
+         familyi={M\bibinitperiod},
+         given={Hyungpil},
+         giveni={H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HYMH1}
+    \strng{fullhash}{HYMH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{CVPR Findings}
+    \field{pages}{1525\bibrangedash 1534}
+    \field{title}{RACE-6D: Real-time Accurate Coarse-to-finE Object 6D Pose Transformer}
+    \field{year}{2026}
+    \warn{\item Invalid format of field 'month'}
   \endentry
 
   \entry{liu2024deep}{article}{}{}
@@ -1223,7 +1253,7 @@
     \field{year}{2021}
   \endentry
 
-  \entry{li_NeurIPS21_equipose}{article}{}{}
+  \entry{li_NeurIPS21_equipose}{inproceedings}{}{}
     \name{author}{7}{}{%
       {{hash=LX}{%
          family={Li},
@@ -1272,8 +1302,8 @@
     \strng{fullhash}{LXWYYLGLJAASSWH1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{NeurIPS}
     \field{title}{Leveraging {SE(3)} Equivariance for Self-supervised Category-Level Object Pose Estimation from Point Clouds}
-    \field{volume}{34}
     \field{year}{2021}
   \endentry
 
@@ -1338,10 +1368,60 @@
     \strng{fullhash}{CYDYZGMFZCZRTFNNBB1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}
+    \field{booktitle}{CVPR}
     \field{pages}{9959\bibrangedash 9969}
     \field{title}{Secondpose: Se (3)-consistent dual-stream feature fusion for category-level pose estimation}
     \field{year}{2024}
+  \endentry
+
+  \entry{Ren_2026_CVPR}{inproceedings}{}{}
+    \name{author}{6}{}{%
+      {{hash=RH}{%
+         family={Ren},
+         familyi={R\bibinitperiod},
+         given={Huan},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=CY}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Yihan},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=WC}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Chuxin},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=LN}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Nailong},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=YW}{%
+         family={Yang},
+         familyi={Y\bibinitperiod},
+         given={Wenfei},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=ZT}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Tianzhu},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RH+1}
+    \strng{fullhash}{RHCYWCLNYWZT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{CVPR}
+    \field{pages}{14315\bibrangedash 14324}
+    \field{title}{ComPose: A Unified Completion-Pose Framework for Robust Category-Level Object Pose Estimation}
+    \field{year}{2026}
+    \warn{\item Invalid format of field 'month'}
   \endentry
 
   \entry{park2020latentfusion}{inproceedings}{}{}
@@ -1375,7 +1455,7 @@
     \strng{fullhash}{PKMAXYFD1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF conference on computer vision and pattern recognition}
+    \field{booktitle}{CVPR}
     \field{pages}{10710\bibrangedash 10719}
     \field{title}{Latentfusion: End-to-end differentiable reconstruction and rendering for unseen object pose estimation}
     \field{year}{2020}
@@ -1451,6 +1531,7 @@
     \strng{fullhash}{LYMLMATSBSTJCJAMFDSJ1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{CoRL}
     \field{pages}{715\bibrangedash 725}
     \field{title}{MegaPose: 6D Pose Estimation of Novel Objects via Render \& Compare}
     \field{year}{2023}
@@ -1582,6 +1663,38 @@
     \field{year}{2024}
   \endentry
 
+  \entry{Shi_2026_CVPR}{inproceedings}{}{}
+    \name{author}{3}{}{%
+      {{hash=SW}{%
+         family={Shi},
+         familyi={S\bibinitperiod},
+         given={Wubin},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=GS}{%
+         family={Gai},
+         familyi={G\bibinitperiod},
+         given={Shaoyan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=DF}{%
+         family={Da},
+         familyi={D\bibinitperiod},
+         given={Feipeng},
+         giveni={F\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SWGSDF1}
+    \strng{fullhash}{SWGSDF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{CVPR}
+    \field{pages}{4698\bibrangedash 4707}
+    \field{title}{PoseGaussian: 6D Pose Estimation for Unseen Objects via Sparse-View Object-Level 3D Gaussian Splatting}
+    \field{year}{2026}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
   \entry{Liu_2025_CVPR}{inproceedings}{}{}
     \name{author}{6}{}{%
       {{hash=LX}{%
@@ -1625,14 +1738,14 @@
     \strng{fullhash}{LXWGZRZCTFJX1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
+    \field{booktitle}{CVPR}
     \field{pages}{22023\bibrangedash 22034}
     \field{title}{UNOPose: Unseen Object Pose Estimation with an Unposed RGB-D Reference Image}
     \field{month}{06}
     \field{year}{2025}
   \endentry
 
-  \entry{che2026cog}{article}{}{}
+  \entry{che2026cog}{inproceedings}{}{}
     \name{author}{4}{}{%
       {{hash=CY}{%
          family={Che},
@@ -1663,9 +1776,11 @@
     \strng{fullhash}{CYWJZHKA1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{CVPR}
+    \field{pages}{11567\bibrangedash 11578}
     \field{title}{COG: Confidence-aware Optimal Geometric Correspondence for Unsupervised Single-reference Novel Object Pose Estimation}
-    \field{journaltitle}{arXiv preprint arXiv:2603.00493}
     \field{year}{2026}
+    \warn{\item Invalid format of field 'month'}
   \endentry
 
   \entry{liu2026scalable}{article}{}{}
@@ -1785,7 +1900,7 @@
     \strng{fullhash}{NVNGTPGHYMRSMLV1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}
+    \field{booktitle}{CVPR}
     \field{pages}{17923\bibrangedash 17932}
     \field{title}{Nope: Novel object pose estimation from a single image}
     \field{year}{2024}
@@ -1840,6 +1955,7 @@
     \strng{fullhash}{FZPPWPJYXDJHWZ1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{CVPR Workshops}
     \field{title}{Pope: 6-dof promptable pose estimation of any object, in any scene, with one reference}
     \field{year}{2024}
   \endentry
@@ -1881,8 +1997,8 @@
     \strng{fullhash}{CJBDOCCAPF1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{CVPR}
     \field{title}{Open-vocabulary object 6D pose estimation}
-    \field{journaltitle}{IEEE/CVF Computer Vision and Pattern Recognition Conference (CVPR)}
     \field{year}{2024}
   \endentry
 
@@ -1984,7 +2100,7 @@
     \strng{fullhash}{LMLSCATPVGLTF1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
+    \field{booktitle}{CVPR}
     \field{pages}{6457\bibrangedash 6467}
     \field{title}{One2Any: One-Reference 6D Pose Estimation for Any Object}
     \field{year}{2025}
@@ -2034,7 +2150,7 @@
     \strng{fullhash}{LTWBKMKGKISYKJ1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}
+    \field{booktitle}{CVPR}
     \field{pages}{11633\bibrangedash 11643}
     \field{title}{Any6D: Model-free 6D pose estimation of novel objects}
     \field{year}{2025}
@@ -2077,7 +2193,7 @@
     \strng{fullhash}{ZDLAWWYWZD1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the AAAI Conference on Artificial Intelligence}
+    \field{booktitle}{AAAI}
     \field{number}{16}
     \field{pages}{14122\bibrangedash 14130}
     \field{title}{CoordAR: One-Reference 6D Pose Estimation of Novel Objects via Autoregressive Coordinate Map Generation}
@@ -2085,7 +2201,7 @@
     \field{year}{2026}
   \endentry
 
-  \entry{kuang2025conceptpose}{article}{}{}
+  \entry{kuang2025conceptpose}{inproceedings}{}{}
     \name{author}{6}{}{%
       {{hash=KL}{%
          family={Kuang},
@@ -2128,9 +2244,11 @@
     \strng{fullhash}{KLVYSMZJNPDPBB1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{CVPR}
+    \field{pages}{26582\bibrangedash 26592}
     \field{title}{ConceptPose: Training-Free Zero-Shot Object Pose Estimation using Concept Vectors}
-    \field{journaltitle}{arXiv preprint arXiv:2512.09056}
-    \field{year}{2025}
+    \field{year}{2026}
+    \warn{\item Invalid format of field 'month'}
   \endentry
 
   \entry{oquab2023dinov2}{article}{}{}
@@ -2344,53 +2462,52 @@
     \field{year}{2023}
   \endentry
 
-  \entry{wang2025vggt}{inproceedings}{}{}
+  \entry{brachmann2014learning}{inproceedings}{}{}
     \name{author}{6}{}{%
-      {{hash=WJ}{%
-         family={Wang},
-         familyi={W\bibinitperiod},
-         given={Jianyuan},
-         giveni={J\bibinitperiod},
+      {{hash=BE}{%
+         family={Brachmann},
+         familyi={B\bibinitperiod},
+         given={Eric},
+         giveni={E\bibinitperiod},
       }}%
-      {{hash=CM}{%
-         family={Chen},
-         familyi={C\bibinitperiod},
-         given={Minghao},
-         giveni={M\bibinitperiod},
-      }}%
-      {{hash=KN}{%
-         family={Karaev},
+      {{hash=KA}{%
+         family={Krull},
          familyi={K\bibinitperiod},
-         given={Nikita},
-         giveni={N\bibinitperiod},
-      }}%
-      {{hash=VA}{%
-         family={Vedaldi},
-         familyi={V\bibinitperiod},
-         given={Andrea},
+         given={Alexander},
          giveni={A\bibinitperiod},
       }}%
+      {{hash=MF}{%
+         family={Michel},
+         familyi={M\bibinitperiod},
+         given={Frank},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=GS}{%
+         family={Gumhold},
+         familyi={G\bibinitperiod},
+         given={Stefan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Shotton},
+         familyi={S\bibinitperiod},
+         given={Jamie},
+         giveni={J\bibinitperiod},
+      }}%
       {{hash=RC}{%
-         family={Rupprecht},
+         family={Rother},
          familyi={R\bibinitperiod},
-         given={Christian},
+         given={Carsten},
          giveni={C\bibinitperiod},
       }}%
-      {{hash=ND}{%
-         family={Novotny},
-         familyi={N\bibinitperiod},
-         given={David},
-         giveni={D\bibinitperiod},
-      }}%
     }
-    \strng{namehash}{WJ+1}
-    \strng{fullhash}{WJCMKNVARCND1}
+    \strng{namehash}{BE+1}
+    \strng{fullhash}{BEKAMFGSSJRC1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the Computer Vision and Pattern Recognition Conference}
-    \field{pages}{5294\bibrangedash 5306}
-    \field{title}{Vggt: Visual geometry grounded transformer}
-    \field{year}{2025}
+    \field{booktitle}{ECCV}
+    \field{title}{Learning {6D} object pose estimation using {3D} object coordinates}
+    \field{year}{2014}
   \endentry
 
   \entry{hodan2018bop}{inproceedings}{}{}
@@ -2468,54 +2585,6 @@
     \field{year}{2018}
   \endentry
 
-  \entry{brachmann2014learning}{inproceedings}{}{}
-    \name{author}{6}{}{%
-      {{hash=BE}{%
-         family={Brachmann},
-         familyi={B\bibinitperiod},
-         given={Eric},
-         giveni={E\bibinitperiod},
-      }}%
-      {{hash=KA}{%
-         family={Krull},
-         familyi={K\bibinitperiod},
-         given={Alexander},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=MF}{%
-         family={Michel},
-         familyi={M\bibinitperiod},
-         given={Frank},
-         giveni={F\bibinitperiod},
-      }}%
-      {{hash=GS}{%
-         family={Gumhold},
-         familyi={G\bibinitperiod},
-         given={Stefan},
-         giveni={S\bibinitperiod},
-      }}%
-      {{hash=SJ}{%
-         family={Shotton},
-         familyi={S\bibinitperiod},
-         given={Jamie},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=RC}{%
-         family={Rother},
-         familyi={R\bibinitperiod},
-         given={Carsten},
-         giveni={C\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{BE+1}
-    \strng{fullhash}{BEKAMFGSSJRC1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{ECCV}
-    \field{title}{Learning {6D} object pose estimation using {3D} object coordinates}
-    \field{year}{2014}
-  \endentry
-
   \entry{hinterstoisser2012model}{inproceedings}{}{}
     \name{author}{7}{}{%
       {{hash=HS}{%
@@ -2568,7 +2637,7 @@
     \strng{fullhash}{HSLVISHSBGKKNN1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Asian conference on computer vision}
+    \field{booktitle}{ACCV}
     \field{pages}{548\bibrangedash 562}
     \field{title}{Model based training, detection and pose estimation of texture-less 3d objects in heavily cluttered scenes}
     \field{year}{2012}
@@ -2990,7 +3059,7 @@
     \strng{fullhash}{HZWGZCZRLXJX1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the Computer Vision and Pattern Recognition Conference}
+    \field{booktitle}{CVPR}
     \field{pages}{22055\bibrangedash 22066}
     \field{title}{Givepose: Gradual intra-class variation elimination for rgb-based category-level object pose estimation}
     \field{year}{2025}
@@ -3045,7 +3114,7 @@
     \strng{fullhash}{LWXHHJJHYPKNNBB1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the Computer Vision and Pattern Recognition Conference}
+    \field{booktitle}{CVPR}
     \field{pages}{27154\bibrangedash 27165}
     \field{title}{Gce-pose: Global context enhancement for category-level object pose estimation}
     \field{year}{2025}
@@ -3112,7 +3181,7 @@
     \strng{fullhash}{LXPYWLZXZMFYYJLCCQ1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF International Conference on Computer Vision}
+    \field{booktitle}{ICCV}
     \field{pages}{5990\bibrangedash 6000}
     \field{title}{Cleanpose: Category-level object pose estimation via causal learning and knowledge distillation}
     \field{year}{2025}
@@ -3149,7 +3218,7 @@
     \strng{fullhash}{RHYWZSZT1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the Computer Vision and Pattern Recognition Conference}
+    \field{booktitle}{CVPR}
     \field{pages}{1170\bibrangedash 1179}
     \field{title}{Rethinking correspondence-based category-level object pose estimation}
     \field{year}{2025}
@@ -3303,7 +3372,7 @@
     \strng{fullhash}{KAMERNMHRCGLXTWSBACLWY+1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF international conference on computer vision}
+    \field{booktitle}{ICCV}
     \field{pages}{4015\bibrangedash 4026}
     \field{title}{Segment anything}
     \field{year}{2023}
@@ -3400,7 +3469,7 @@
     \field{year}{2022}
   \endentry
 
-  \entry{he2022onepose++}{article}{}{}
+  \entry{he2022onepose++}{inproceedings}{}{}
     \name{author}{6}{}{%
       {{hash=HX}{%
          family={He},
@@ -3443,9 +3512,9 @@
     \strng{fullhash}{HXSJWYHDBHZX1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{NeurIPS}
     \field{pages}{35103\bibrangedash 35115}
     \field{title}{Onepose++: Keypoint-free one-shot object pose estimation without CAD models}
-    \field{volume}{35}
     \field{year}{2022}
   \endentry
 
@@ -3569,6 +3638,7 @@
     \field{pages}{239\bibrangedash 256}
     \field{title}{A Method for Registration of 3-{D} Shapes}
     \field{volume}{14}
+    \field{journaltitle}{IEEE Transactions on Pattern Analysis and Machine Intelligence}
     \field{year}{1992}
   \endentry
 
@@ -3600,6 +3670,7 @@
     \strng{fullhash}{SAHDTS1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{RSS}
     \field{pages}{435}
     \field{title}{{Generalized-ICP.}}
     \field{volume}{2}
@@ -3739,7 +3810,7 @@
     \strng{fullhash}{SJSZWYBHZX1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF conference on computer vision and pattern recognition}
+    \field{booktitle}{CVPR}
     \field{pages}{8922\bibrangedash 8931}
     \field{title}{LoFTR: Detector-free local feature matching with transformers}
     \field{year}{2021}
@@ -3865,6 +3936,55 @@
     \field{year}{2025}
   \endentry
 
+  \entry{wang2025vggt}{inproceedings}{}{}
+    \name{author}{6}{}{%
+      {{hash=WJ}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Jianyuan},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=CM}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Minghao},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=KN}{%
+         family={Karaev},
+         familyi={K\bibinitperiod},
+         given={Nikita},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=VA}{%
+         family={Vedaldi},
+         familyi={V\bibinitperiod},
+         given={Andrea},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=RC}{%
+         family={Rupprecht},
+         familyi={R\bibinitperiod},
+         given={Christian},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=ND}{%
+         family={Novotny},
+         familyi={N\bibinitperiod},
+         given={David},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WJ+1}
+    \strng{fullhash}{WJCMKNVARCND1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{CVPR}
+    \field{pages}{5294\bibrangedash 5306}
+    \field{title}{Vggt: Visual geometry grounded transformer}
+    \field{year}{2025}
+  \endentry
+
   \entry{haugaard2022surfemb}{inproceedings}{}{}
     \name{author}{2}{}{%
       {{hash=HRL}{%
@@ -3890,7 +4010,7 @@
     \field{year}{2022}
   \endentry
 
-  \entry{qi2017pointnet}{article}{}{}
+  \entry{qi2017pointnet}{inproceedings}{}{}
     \name{author}{4}{}{%
       {{hash=QCR}{%
          family={Qi},
@@ -3921,11 +4041,8 @@
     \strng{fullhash}{QCRSHMKGLJ1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{number}{2}
-    \field{pages}{4}
+    \field{booktitle}{CVPR}
     \field{title}{{PointNet}: Deep learning on point sets for {3D} classification and segmentation}
-    \field{volume}{1}
-    \field{journaltitle}{CVPR}
     \field{year}{2017}
   \endentry
 
@@ -4070,6 +4187,7 @@
     \strng{fullhash}{PAGSMFLABJCGKTLZGNAL+1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{NeurIPS}
     \field{pages}{8026\bibrangedash 8037}
     \field{title}{{PyTorch}: An Imperative Style, High-performance Deep Learning Library}
     \field{year}{2019}
@@ -4216,6 +4334,7 @@
     \strng{fullhash}{HTSMLYNVNWGBEDBLVRCMJ1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{CVPR Workshops}
     \field{title}{BOP Challenge 2023 on Detection, Segmentation and Pose Estimation of Seen and Unseen Rigid Objects}
     \field{year}{2024}
   \endentry
@@ -4391,6 +4510,7 @@
     \strng{fullhash}{KDPBJ1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{ICLR}
     \field{title}{Adam: {A} Method for Stochastic Optimization}
     \field{year}{2015}
   \endentry
@@ -4408,6 +4528,7 @@
     \strng{fullhash}{ILFH1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
+    \field{booktitle}{ICLR}
     \field{title}{{SGDR:} Stochastic Gradient Descent with Warm Restarts}
     \field{year}{2017}
   \endentry
@@ -4440,7 +4561,7 @@
     \strng{fullhash}{HTMJOS1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{European conference on computer vision}
+    \field{booktitle}{ECCV}
     \field{pages}{606\bibrangedash 619}
     \field{title}{On evaluation of 6D object pose estimation}
     \field{year}{2016}
@@ -4514,7 +4635,7 @@
     \field{year}{2019}
   \endentry
 
-  \entry{chen2022utopic}{inproceedings}{}{}
+  \entry{chen2022utopic}{article}{}{}
     \name{author}{8}{}{%
       {{hash=CZ}{%
          family={Chen},
@@ -4565,17 +4686,17 @@
          giveni={M\bibinitperiod},
       }}%
     }
-    \list{organization}{1}{%
+    \list{publisher}{1}{%
       {Wiley Online Library}%
     }
     \strng{namehash}{CZ+1}
     \strng{fullhash}{CZCHGLYXWJGYQJWM1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Computer Graphics Forum}
     \field{pages}{87\bibrangedash 98}
     \field{title}{UTOPIC: Uncertainty-aware Overlap Prediction Network for Partial Point Cloud Registration}
     \field{volume}{41}
+    \field{journaltitle}{Computer Graphics Forum}
     \field{year}{2022}
   \endentry
 
@@ -4634,7 +4755,7 @@
     \strng{fullhash}{WJRCND1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF International Conference on Computer Vision}
+    \field{booktitle}{ICCV}
     \field{pages}{9773\bibrangedash 9783}
     \field{title}{Posediffusion: Solving pose estimation via diffusion-aided bundle adjustment}
     \field{year}{2023}
@@ -4692,7 +4813,7 @@
     \strng{fullhash}{LDG1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the seventh IEEE international conference on computer vision}
+    \field{booktitle}{ICCV}
     \field{pages}{1150\bibrangedash 1157}
     \field{title}{Object recognition from local scale-invariant features}
     \field{volume}{2}
@@ -4724,7 +4845,7 @@
     \strng{fullhash}{GCDANM1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}
+    \field{booktitle}{CVPR}
     \field{pages}{13082\bibrangedash 13091}
     \field{title}{Objectmatch: Robust registration using canonical object correspondences}
     \field{year}{2023}

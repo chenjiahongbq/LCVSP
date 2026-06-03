@@ -1,12 +1,15 @@
 \section{CONCLUSIONS}
 \label{sec:conclusion}
-This paper studied single-reference unseen object pose estimation and identified insufficient cross-view semantic interaction as a key limitation of existing correspondence-based methods.
-To address this issue, we proposed a geometry-consistent cross-view semantic interaction framework that enhances point features before geometric decoding.
-Specifically, CVSI enables dense semantic information exchange across views, ISP preserves the intrinsic intra-view token structure during interaction, and RAGC further regularizes the decoded point features with reference-anchored geometric consistency.
-Together, these designs improve the discriminability and robustness of cross-view correspondence estimation under large viewpoint changes and noisy masks.
-Extensive experiments on six benchmark datasets, together with additional evaluations under a challenging view pair protocol, demonstrate that the proposed method achieves strong and consistent improvements over prior single-reference methods.
+This paper studied single-reference unseen object 6D pose estimation and identified late sparse cross-view interaction as a key limitation of existing correspondence-based pipelines.
+In these methods, dense VFM features are usually projected to sparse point features before cross-view reasoning, which limits the use of visual-semantic cues for correspondence learning.
+To address this issue, we proposed a geometry-aware cross-view semantic prior learning framework.
+CVSI introduces cross-view semantic interaction at the dense VFM token level before geometric decoding, ISP preserves the intra-view token structure during this interaction, and RAGC grounds the decoded point features in a shared reference-anchored 3D space.
+Together, these components improve the joint semantic and geometric discriminability of correspondence features, leading to more reliable point cloud matching and weighted SVD pose estimation.
+Extensive experiments on six benchmark datasets under different view-pair settings, together with evaluations on a challenging view-pair protocol, demonstrate that the proposed method achieves state-of-the-art performance with comparable inference speed.
 
 \textbf{Limitations and Future Work.}
-Although the proposed method shows strong robustness, several limitations remain.
-The performance remains challenging under highly incomplete object masks and extremely large viewpoint changes.
-In future work, we plan to extend the single-reference setting by jointly taking multiple query views as input and explicitly modeling their geometric relationships, so that object reconstruction can be performed together with multi-view pose estimation. Such a direction may help alleviate the limitations caused by large viewpoint gaps and poor mask quality, while directly producing poses for multiple views.
+Despite these improvements, the proposed method remains limited by the input evidence available in the single-reference setting.
+When the query and reference views have near-zero overlap, or when segmentation masks remove discriminative object regions, reliable correspondences become difficult to establish.
+These cases reflect the inherent observability limits of single-reference correspondence-based pose estimation.
+In future work, we plan to extend the framework to incorporate multiple query observations and explicitly model their geometric relationships.
+Such a direction may increase object evidence, alleviate failures caused by large viewpoint gaps and incomplete masks, and support joint reasoning over object geometry and multi-view poses.

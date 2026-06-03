@@ -1,3 +1,13 @@
 \begin{abstract}
-
+Single-reference unseen object 6D pose estimation reduces object onboarding by estimating poses of arbitrary novel objects from only one RGB-D reference view.
+Although recent correspondence-based pipelines have achieved robust performance with vision foundation model (VFM) features, they usually introduce cross-view reasoning only after dense image tokens are projected into sparse point features.
+Such late sparse point-level interaction cannot fully exploit dense visual-semantic cues, including appearance, structure, and context, before geometric decoding.
+This limits the joint semantic and geometric discriminability of learned point features, making correspondence estimation still challenging under large viewpoint changes and noisy masks.
+We propose a geometry-aware cross-view semantic prior learning framework.
+Specifically, cross-view semantic interaction (CVSI) is performed at the dense VFM token level before projection, allowing query and reference tokens to exchange semantic context and form an early cross-view prior for point cloud matching.
+Since direct token interaction may distort the original VFM token structure, we introduce an intra-view structure preservation (ISP) loss to preserve the token affinity structure within each view.
+To further make this semantic prior useful for rigid 3D correspondence, we impose a reference-anchored geometric consistency (RAGC) loss on decoded point features, grounding them in a shared 3D reference frame.
+The final pose is recovered from learned correspondences through weighted SVD.
+We further construct a challenging view-pair protocol from the BOP Challenge datasets YCB-V and TUD-L to evaluate robustness under large viewpoint changes and mask perturbations.
+Extensive experiments on six benchmarks under different view-pair settings show that our method achieves state-of-the-art performance while maintaining comparable inference speed.
 \end{abstract}
