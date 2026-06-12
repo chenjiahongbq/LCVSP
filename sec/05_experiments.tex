@@ -234,10 +234,10 @@ This suggests that a moderate amount of sparse geometric decoding is sufficient 
 
 We then disable DTLI and strengthen only the sparse point-level interaction.
 Without DTLI, increasing SPLI from 3 to 5 layers improves AR$_{\text{BOP}}$ only marginally from 84.2\% to 84.6\% (E0 vs. G0), while the runtime increases from 0.686\,s to 0.777\,s.
-The parameter comparable SPLI-only variant H1 further increases the trainable parameters to 29.68M and the computation to 316.46 GFLOPs, but still obtains 84.6\% AR$_{\text{BOP}}$.
+The parameter comparable SPLI-only variant H1 further increases the trainable parameters to 29.68M and the computation to 316.46 GFLOPs, but still obtains 84.5\% AR$_{\text{BOP}}$.
 In contrast, our 3-layer DTLI-enabled model E1 achieves 86.7\% AR$_{\text{BOP}}$ with 28.88M trainable parameters and 249.02 GFLOPs.
-Compared with H1, E1 achieves a 2.1\% higher AR while using fewer parameters and 21.3\% fewer FLOPs.
-Compared with the 5-layer SPLI-only baseline G0, E1 also improves AR by 2.1\% with 13.8\% fewer FLOPs and lower runtime.
+Compared with H1, E1 achieves a 2.2\% higher AR$_{\text{BOP}}$ while using fewer parameters and 21.3\% fewer FLOPs.
+Compared with the 5-layer SPLI-only baseline G0, E1 also improves AR$_{\text{BOP}}$ by 2.1\% with 13.8\% fewer FLOPs and lower runtime.
 
 These results indicate that the main gain cannot be explained by simply increasing the depth, parameter count, or computation of the geometric decoder.
 Sparse point-level interaction is necessary for geometry-aware matching, but allocating more capacity only to the late geometric decoder gives limited returns.
