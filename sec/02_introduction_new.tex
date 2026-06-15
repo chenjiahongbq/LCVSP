@@ -12,45 +12,47 @@ A common solution is to follow a correspondence-based formulation~\cite{Liu_2025
 The central challenge is to make these correspondences reliable under large viewpoint changes and noisy observations.
 Vision foundation models (VFMs)~\cite{oquab2023dinov2,simeoni2025dinov3} provide strong visual representations and have recently been adopted in single-reference pose estimation.
 However, existing methods typically use VFM features as intra-view descriptors.
-As illustrated in Fig.~\ref{teaser}(a), dense VFM feature maps are first extracted independently from the query and reference images, projected onto sampled foreground point clouds, and then processed by a geometry decoder~\cite{qin2023geotransformer} for point matching and pose recovery. 
-Although the geometric decoder may contain point-level cross-attention, such interaction is introduced only after dense image tokens have been sparsified into a limited set of point features.
-At this late stage, the decoder mainly operates on sparse geometry embeddings, while the appearance, spatial structure, and contextual relations encoded by VFM tokens have not been explicitly conditioned across views before matching.
-As a result, the learned point features may lack joint semantic and geometric discriminability: they can encode local 3D consistency, but remain weak at distinguishing truly corresponding object regions from regions that are geometrically plausible yet semantically unrelated.
+As illustrated in Fig.~\ref{teaser}(a), dense VFM feature maps are extracted independently from the query and reference images, projected onto sampled foreground point clouds, and then processed by a geometric decoder~\cite{qin2023geotransformer} for point matching and pose recovery.
+This design has been effective for geometry-aware matching, but it does not fully condition dense visual-semantic cues across views before geometric decoding.
+Appearance, part structure, and contextual relations encoded by VFM tokens are therefore weakened when they are used only as independent view-wise descriptors.
+As a result, the decoded point features may lack joint semantic and geometric discriminability: they can encode local 3D consistency, but remain weak at distinguishing truly corresponding object regions from geometrically plausible yet semantically unrelated regions.
 
 This limitation becomes evident in two typical cases.
 First, under noisy segmentation masks, as shown in Fig.~\ref{teaser}(a), the sampled foreground point cloud may contain nearby objects whose local geometry resembles the target.
 If the decoder mainly relies on geometry at this stage, these distractor points can receive high matching salience and lead to false correspondences.
 Second, under large viewpoint changes, the visible overlap between the query and reference observations becomes sparse and spatially ambiguous, as shown in Fig.~\ref{fig:large_view}.
-In both cases, reliable matching requires a cross-view semantic prior before geometric decoding, so that subsequent point-level correspondence learning can be guided by reference-conditioned visual semantics rather than relying only on sparse geometric cues.
+In both cases, reliable matching requires a cross-view semantic prior before geometric decoding, so that point-level correspondence learning can be guided by reference-conditioned visual semantics rather than relying only on sparse geometric cues.
 
 \input{figs/large_view}
-Motivated by this observation, we propose a cross-view semantic interaction framework for single-reference unseen object pose estimation.
-As shown in Fig.~\ref{teaser}(b), our method introduces cross-view semantic interaction (CVSI) before token-to-point projection and geometric decoding.
-Instead of feeding independently extracted query and reference VFM features directly into the geometric decoder, CVSI allows dense tokens from the two views to exchange semantic context and condition each other at the image token level.
-The resulting tokens encode a visual-semantic prior conditioned by the reference view, which is then projected onto the sampled RGB-D point clouds and fused with geometry-aware embeddings for correspondence estimation.
-In this way, the geometric decoder starts from point features that already contain cross-view semantic compatibility, rather than relying only on late interaction between sparse point features.
-Directly applying cross-view attention to dense VFM tokens, however, may distort the original token organization learned by the foundation model.
-To stabilize this process, we introduce an intra-view structure preservation (ISP) loss.
-ISP regularizes the relative affinity structure of tokens within each view before and after CVSI, encouraging cross-view conditioning to enhance semantic compatibility without collapsing the intra-view token topology.
-Furthermore, a visual-semantic prior is useful for 6D pose estimation only when it is consistent with 3D geometry.
-We therefore introduce an auxiliary reference-anchored geometric consistency (RAGC) loss on the decoded point features.
-RAGC supervises query and reference point features to predict coordinates in a shared reference-anchored space, thereby grounding the learned visual-semantic prior in a common 3D representation.
-Together, these components improve the reliability of point cloud correspondences under large viewpoint changes, low overlap, and noisy masks.
-Extensive experiments on LM-O~\cite{brachmann2014learning}, TUD-L~\cite{hodan2018bop}, YCB-V~\cite{posecnn}, REAL275~\cite{wang2019nocs}, Toyota-Light~\cite{hodan2018bop}, and LM~\cite{hinterstoisser2012model} demonstrate that our method achieves state-of-the-art performance across different view pair settings.
-We further construct a challenging view-pair protocol from the BOP Challenge datasets YCB-V~\cite{posecnn} and TUD-L~\cite{hodan2018bop} to explicitly evaluate robustness to large viewpoint changes and noisy masks.
+
+Motivated by this observation, we build the correspondence pipeline around an early cross-view semantic prior.
+As shown in Fig.~\ref{teaser}(b), our method introduces cross-view semantic interaction (CVSI) at the dense VFM token level before projection and geometric decoding.
+Instead of treating query and reference VFM features as independent intra-view descriptors, CVSI allows dense tokens from the two views to exchange semantic context and condition each other.
+The resulting tokens form a visual semantic prior conditioned cross views.
+When fused with geometry-aware embeddings in the decoder, this prior encourages the decoded point features to be both semantically selective and geometrically consistent for correspondence estimation.
+Learning such a prior is non-trivial because the query and reference observations are unposed, partially overlapping, and may contain mask-induced distractors.
+Direct dense token interaction can therefore cause excessive feature mixing and over-smooth the spatial organization encoded by the VFM.
+In addition, the learned prior should be translated into spatially consistent point features to benefit rigid 3D correspondence estimation.
+To address these issues, we introduce two complementary training-time constraints that jointly make the CVSI prior reliable for 3D correspondence learning.
+The intra-view structure preservation (IVSP) loss preserves the original intra-view token affinity structure during cross-view interaction, avoiding over-smoothed spatial organization.
+The reference-anchored geometric consistency (RAGC) loss enforces spatial representation consistency of decoded point features in a shared reference frame, making the semantic prior compatible with rigid correspondence estimation.
+The final pose is recovered from learned correspondences through weighted SVD.
+Together, CVSI, IVSP, and RAGC are designed to improve correspondence reliability under large viewpoint changes and noisy masks.
+To evaluate this capability, we further construct a challenging view pair protocol from the BOP Challenge datasets YCB-V~\cite{posecnn} and TUD-L~\cite{hodan2018bop}.
+Extensive experiments on LM-O~\cite{brachmann2014learning}, TUD-L~\cite{hodan2018bop}, YCB-V~\cite{posecnn}, REAL275~\cite{wang2019nocs}, Toyota-Light~\cite{hodan2018bop}, and LINEMOD~\cite{hinterstoisser2012model} demonstrate that our method achieves state-of-the-art performance across different view pair settings while maintaining comparable inference speed.
 
 The main contributions of this work are as follows:
-\begin{itemize}
-    \item We introduce cross-view semantic interaction (CVSI) before geometric decoding, enabling query and reference VFM tokens to exchange semantic context and form a cross-view semantic prior for point cloud matching.
+\begin{itemize} 
+    \item We identify the absence of an explicit cross-view semantic prior as a key limitation of existing correspondence-based methods, where VFM features are mainly used as intra-view descriptors before geometric decoding.
 
-    \item We propose an intra-view structure preservation (ISP) loss to preserve the token affinity structure within each view during cross-view interaction and prevent structural collapse.
+    \item We introduce cross-view semantic interaction (CVSI) at the dense VFM token level, forming an early cross-view semantic prior for subsequent geometry-aware point cloud matching.
 
-    \item We introduce an auxiliary reference-anchored geometric consistency (RAGC) loss for decoded point features, which grounds the learned visual-semantic prior in a shared 3D reference frame and improves correspondence feature learning.
+    \item We introduce two complementary training-time constraints to make the CVSI prior reliable for 3D correspondence learning. IVSP preserves the intra-view token affinity structure during cross-view interaction, while RAGC enforces spatial representation consistency of decoded point features in a shared reference frame.
 
-    \item We construct a challenging view-pair protocol from the BOP Challenge datasets YCB-V and TUD-L, focusing on robustness to noisy masks and large viewpoint changes in single-reference unseen object pose estimation. 
+    \item We construct a challenging view-pair protocol from the BOP Challenge datasets YCB-V and TUD-L, focusing on robustness to noisy masks and large viewpoint changes in single-reference unseen object pose estimation.
 \end{itemize}
 
-The remainder of this paper is organized as follows. Sec.~\ref{sec:rw_novel_pose} reviews prior work most relevant to unseen object pose estimation, point cloud registration, and cross-view correspondence learning. 
+The remainder of this paper is organized as follows. Sec.~\ref{sec:related_work} reviews related work. 
 Sec.~\ref{sec:method} defines the problem and describes the proposed method. 
-Sec.~\ref{sec:experiments} reports the experimental setup, quantitative and qualitative comparisons, ablation studies, and failure cases. 
+Sec.~\ref{sec:experiments} presents the experimental setup, comparisons, ablation studies, and failure cases. 
 Finally, Sec.~\ref{sec:conclusion} concludes the paper.

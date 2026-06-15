@@ -1,9 +1,9 @@
 \section{RELATED WORK}
+\label{sec:related_work}
 We review prior work most relevant to our problem setting and method design.
 We first discuss instance-level and category-level object pose estimation, which represent two widely studied but more constrained settings.
 We then review novel object pose estimation, with particular attention to the recent single-reference setting.
 Point cloud registration and cross-view correspondence learning are discussed afterwards, as they are closely related to the proposed correspondence learning framework.
-
 
 \subsection{Instance-level and Category-level Object Pose Estimation}
 \label{sec:rw_instance_category}
@@ -41,10 +41,8 @@ Oryon~\cite{corsetti2024oryon} and Horyon~\cite{Horyon} study open-vocabulary re
 One2Any~\cite{one2any2025} and CoordAR~\cite{zuo2026coordar} predict reference object coordinates from the query observation, converting single-reference pose estimation into alignment in a shared reference coordinate space.
 UNOPose~\cite{Liu_2025_CVPR} casts single-reference pose estimation as point cloud registration by combining VFM semantic descriptors with an SE(3)-invariant geometric representation for matching.
 COG~\cite{che2026cog} extends this correspondence-based formulation with confidence-aware optimal transport to obtain soft correspondences guided by point confidence.
-
-However, existing correspondence-based pipelines still use VFM semantics mainly as intra-view descriptors.
-Cross-view reasoning is introduced primarily after dense image tokens have been projected to sparse point features, leaving appearance, spatial structure, and contextual cues insufficiently conditioned across views before geometric decoding.
-In contrast, our method performs cross-view semantic interaction at the dense VFM token level before projection, forming an early semantic prior for geometry-aware correspondence learning.
+Unlike UNOPose~\cite{Liu_2025_CVPR} and COG~\cite{che2026cog}, which mainly improve geometric decoding or correspondence assignment, we focus on feature construction before matching.
+Our method performs cross-view semantic interaction at the dense VFM token level, forming a cross-view semantic prior for geometry-aware correspondence learning.
 
 \subsection{Point Cloud Registration}
 \label{sec:rw_registration}
@@ -73,5 +71,4 @@ VGGT~\cite{wang2025vggt} further demonstrates that cross-view spatial consistenc
 
 These studies suggest that explicit cross-view interaction is useful for transferring appearance, structure, and spatial cues across large viewpoint changes.
 However, most of them focus on image level correspondence, mask association, or general visual geometry reasoning.
-In contrast, single-reference unseen object pose estimation requires such cross-view cues to be integrated with RGB-D point cloud matching and rigid pose recovery.
-Our method therefore performs cross-view semantic interaction at the dense VFM token level and grounds the resulting prior through geometry-aware correspondence learning.
+We explore such cross-view cues in single-reference unseen object pose estimation, where they must be further grounded by geometric consistency for RGB-D correspondence learning and rigid pose recovery.

@@ -402,8 +402,6 @@ INPUT ./sec/05_experiments.tex
 INPUT ./sec/05_experiments.tex
 INPUT ./sec/05_experiments.tex
 INPUT sec/05_experiments.tex
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/adobe/times/ptmb7t.vf
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/times/ptmb8r.tfm
 INPUT ./tables/result_lmo_tudl_ycbv.tex
 INPUT ./tables/result_lmo_tudl_ycbv.tex
 INPUT ./tables/result_lmo_tudl_ycbv.tex
@@ -413,6 +411,8 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/times/ptmr7t.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/adobe/times/ptmb7t.vf
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/times/ptmb8r.tfm
 INPUT ./tables/result_real275_toyl.tex
 INPUT ./tables/result_real275_toyl.tex
 INPUT ./tables/result_real275_toyl.tex
@@ -502,6 +502,16 @@ INPUT ./Figures/correspondence_vis.pdf
 INPUT ./Figures/correspondence_vis.pdf
 INPUT ./Figures/correspondence_vis.pdf
 INPUT ./Figures/correspondence_vis.pdf
+INPUT ./figs/ablation_IVSP.tex
+INPUT ./figs/ablation_IVSP.tex
+INPUT ./figs/ablation_IVSP.tex
+INPUT ./figs/ablation_IVSP.tex
+INPUT figs/ablation_IVSP.tex
+INPUT ./Figures/ISVP_loss.pdf
+INPUT ./Figures/ISVP_loss.pdf
+INPUT ./Figures/ISVP_loss.pdf
+INPUT ./Figures/ISVP_loss.pdf
+INPUT ./Figures/ISVP_loss.pdf
 INPUT ./tables/number_CVSI.tex
 INPUT ./tables/number_CVSI.tex
 INPUT ./tables/number_CVSI.tex

@@ -15,40 +15,42 @@ Using $M^{q}$ and $M^{r}$, we filter out background pixels, back-project the mas
 \subsection{Overview}
 \label{sec:method_overview}
 \input{figs/pipeline}
-As shown in Fig.~\ref{fig:pipeline}, our framework adopts a coarse-to-fine strategy, similar to prior single-reference pose estimation methods~\cite{Liu_2025_CVPR,che2026cog}. 
+As shown in Fig.~\ref{fig:pipeline}, our framework adopts a coarse-to-fine strategy. 
 For clarity, we describe the coarse stage below. The fine stage follows the same pipeline, but samples denser point clouds and extracts geometric embeddings after initially aligning the two point clouds with the coarse pose estimate.
 
 In the coarse stage, we sample two sparse point clouds $\mathcal{P}_{c}^{q}=\{p_{i,c}^{q}\}_{i=1}^{N_c}$ and $\mathcal{P}_{c}^{r}=\{p_{i,c}^{r}\}_{i=1}^{N_c}$ from the query and reference observations. Given the corresponding RGB images $I^{q}$ and $I^{r}$, we first extract semantic image tokens $\mathbf{X}^{q}$ and $\mathbf{X}^{r}$ with a vision foundation model~\cite{oquab2023dinov2,simeoni2025dinov3}. 
 The tokens are then processed by $L$ CVSI blocks to exchange cross-view semantic information, producing $\tilde{\mathbf{X}}^{q}$ and $\tilde{\mathbf{X}}^{r}$ with an explicit cross-view semantic prior. 
 We then upsample these features to the original image resolution and project them onto the sampled point clouds, yielding the cross-view conditioned point-wise semantic features $\tilde{\mathbf{X}}^{q}_{p}$ and $\tilde{\mathbf{X}}^{r}_{p}$.
-For geometric processing, we transform the sampled point clouds into a pose-invariant global reference frame (GRF), following~\cite{Liu_2025_CVPR}. For example, the query points are transformed as:
-\begin{equation}
-\mathcal{P}^{q}_{c,G}=
-\left\{
-{R_{G}^{q}}^{\top}(p_{i,c}^{q}-t_{G}^{q})/s_{G}^{q}
-\mid p_{i,c}^{q}\in\mathcal{P}_{c}^{q}
-\right\}
-\end{equation}
-where $t_{G}$ and $s_{G}$ denote the point clouds center and radius, respectively. 
-The reference points are processed in the same way. 
+For geometric processing, we transform the sampled point clouds into a pose-invariant global reference frame (GRF), following~\cite{Liu_2025_CVPR}. 
+% For example, the query points are transformed as:
+% \begin{equation}
+% \mathcal{P}^{q}_{c,G}=
+% \left\{
+% {R_{G}^{q}}^{\top}(p_{i,c}^{q}-t_{G}^{q})/s_{G}^{q}
+% \mid p_{i,c}^{q}\in\mathcal{P}_{c}^{q}
+% \right\}
+% \end{equation}
+% where $t_{G}$ and $s_{G}$ denote the point clouds center and radius, respectively. 
+% The reference points are processed in the same way. 
 The transformed point clouds $\mathcal{P}^{q}_{c,G}$ and $\mathcal{P}^{r}_{c,G}$ are then fed into a geometric encoder~\cite{qin2023geotransformer} to obtain geometric embeddings $\mathbf{G}^{q}$ and $\mathbf{G}^{r}$.
 
-Next, we feed the query and reference point-wise semantic features $\tilde{\mathbf{X}}^{q}_{p}$ and $\tilde{\mathbf{X}}^{r}_{p}$ together with their geometric embeddings $\mathbf{G}^{q}$ and $\mathbf{G}^{r}$ into a $3$-layer geometric decoder, namely GeoTransformer~\cite{qin2023geotransformer}. 
-In this decoder, the geometric embeddings first guide self-attention reweighting over the semantic point features, and the reweighted point features then further exchange cross-view information through point-level cross-attention. This yields the final point cloud features $\mathbf{F}^{q}\in\mathbb{R}^{(N_c+1)\times D}$ and $\mathbf{F}^{r}\in\mathbb{R}^{(N_c+1)\times D}$, which fuse both semantic and geometric cues. 
+Next, we feed the query and reference point-wise semantic features $\tilde{\mathbf{X}}^{q}_{p}$ and $\tilde{\mathbf{X}}^{r}_{p}$ together with their geometric embeddings $\mathbf{G}^{q}$ and $\mathbf{G}^{r}$ into a $3$-layer geometric decoder~\cite{qin2023geotransformer}. 
+% In this decoder, the geometric embeddings first guide self-attention reweighting over the semantic point features, and the reweighted point features then further exchange cross-view information through point-level cross-attention. 
+This yields the final point cloud features $\mathbf{F}^{q}\in\mathbb{R}^{(N_c+1)\times D}$ and $\mathbf{F}^{r}\in\mathbb{R}^{(N_c+1)\times D}$, which fuse both semantic and geometric cues. 
 We further predict the overlap confidences $\mathbf{O}^{q}\in\mathbb{R}^{N_c+1}$ and $\mathbf{O}^{r}\in\mathbb{R}^{N_c+1}$, where the extra entry models the background token. 
 During training, $\mathbf{F}^{q}$ and $\mathbf{F}^{r}$ are further passed through an MLP to predict reference-anchored coordinates (RAC), which are then supervised by the RAGC loss to enhance the consistency of spatial point cloud representations. 
-Based on $\mathbf{F}^{q}$, $\mathbf{F}^{r}$, $\mathbf{O}^{q}$, and $\mathbf{O}^{r}$, we then construct an overlap-aware correlation matrix:
-\begin{equation}
-\mathbf{A}=
-\mathrm{softmax}
-\left[
-\left(\mathbf{O}^{q}\odot \mathbf{F}^{q}\right)
-\left(\mathbf{O}^{r}\odot \mathbf{F}^{r}\right)^{\top}
-\right]
-\end{equation}
-where $\odot$ denotes element-wise multiplication and the softmax is applied row-wise.
+Based on $\mathbf{F}^{q}$, $\mathbf{F}^{r}$, $\mathbf{O}^{q}$, and $\mathbf{O}^{r}$, we then construct an overlap-aware correlation matrix $\mathbf{A}$.
+% \begin{equation}
+% \mathbf{A}=
+% \mathrm{softmax}
+% \left[
+% \left(\mathbf{O}^{q}\odot \mathbf{F}^{q}\right)
+% \left(\mathbf{O}^{r}\odot \mathbf{F}^{r}\right)^{\top}
+% \right]
+% \end{equation}
+% where $\odot$ denotes element-wise multiplication and the softmax is applied row-wise.
 
-Following~\cite{Liu_2025_CVPR}, the coarse stage samples $N_h$ pose hypotheses from the distribution induced by $\mathbf{A}$ and scores them by the reciprocal registration distance~\cite{lin2023sam6d,haugaard2022surfemb}. 
+Following~\cite{Liu_2025_CVPR}, the coarse stage samples $N_h$ pose hypotheses from the distribution induced by correlation matrix $\mathbf{A}$ and scores them by the reciprocal registration distance~\cite{lin2023sam6d,haugaard2022surfemb}. 
 We select the highest-scoring hypothesis as the initial pose prediction $\Delta T_{\text{init}}=\{\Delta R_{\text{init}},\Delta t_{\text{init}}\}$ and use it to transform the point cloud for the fine stage.
 Finally, the relative pose is estimated by point cloud registration over the inferred correspondences:
 \begin{equation}
@@ -106,7 +108,7 @@ These tokens are then projected to the sampled points as semantic features, allo
 
 \subsection{Intra-view Structure Preservation}
 \label{sec:method_isp}
-To stabilize CVSI, we further introduce intra-view structure preservation (ISP) to preserve the intrinsic intra-view organization of visual tokens during cross-view interaction. 
+As illustrated in Fig.~\ref{fig:cvsi}, to stabilize CVSI, we further introduce intra-view structure preservation (IVSP) to preserve the intrinsic intra-view organization of visual tokens during cross-view interaction. 
 The key idea is that CVSI should enhance cross-view semantic compatibility without destroying the rich structural information already encoded by the VFM within each view.
 
 We therefore treat $\mathbf{X}^{q}$ and $\mathbf{X}^{r}$ as teacher tokens before CVSI, and $\tilde{\mathbf{X}}^{q}$ and $\tilde{\mathbf{X}}^{r}$ as student tokens after CVSI. 
@@ -143,7 +145,7 @@ We therefore center the teacher similarity matrix to remove the global cosine bi
 where $m,n\in\{1,\dots,M_v\}$ enumerate all token pairs in view $v$.
 We then regularize the intra-view structure for each view by:
 \begin{equation}
-\mathcal{L}_{\text{ISP}}^{v}
+\mathcal{L}_{\text{IVSP}}^{v}
 =
 \frac{1}{M_v^2}
 \sum_{i,j}
@@ -152,13 +154,13 @@ We then regularize the intra-view structure for each view by:
 \end{equation}
 The final token structure preservation loss averages the two views:
 \begin{equation}
-\mathcal{L}_{\text{ISP}}
+\mathcal{L}_{\text{IVSP}}
 =
 \frac{1}{2}
 \left(
-\mathcal{L}_{\text{ISP}}^{q}
+\mathcal{L}_{\text{IVSP}}^{q}
 +
-\mathcal{L}_{\text{ISP}}^{r}
+\mathcal{L}_{\text{IVSP}}^{r}
 \right)
 \end{equation} 
 This regularization preserves the structural topology of the original token manifold, so that CVSI learns to reweight semantically relevant regions across views rather than collapsing unrelated tokens into an over-smoothed representation.
@@ -201,7 +203,7 @@ By anchoring the decoded point features to a common reference geometry, it compl
 \subsection{Training objective}
 \label{sec:method_training}
 
-Our training objective combines overlap-aware correspondence supervision with two training-time regularization terms: RAGC for reference-anchored geometric consistency and ISP for intra-view token structure preservation.
+Our training objective combines overlap-aware correspondence supervision with two training-time regularization terms: RAGC for reference-anchored geometric consistency and IVSP for intra-view token structure preservation.
 
 For correspondence learning, we adopt a coarse-to-fine supervision strategy following recent RGB-D matching pipelines~\cite{Liu_2025_CVPR}. 
 The matching term $\mathcal{L}_{A}$ uses the InfoNCE~\cite{oord2018representation} loss to supervise the overlap-aware correlation matrix, while the overlap term $\mathcal{L}_{o}$ supervises the predicted overlap confidences with the weighted binary cross-entropy (WBCE) loss. 
@@ -225,7 +227,7 @@ The full training objective is therefore
 \left(
 \lambda_{\text{RAGC}}\,\mathcal{L}_{\text{RAGC}}^{s}
 +
-\lambda_{\text{ISP}}\,\mathcal{L}_{\text{ISP}}^{s}
+\lambda_{\text{IVSP}}\,\mathcal{L}_{\text{IVSP}}^{s}
 \right),
 \end{equation}
-where $\lambda_{\text{RAGC}}$ and $\lambda_{\text{ISP}}$ balance the contribution of the geometric and structural regularization terms.
+where $\lambda_{\text{RAGC}}$ and $\lambda_{\text{IVSP}}$ balance the contribution of the geometric and structural regularization terms.

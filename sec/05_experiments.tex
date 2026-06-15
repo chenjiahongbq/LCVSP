@@ -13,7 +13,7 @@ For geometric correspondence extraction, we follow prior single-reference pipeli
 Following~\cite{Liu_2025_CVPR,che2026cog}, the network is trained on the standard MegaPose synthetic dataset~\cite{labbe2023megapose} for the BOP unseen object pose estimation track~\cite{hodan2024bop}. 
 This dataset contains about 2M images of about 50K objects from GSO~\cite{downs2022google} and ShapeNet~\cite{chang2015shapenet}. 
 We train the network for 440K steps with a batch size of 8 on the RTX 4090 GPU. Optimization is performed with Adam~\cite{KingmaB_adam_iclr15} and cosine annealing~\cite{loshchilov-ICLR17SGDR}, using a base learning rate of $10^{-4}$. 
-Unless otherwise specified, the number of CVSI blocks is set to $L=3$, the number of attention heads is set to $H=8$, and the loss weights are fixed to $\lambda_{\text{RAGC}}=1$ and $\lambda_{\text{ISP}}=1$. In the coarse stage, we sample $N_c=196$ points and generate 300 pose hypotheses. In the fine stage, we increase the number of sampled points to $N_f=2048$.
+Unless otherwise specified, the number of CVSI blocks is set to $L=3$, the number of attention heads is set to $H=8$, and the loss weights are fixed to $\lambda_{\text{RAGC}}=1$ and $\lambda_{\text{IVSP}}=1$. In the coarse stage, we sample $N_c=196$ points and generate 300 pose hypotheses. In the fine stage, we increase the number of sampled points to $N_f=2048$.
 
 \textbf{Datasets.} 
 We conduct experiments on six benchmark datasets: LM-O~\cite{brachmann2014learning}, TUD-L~\cite{hodan2018bop}, YCB-V~\cite{posecnn}, Real275~\cite{wang2019nocs}, Toyota-Light~\cite{hodan2018bop}, and LINEMOD~\cite{hinterstoisser2012model}. 
@@ -45,7 +45,7 @@ For YCB-V under the first-frame reference setting, we report AUC of ADD and AUC 
 \subsection{Comparison with State-of-the-Art Methods}
 \label{sec:exp_sota}
 \input{tables/result_lmo_tudl_ycbv}
-Since the checkpoint of the best-performing COG model~\cite{che2026cog} is not publicly available, we report its results only in Table~\ref{tab:sota_1} using the numbers from the original paper.
+Since the checkpoint of the best-performing (supervised version) COG model~\cite{che2026cog} is not publicly available, we report its results only in Table~\ref{tab:sota_1} using the numbers from the original paper.
 
 \textbf{Comparison under the Predefined View Pair Protocol.} 
 Table~\ref{tab:sota_1} compares different methods under the predefined view-pair protocol of UNOPose~\cite{Liu_2025_CVPR}.
@@ -173,11 +173,11 @@ This indicates that a stronger VFM backbone provides better visual representatio
 However, after introducing the proposed components, the gap between the two backbones becomes much smaller: the DINOv2 variant reaches 86.0\% (A1), while the corresponding DINOv3 variant reaches 86.2\% (B3).
 This suggests that the performance gain is not mainly explained by the backbone replacement.
 Since DINOv3 also uses a larger patch size than DINOv2 and is computationally lighter in our setting, we use DINOv3 as the default backbone in the remaining experiments.
+\input{tables/ablation_main}
 
-\textbf{Effectiveness and Complementarity of CVSI, RAGC, and ISP.} 
+\textbf{Effectiveness and Complementarity of CVSI, RAGC, and IVSP.} 
 Table~\ref{tab:ablation_main} analyzes the contribution of the proposed components on YCB-V~\cite{posecnn}.
 This ablation is designed to separate the effects of early cross-view semantic interaction, reference-anchored geometric supervision, and token structure preservation.
-\input{tables/ablation_main}
 
 Under the DINOv3 backbone, adding only CVSI improves AR$_{\text{BOP}}$ from 84.2\% to 85.7\% (B1 vs. B0), giving a gain of 1.5\%.
 The improvement is also consistent on MSSD and MSPD, which increase from 88.4\% to 90.1\% and from 81.7\% to 84.0\%, respectively.
@@ -189,19 +189,19 @@ This moderate gain indicates that reference-anchored geometric supervision provi
 This comparison is important because it controls for the effect of the auxiliary coordinate prediction head: adding the RAGC head and loss alone cannot explain the full gain of the proposed method.
 Instead, RAGC is most useful when it works with cross-view semantic conditioning, where it encourages the decoded point features to be consistent in a shared 3D reference frame.
 
-The role of ISP is also clarified by comparing B1, B3, and B5.
-When CVSI and RAGC are used without ISP, the AR$_{\text{BOP}}$ remains 85.7\% (B5), the same as CVSI alone (B1).
-After adding ISP, the performance increases to 86.2\% (B3), with consistent gains on VSD, MSSD, and MSPD.
-This shows that ISP is not merely an additional auxiliary loss, but a stabilizing regularizer for cross-view token interaction.
-By preserving the intra-view token affinity structure, ISP prevents the interacted tokens from losing the original VFM organization, allowing the semantic prior introduced by CVSI and the geometric constraint imposed by RAGC to better complement each other.
+The role of IVSP is also clarified by comparing B1, B3, and B5.
+When CVSI and RAGC are used without IVSP, the AR$_{\text{BOP}}$ remains 85.7\% (B5), the same as CVSI alone (B1).
+After adding IVSP, the performance increases to 86.2\% (B3), with consistent gains on VSD, MSSD, and MSPD.
+This shows that IVSP is not merely an additional auxiliary loss, but a stabilizing regularizer for cross-view token interaction.
+By preserving the intra-view token affinity structure, IVSP prevents the interacted tokens from losing the original VFM organization, allowing the semantic prior introduced by CVSI and the geometric constraint imposed by RAGC to better complement each other.
 
 Finally, sharing the cross-attention weights between the query and reference branches further improves AR$_{\text{BOP}}$ from 86.2\% to 86.7\% (B4 vs. B3).
 This shared design encourages the two branches to follow a consistent interaction pattern and reduces redundant parameters.
 Compared with the DINOv3 baseline, the full model improves AR$_{\text{BOP}}$ by 2.5\%, from 84.2\% to 86.7\%.
 The improvements are also observed across all three BOP metrics, with gains of 1.5, 2.7, and 3.4\% on VSD, MSSD, and MSPD, respectively.
-These results support the complementary design of the proposed framework: CVSI provides the main cross-view semantic prior, RAGC grounds the decoded features in 3D reference coordinates, and ISP stabilizes the token structure during interaction.
-Since RAGC and ISP are used only during training, they improve feature learning without adding inference time computation.
-We therefore adopt the shared CVSI design with both RAGC and ISP as the default configuration.
+These results support the complementary design of the proposed framework: CVSI provides the main cross-view semantic prior, RAGC grounds the decoded features in 3D reference coordinates, and IVSP stabilizes the token structure during interaction.
+Since RAGC and IVSP are used only during training, they improve feature learning without adding inference time computation.
+We therefore adopt the shared CVSI design with both RAGC and IVSP as the default configuration.
 
 \textbf{Visualization of Correspondences.}
 Fig.~\ref{fig:ablation_correspondences} visualizes the correspondences produced by the DINOv3-only baseline and our full model.
@@ -211,6 +211,15 @@ In contrast, our method yields correspondences that are more concentrated on geo
 This qualitative comparison indicates that the proposed cross-view semantic prior improves the discriminability of point features before matching, while the geometry-aware regularization further helps suppress inconsistent correspondences.
 As a result, the inferred correspondence set becomes more suitable for the subsequent weighted SVD pose estimation.
 \input{figs/ablation_correspondences}
+
+\textbf{Intra-View Similarity Structure Analysis.}
+Fig.~\ref{fig:isp_vis} compares the intra-view token similarity matrices before and after cross-view interaction.
+Raw DINO features show clear local affinity structures related to object parts, boundaries, and spatial layouts.
+Without IVSP, cross-view interaction tends to over-smooth these structures, weakening the contrast of the highlighted local regions.
+With IVSP, the interacted tokens preserve the major similarity topology of the original DINO features while keeping local regions more distinguishable.
+This suggests that IVSP stabilizes CVSI by preventing excessive feature mixing, rather than simply suppressing cross-view adaptation.
+The corresponding pose visualizations further show that preserving such token structure leads to more accurate contour alignment.
+\input{figs/ablation_IVSP}
 \input{tables/number_CVSI}
 
 \textbf{Number of Cross-View Semantic Interaction Layers.}
@@ -224,25 +233,29 @@ The improvement from $L=1$ to $L=2$ is small, while $L=3$ provides the best over
 We therefore choose $L=3$ as the default setting to balance interaction depth and pose estimation accuracy.
 \input{tables/number_Geotrans}
 
-\textbf{Dense Token-Level Interaction vs. Deeper Sparse Point-Level Interaction.}
-Table~\ref{tab:number_Geotrans} studies whether the proposed dense token-level interaction can be replaced by simply increasing the depth of sparse point-level interaction in the geometric decoder.
-We first examine the role of sparse point-level interaction when DTLI is enabled.
-Increasing the number of SPLI layers from 1 to 3 improves AR$_{\text{BOP}}$ from 84.6\% to 86.7\% (C0, D0, and E1), showing that geometric decoding remains important for fusing semantic and geometric cues after projection.
-However, further increasing the number of SPLI layers does not bring additional gains.
-With DTLI enabled, increasing SPLI from 3 to 5 layers slightly decreases AR$_{\text{BOP}}$ from 86.7\% to 86.5\% (E1 vs. G1), while increasing the parameters, FLOPs, and runtime.
-This suggests that a moderate amount of sparse geometric decoding is sufficient once dense cross-view semantic priors have been introduced.
+\textbf{Geometric Decoder Depth and Cross-View Semantic Prior.}
+Table~\ref{tab:number_Geotrans} studies the relation between geometric decoder depth and the proposed CVSI semantic prior.
+This ablation aims to examine whether stronger geometric decoding alone can replace the early cross-view semantic prior.
 
-We then disable DTLI and strengthen only the sparse point-level interaction.
-Without DTLI, increasing SPLI from 3 to 5 layers improves AR$_{\text{BOP}}$ only marginally from 84.2\% to 84.6\% (E0 vs. G0), while the runtime increases from 0.686\,s to 0.777\,s.
-The parameter comparable SPLI-only variant H1 further increases the trainable parameters to 29.68M and the computation to 316.46 GFLOPs, but still obtains 84.5\% AR$_{\text{BOP}}$.
-In contrast, our 3-layer DTLI-enabled model E1 achieves 86.7\% AR$_{\text{BOP}}$ with 28.88M trainable parameters and 249.02 GFLOPs.
-Compared with H1, E1 achieves a 2.2\% higher AR$_{\text{BOP}}$ while using fewer parameters and 21.3\% fewer FLOPs.
-Compared with the 5-layer SPLI-only baseline G0, E1 also improves AR$_{\text{BOP}}$ by 2.1\% with 13.8\% fewer FLOPs and lower runtime.
+We first evaluate the effect of increasing the geometric decoder depth when the CVSI prior is used.
+Increasing the decoder from 1 to 3 layers improves AR$_{\text{BOP}}$ from 84.6\% to 86.7\% (C0, D0, and E1).
+This shows that geometric decoding remains important, since it fuses the semantic prior with geometry-aware embeddings and converts them into correspondence features.
+However, further increasing the decoder depth does not bring additional gains.
+With the CVSI prior, increasing the decoder from 3 to 5 layers slightly decreases AR$_{\text{BOP}}$ from 86.7\% to 86.5\% (E1 vs. G1), while increasing trainable parameters, FLOPs, and runtime.
+This suggests that an appropriate amount of geometric decoding is sufficient once the point features are guided by a dense cross-view semantic prior.
 
-These results indicate that the main gain cannot be explained by simply increasing the depth, parameter count, or computation of the geometric decoder.
-Sparse point-level interaction is necessary for geometry-aware matching, but allocating more capacity only to the late geometric decoder gives limited returns.
-The proposed dense token-level interaction introduces cross-view semantic conditioning before sparsification, providing a semantic prior that sparse geometric decoding alone cannot recover.
-This supports the necessity of early dense token-level interaction for learning discriminative correspondence features.
+We then remove the CVSI prior and increase only the geometric decoder depth.
+Without CVSI, increasing the decoder from 3 to 5 layers improves AR$_{\text{BOP}}$ only marginally from 84.2\% to 84.6\% (E0 vs. G0), while runtime increases from 0.686\,s to 0.777\,s.
+The geometry only control H1 further increases the trainable parameters to 29.68M and the computation to 316.46 GFLOPs, making it comparable to our model in parameter scale and heavier in computation.
+However, H1 still obtains 84.5\% AR$_{\text{BOP}}$.
+In contrast, our 3-layer decoder with the CVSI prior achieves 86.7\% AR$_{\text{BOP}}$ with 28.88M trainable parameters and 249.02 GFLOPs.
+Compared with H1, our model improves AR$_{\text{BOP}}$ by 2.2\% while using fewer parameters and 21.3\% fewer FLOPs.
+Compared with the 5-layer geometry only baseline G0, our model improves AR$_{\text{BOP}}$ by 2.1\% with 13.8\% fewer FLOPs and lower runtime.
+
+These results indicate that the improvement is not mainly caused by increasing decoder depth, parameter count, or computation.
+Geometric decoding is essential for enforcing 3D consistency, but deeper geometry alone gives limited returns when the input features are still mainly intra-view descriptors.
+The CVSI prior provides cross-view semantic guidance before geometric decoding, allowing the decoded point features to better combine semantic discriminability with geometric consistency.
+This supports our central claim that reliable correspondence learning requires both geometry-aware decoding and dense cross-view semantic prior learning.
 \input{figs/ablation_rotation_distance}
 
 \textbf{Effect of Reference Viewpoint Gap.}

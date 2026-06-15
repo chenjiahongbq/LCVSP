@@ -2,21 +2,20 @@
 	\centering
     \refstepcounter{table}
     \begin{justify}
-    \small Table \Roman{table}: Pose estimation performance under different interaction depths on YCB-V~\cite{posecnn}. 
-	SPLI denotes sparse point-level interaction implemented by GeoTransformer~\cite{qin2023geotransformer} decoder layers after projection, while DTLI denotes dense token-level interaction implemented by CVSI before projection. 
-	The runtime includes only pose estimation and does not include segmentation. 
-	H1 is a parameter comparable SPLI-only baseline.
+    \small Table \Roman{table}: Pose estimation performance under different geometric decoder~\cite{qin2023geotransformer} depths on YCB-V~\cite{posecnn}. 
+	The column ``CVSI Prior'' denotes whether the dense cross-view semantic prior is introduced before geometric decoding. 
+    H1 is a geometry only control with a parameter scale comparable to our default model. 
+    The runtime includes only pose estimation and excludes segmentation. 
     \end{justify}
     \label{tab:number_Geotrans}
-    \setlength{\tabcolsep}{4.0pt}
-	\begin{tabular*}{0.80\textwidth}{@{\extracolsep{\fill}}cccccccccc@{}}
+	\begin{tabular*}{0.83\textwidth}{@{\extracolsep{\fill}}cccccccccc@{}}
 		\toprule
-		Row & SPLI Layers & DTLI/CVSI & VSD & MSSD & MSPD & AR$_{\text{BOP}}$ & Train Params (M) & GFLOPs & Runtime (s) \\
+		Row & Geo. Dec. Layers & CVSI Prior & VSD & MSSD & MSPD & AR$_{\text{BOP}}$ & Train Params (M) & GFLOPs & Runtime (s) \\
         \midrule
-		C0 & 1 & \cmark & 81.9 & 89.7 & 82.3 & 84.6 & 23.35 & 193.79 & \textbf{0.625} \\
+		C0 & 1 & \cmark & 81.9 & 89.7 & 82.3 & 84.6 & 23.35 & 193.79 & 0.625 \\
 		D0 & 2 & \cmark & 82.5 & 89.7 & 83.0 & 85.1 & 26.12 & 221.41 & 0.662 \\
 		\midrule
-		E0 & \multirow{2}{*}{3} & \xmark & 82.4 & 88.4 & 81.7 & 84.2 & \textbf{21.37} & 233.61 & 0.686 \\
+		E0 & \multirow{2}{*}{3} & \xmark & 82.4 & 88.4 & 81.7 & 84.2 & 21.37 & 233.61 & 0.686 \\
 		E1 &  & \cmark & \textbf{83.9} & \textbf{91.1} & \textbf{85.1} & \textbf{86.7} & 28.88 & 249.02 & 0.711 \\
 		\midrule
 		F0 & \multirow{2}{*}{4} & \xmark & 82.5 & 88.5 & 82.0 & 84.3 & 24.14 & 261.23 & 0.721 \\
