@@ -95,6 +95,13 @@ a {
   margin-right: 0.52rem;
 }
 
+.hf-icon {
+  display: inline-block;
+  margin-right: 0.52rem;
+  line-height: 1;
+  transform: translateY(0.02rem);
+}
+
 .teaser .hero-body {
   padding-top: 0;
   padding-bottom: 2rem;
