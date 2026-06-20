@@ -31,10 +31,6 @@ Extensive experiments on six benchmarks under different view-pair settings show 
 
 - Project page: https://chenjiahongbq.github.io/LCVSP/
 
-## Paper
-
-- Local PDF in this repository: `main.pdf`
-
 ## Code Release
 
 Code, data, and pretrained models will be released after the paper is accepted.
