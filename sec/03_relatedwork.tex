@@ -28,9 +28,10 @@ GigaPose~\cite{nguyen2024gigaPose} improves CAD-based novel object pose estimati
 Recent methods further exploit vision foundation models~\cite{oquab2023dinov2,simeoni2025dinov3} and general segmentation priors~\cite{kirillov2023segment}.
 SAM-6D~\cite{lin2023sam6d} combines SAM-based object proposal generation with semantic, appearance, and geometric matching, and formulates pose estimation as partial-to-partial point matching.
 FoundPose~\cite{ornek2023foundpose} leverages foundation features to establish correspondences for unseen objects, while FreeZe~\cite{caraffa2024freeze} explores a training-free zero-shot pipeline with geometric and vision foundation models.
+
 When CAD models are unavailable, another direction represents the target object using multiple reference observations~\cite{sun2022onepose,he2022onepose++,liu2022gen6d,he2022fs6d,foundationposewen2024}.
 OnePose~\cite{sun2022onepose} reconstructs a sparse object model from a video scan using SfM, matches 2D query points to 3D SfM points, and estimates the object pose with PnP.
-OnePose++~\cite{he2022onepose++} removes the dependence on repeatable keypoint detection by using keypoint-free matching and reconstructing a semi-dense object point cloud.
+OnePose++~\cite{he2022onepose++} further removes the dependence on repeatable keypoint detection by using keypoint-free matching and reconstructing a semi-dense object point cloud.
 Gen6D~\cite{liu2022gen6d} assumes several posed reference images and estimates pose through detection, viewpoint selection, and refinement.
 FoundationPose~\cite{foundationposewen2024} unifies model-based and model-free pose estimation by using either a CAD model or a small set of reference images.
 These methods improve generalization to novel objects, but they still typically rely on either CAD models or multiple reference views.

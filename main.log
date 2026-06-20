@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.8)  15 JUN 2026 23:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.8)  20 JUN 2026 15:15
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -832,36 +832,31 @@ Package biblatex Warning: BibTeX reported the following issues
 )
 Package biblatex Info: Reference section=0 on input line 34.
 Package biblatex Info: Reference segment=0 on input line 34.
-LaTeX Font Info:    Calculating math sizes for size <11> on input line 49.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 49.
+LaTeX Font Info:    Calculating math sizes for size <11> on input line 48.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 48.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 49.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 48.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Underfull \hbox (badness 1418) in paragraph at lines 49--49
-[][][]\OT1/ptm/m/n/8 Jiahong Chen, Jing-hao Wang, Zi Wang, Zhang Li and Qifeng Yu
+Underfull \hbox (badness 2189) in paragraph at lines 48--48
+\OT1/ptm/m/n/8 China, and also with the Hu-nan Provin-cial Key Lab-o-ra-tory of Im-
  []
 
 
-Underfull \hbox (badness 4454) in paragraph at lines 49--49
-\OT1/ptm/m/n/8 are with the Col-lege of Aerospace Sci-ence and En-gi-neer-ing, Na-
+Underfull \hbox (badness 5175) in paragraph at lines 48--48
+\OT1/ptm/m/n/8 age Mea-sure-ment and Vi-sion Nav-i-ga-tion, Chang-sha 410073, China
  []
 
 
-Underfull \hbox (badness 2229) in paragraph at lines 49--49
-\OT1/ptm/m/n/8 also with the Hu-nan Provin-cial Key Lab-o-ra-tory of Im-age Mea-sure-
- []
-
-
-Underfull \hbox (badness 1577) in paragraph at lines 49--49
-\OT1/ptm/m/n/8 ment and Vi-sion Nav-i-ga-tion, Chang-sha 410073, China (e-mail: chen-
+Underfull \hbox (badness 2401) in paragraph at lines 48--48
+\OT1/ptm/m/n/8 (e-mail: chen-ji-a-hong@nudt.edu.cn; wangjing-hao16@nudt.edu.cn; wangzi-
  []
 
 (./sec/01_abstract.tex) (./sec/02_introduction_new.tex (./figs/teaser.tex
-<Figures/teaser.pdf, id=20, 455.16849pt x 407.86417pt>
+<Figures/teaser.pdf, id=21, 455.16849pt x 407.86417pt>
 File: Figures/teaser.pdf Graphic file (type pdf)
 <use Figures/teaser.pdf>
 Package pdftex.def Info: Figures/teaser.pdf  used on input line 4.
@@ -870,19 +865,19 @@ Package pdftex.def Info: Figures/teaser.pdf  used on input line 4.
 
 
  <./Figures/teaser.pdf>] (./figs/large_view.tex
-<Figures/large_view.png, id=110, 97.46814pt x 26.54718pt>
+<Figures/large_view.png, id=112, 97.46814pt x 26.54718pt>
 File: Figures/large_view.png Graphic file (type png)
 <use Figures/large_view.png>
 Package pdftex.def Info: Figures/large_view.png  used on input line 4.
 (pdftex.def)             Requested size: 252.0pt x 68.64667pt.
 )) (./sec/03_relatedwork.tex [2 <./Figures/large_view.png (PNG copy)>] [3]) (./sec/04_approach.tex (./figs/pipeline.tex
-<Figures/pipeline.pdf, id=273, 787.89107pt x 390.80704pt>
+<Figures/pipeline.pdf, id=274, 787.89107pt x 390.80704pt>
 File: Figures/pipeline.pdf Graphic file (type pdf)
 <use Figures/pipeline.pdf>
 Package pdftex.def Info: Figures/pipeline.pdf  used on input line 4.
 (pdftex.def)             Requested size: 516.0pt x 255.94768pt.
 ) (./figs/CVSI.tex
-<Figures/CVSI.pdf, id=290, 343.45435pt x 312.64604pt>
+<Figures/CVSI.pdf, id=291, 343.45435pt x 312.64604pt>
 File: Figures/CVSI.pdf Graphic file (type pdf)
 <use Figures/CVSI.pdf>
 Package pdftex.def Info: Figures/CVSI.pdf  used on input line 4.
@@ -924,18 +919,18 @@ Underfull \hbox (badness 1675) in paragraph at lines 71--84
 Underfull \vbox (badness 6625) has occurred while \output is active []
 
  [8] (./tables/result_ycbv_first_view.tex) (./figs/vis_lmo_ycbv_tudl.tex
-<Figures/vis_lmo_ycbv_tudl.pdf, id=621, 805.83652pt x 427.97911pt>
+<Figures/vis_lmo_ycbv_tudl.pdf, id=622, 805.83652pt x 427.97911pt>
 File: Figures/vis_lmo_ycbv_tudl.pdf Graphic file (type pdf)
 <use Figures/vis_lmo_ycbv_tudl.pdf>
 Package pdftex.def Info: Figures/vis_lmo_ycbv_tudl.pdf  used on input line 3.
 (pdftex.def)             Requested size: 516.0pt x 274.04936pt.
-<Figures/turbo.jpg, id=628, 513.92pt x 64.24pt>
+<Figures/turbo.jpg, id=629, 513.92pt x 64.24pt>
 File: Figures/turbo.jpg Graphic file (type jpg)
 <use Figures/turbo.jpg>
 Package pdftex.def Info: Figures/turbo.jpg  used on input line 7.
 (pdftex.def)             Requested size: 40.96544pt x 5.12149pt.
 ) (./tables/result_lm_first_view.tex) (./tables/result_our_tudl_ycbv.tex) (./figs/vis_real275_tyol.tex
-<Figures/vis_real275_tyol.pdf, id=665, 818.69867pt x 516.89284pt>
+<Figures/vis_real275_tyol.pdf, id=666, 818.69867pt x 516.89284pt>
 File: Figures/vis_real275_tyol.pdf Graphic file (type pdf)
 <use Figures/vis_real275_tyol.pdf>
 Package pdftex.def Info: Figures/vis_real275_tyol.pdf  used on input line 3.
@@ -948,7 +943,7 @@ Package pdftex.def Info: Figures/turbo.jpg  used on input line 7.
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  (./figs/vis_challenge.tex
-<Figures/vis_challenge.pdf, id=689, 478.09717pt x 522.0281pt>
+<Figures/vis_challenge.pdf, id=690, 478.09717pt x 522.0281pt>
 File: Figures/vis_challenge.pdf Graphic file (type pdf)
 <use Figures/vis_challenge.pdf>
 Package pdftex.def Info: Figures/vis_challenge.pdf  used on input line 3.
@@ -960,7 +955,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  (./figs/vis_attention_map.tex
-<Figures/vis_attention_map.pdf, id=782, 413.6281pt x 347.44806pt>
+<Figures/vis_attention_map.pdf, id=783, 413.6281pt x 347.44806pt>
 File: Figures/vis_attention_map.pdf Graphic file (type pdf)
 <use Figures/vis_attention_map.pdf>
 Package pdftex.def Info: Figures/vis_attention_map.pdf  used on input line 3.
@@ -972,13 +967,13 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 pdfTeX warning: pdflatex (file ./Figures/vis_attention_map.pdf): PDF inclusion: multiple pdfs with page group included in a single page
 >] (./figs/ablation_correspondences.tex
-<Figures/correspondence_vis.pdf, id=1084, 672.64532pt x 524.88051pt>
+<Figures/correspondence_vis.pdf, id=1085, 672.64532pt x 524.88051pt>
 File: Figures/correspondence_vis.pdf Graphic file (type pdf)
 <use Figures/correspondence_vis.pdf>
 Package pdftex.def Info: Figures/correspondence_vis.pdf  used on input line 4.
 (pdftex.def)             Requested size: 252.0pt x 196.63748pt.
 ) (./figs/ablation_IVSP.tex
-<Figures/ISVP_loss.pdf, id=1087, 501.48956pt x 230.49112pt>
+<Figures/ISVP_loss.pdf, id=1088, 501.48956pt x 230.49112pt>
 File: Figures/ISVP_loss.pdf Graphic file (type pdf)
 <use Figures/ISVP_loss.pdf>
 Package pdftex.def Info: Figures/ISVP_loss.pdf  used on input line 4.
@@ -987,91 +982,91 @@ Package pdftex.def Info: Figures/ISVP_loss.pdf  used on input line 4.
 
 pdfTeX warning: pdflatex (file ./Figures/ISVP_loss.pdf): PDF inclusion: multiple pdfs with page group included in a single page
 >] (./figs/ablation_rotation_distance.tex
-<Figures/ablation_rotation_distance.pdf, id=1187, 357.97438pt x 286.13985pt>
+<Figures/ablation_rotation_distance.pdf, id=1188, 357.97438pt x 286.13985pt>
 File: Figures/ablation_rotation_distance.pdf Graphic file (type pdf)
 <use Figures/ablation_rotation_distance.pdf>
 Package pdftex.def Info: Figures/ablation_rotation_distance.pdf  used on input line 4.
 (pdftex.def)             Requested size: 252.0pt x 201.4317pt.
 ) [14 <./Figures/ablation_rotation_distance.pdf>] (./figs/failure_cases.tex
-<Figures/failure_case.pdf, id=1245, 532.29663pt x 323.48555pt>
+<Figures/failure_case.pdf, id=1246, 532.29663pt x 323.48555pt>
 File: Figures/failure_case.pdf Graphic file (type pdf)
 <use Figures/failure_case.pdf>
 Package pdftex.def Info: Figures/failure_case.pdf  used on input line 3.
 (pdftex.def)             Requested size: 252.0pt x 153.14389pt.
 )) (./sec/06_conclusions.tex) [15 <./Figures/failure_case.pdf>]
-Underfull \hbox (badness 10000) in paragraph at lines 64--64
+Underfull \hbox (badness 10000) in paragraph at lines 63--63
 []\OT1/ptm/m/n/8 Oriane Sim[]eoni et al. ``Di-nov3''. In: \OT1/ptm/m/it/8 arXiv preprint
  []
 
 [16]
-Underfull \hbox (badness 3646) in paragraph at lines 64--64
+Underfull \hbox (badness 3646) in paragraph at lines 63--63
 []\OT1/ptm/m/n/8 Mark Hamil-ton et al. ``Un-su-per-vised se-man-tic seg-men-ta-tion
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 64--64
+Underfull \hbox (badness 10000) in paragraph at lines 63--63
 \OT1/ptm/m/n/8 by dis-till-ing fea-ture cor-re-spon-dences''. In: \OT1/ptm/m/it/8 arXiv preprint
  []
 
 
-Underfull \hbox (badness 2707) in paragraph at lines 64--64
+Underfull \hbox (badness 2707) in paragraph at lines 63--63
 []\OT1/ptm/m/n/8 Adam Paszke et al. ``Py-Torch: An Im-per-a-tive Style, High-
  []
 
-<people_fig/jiahongchen.jpg, id=1311, 99.59097pt x 136.55464pt>
+<people_fig/jiahongchen.jpg, id=1312, 99.59097pt x 136.55464pt>
 File: people_fig/jiahongchen.jpg Graphic file (type jpg)
 <use people_fig/jiahongchen.jpg>
-Package pdftex.def Info: people_fig/jiahongchen.jpg  used on input line 65.
+Package pdftex.def Info: people_fig/jiahongchen.jpg  used on input line 64.
 (pdftex.def)             Requested size: 65.88675pt x 90.34096pt.
 File: people_fig/jiahongchen.jpg Graphic file (type jpg)
 <use people_fig/jiahongchen.jpg>
-Package pdftex.def Info: people_fig/jiahongchen.jpg  used on input line 65.
+Package pdftex.def Info: people_fig/jiahongchen.jpg  used on input line 64.
 (pdftex.def)             Requested size: 65.88675pt x 90.34096pt.
-<people_fig/wangjinghao.jpeg, id=1314, 528.0528pt x 693.792pt>
+<people_fig/wangjinghao.jpeg, id=1315, 528.0528pt x 693.792pt>
 File: people_fig/wangjinghao.jpeg Graphic file (type jpg)
 <use people_fig/wangjinghao.jpeg>
-Package pdftex.def Info: people_fig/wangjinghao.jpeg  used on input line 69.
+Package pdftex.def Info: people_fig/wangjinghao.jpeg  used on input line 68.
 (pdftex.def)             Requested size: 68.75401pt x 90.33374pt.
 File: people_fig/wangjinghao.jpeg Graphic file (type jpg)
 <use people_fig/wangjinghao.jpeg>
-Package pdftex.def Info: people_fig/wangjinghao.jpeg  used on input line 69.
+Package pdftex.def Info: people_fig/wangjinghao.jpeg  used on input line 68.
 (pdftex.def)             Requested size: 68.75401pt x 90.33374pt.
-<people_fig/gyl.png, id=1317, 102.3825pt x 133.24782pt>
+<people_fig/gyl.png, id=1318, 102.3825pt x 133.24782pt>
 File: people_fig/gyl.png Graphic file (type png)
 <use people_fig/gyl.png>
-Package pdftex.def Info: people_fig/gyl.png  used on input line 73.
+Package pdftex.def Info: people_fig/gyl.png  used on input line 72.
 (pdftex.def)             Requested size: 69.41452pt x 90.34096pt.
 File: people_fig/gyl.png Graphic file (type png)
 <use people_fig/gyl.png>
-Package pdftex.def Info: people_fig/gyl.png  used on input line 73.
+Package pdftex.def Info: people_fig/gyl.png  used on input line 72.
 (pdftex.def)             Requested size: 69.41452pt x 90.34096pt.
 [17 <./people_fig/jiahongchen.jpg> <./people_fig/wangjinghao.jpeg> <./people_fig/gyl.png (PNG copy)>]
-<people_fig/z_wang.jpeg, id=1333, 501.875pt x 752.8125pt>
+<people_fig/z_wang.jpeg, id=1334, 501.875pt x 752.8125pt>
 File: people_fig/z_wang.jpeg Graphic file (type jpg)
 <use people_fig/z_wang.jpeg>
-Package pdftex.def Info: people_fig/z_wang.jpeg  used on input line 76.
+Package pdftex.def Info: people_fig/z_wang.jpeg  used on input line 75.
 (pdftex.def)             Requested size: 60.2224pt x 90.33359pt.
 File: people_fig/z_wang.jpeg Graphic file (type jpg)
 <use people_fig/z_wang.jpeg>
-Package pdftex.def Info: people_fig/z_wang.jpeg  used on input line 76.
+Package pdftex.def Info: people_fig/z_wang.jpeg  used on input line 75.
 (pdftex.def)             Requested size: 60.2224pt x 90.33359pt.
-<people_fig/z_li.jpeg, id=1336, 188.705pt x 253.94875pt>
+<people_fig/z_li.jpeg, id=1337, 188.705pt x 253.94875pt>
 File: people_fig/z_li.jpeg Graphic file (type jpg)
 <use people_fig/z_li.jpeg>
-Package pdftex.def Info: people_fig/z_li.jpeg  used on input line 87.
+Package pdftex.def Info: people_fig/z_li.jpeg  used on input line 86.
 (pdftex.def)             Requested size: 67.1275pt x 90.33649pt.
 File: people_fig/z_li.jpeg Graphic file (type jpg)
 <use people_fig/z_li.jpeg>
-Package pdftex.def Info: people_fig/z_li.jpeg  used on input line 87.
+Package pdftex.def Info: people_fig/z_li.jpeg  used on input line 86.
 (pdftex.def)             Requested size: 67.1275pt x 90.33649pt.
-<people_fig/yu_color.jpeg, id=1339, 291.0875pt x 401.5pt>
+<people_fig/yu_color.jpeg, id=1340, 291.0875pt x 401.5pt>
 File: people_fig/yu_color.jpeg Graphic file (type jpg)
 <use people_fig/yu_color.jpeg>
-Package pdftex.def Info: people_fig/yu_color.jpeg  used on input line 94.
+Package pdftex.def Info: people_fig/yu_color.jpeg  used on input line 93.
 (pdftex.def)             Requested size: 65.49185pt x 90.33359pt.
 File: people_fig/yu_color.jpeg Graphic file (type jpg)
 <use people_fig/yu_color.jpeg>
-Package pdftex.def Info: people_fig/yu_color.jpeg  used on input line 94.
+Package pdftex.def Info: people_fig/yu_color.jpeg  used on input line 93.
 (pdftex.def)             Requested size: 65.49185pt x 90.33359pt.
  [18
 
@@ -1096,16 +1091,16 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 Here is how much of TeX's memory you used:
  21618 strings out of 467525
  395438 string characters out of 5418983
- 1077440 words of memory out of 5000000
+ 1077305 words of memory out of 5000000
  49983 multiletter control sequences out of 15000+600000
  685861 words of font info for 163 fonts, out of 8000000 for 9000
  1145 hyphenation exceptions out of 8191
  75i,14n,79p,1948b,1656s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on main.pdf (18 pages, 19725714 bytes).
+Output written on main.pdf (18 pages, 19727435 bytes).
 PDF statistics:
- 1563 PDF objects out of 1728 (max. 8388607)
- 928 compressed objects within 10 object streams
+ 1564 PDF objects out of 1728 (max. 8388607)
+ 929 compressed objects within 10 object streams
  184 named destinations out of 1000 (max. 500000)
  384 words of extra memory for PDF output out of 10000 (max. 10000000)
 

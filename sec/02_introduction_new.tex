@@ -30,7 +30,7 @@ As shown in Fig.~\ref{teaser}(b), our method introduces cross-view semantic inte
 Instead of treating query and reference VFM features as independent intra-view descriptors, CVSI allows dense tokens from the two views to exchange semantic context and condition each other.
 The resulting tokens form a visual semantic prior conditioned cross views.
 When fused with geometry-aware embeddings in the decoder, this prior encourages the decoded point features to be both semantically selective and geometrically consistent for correspondence estimation.
-Learning such a prior is non-trivial because the query and reference observations are unposed, partially overlapping, and may contain mask-induced distractors.
+However, learning such a prior is non-trivial because the query and reference observations are unposed, partially overlapping, and may contain mask-induced distractors.
 Direct dense token interaction can therefore cause excessive feature mixing and over-smooth the spatial organization encoded by the VFM.
 In addition, the learned prior should be translated into spatially consistent point features to benefit rigid 3D correspondence estimation.
 To address these issues, we introduce two complementary training-time constraints that jointly make the CVSI prior reliable for 3D correspondence learning.

@@ -1,15 +1,15 @@
 \begin{abstract}
 Single-reference unseen object 6D pose estimation reduces object onboarding by estimating poses of arbitrary novel objects from only one reference view.
-Recent correspondence-based pipelines have achieved robust performance with vision foundation model (VFM) features, but they usually use these features as intra-view descriptors.
-Consequently, dense visual-semantic cues, including appearance, structure, and context, are not fully conditioned across views before geometric decoding.
-The decoded point features may lack joint semantic and geometric discriminability, making correspondence estimation challenging under
-large viewpoint changes and noisy masks.
-Instead of treating VFM features as independent intra-view descriptors, we build the correspondence pipeline around an early cross-view semantic prior.
-Specifically, cross-view semantic interaction (CVSI) is performed at the dense VFM token level, allowing query and reference tokens to exchange semantic context and form a cross-view prior.
-To make this CVSI prior reliable for 3D correspondence learning, we introduce two complementary training-time constraints.
-The intra-view structure preservation (IVSP) loss preserves the original intra-view token affinity structure during cross-view interaction, avoiding over-smoothed spatial organization.
-The reference-anchored geometric consistency (RAGC) loss enforces spatial representation consistency of decoded point features, making the semantic prior compatible with rigid correspondence estimation.
+Recent correspondence-based pipelines have achieved robust performance with vision foundation model (VFM) features.
+However, they typically treat these features as intra-view descriptors, leaving dense visual-semantic cues, including appearance, structure, and context, insufficiently exchanged across views before geometric decoding.
+Consequently, the decoded point features may lack joint semantic and geometric discriminability, making correspondence estimation still difficult in challenging cases.
+Instead of processing features independently, we build the correspondence pipeline around an early cross-view semantic prior.
+Specifically, cross-view semantic interaction (CVSI) enables dense query and reference VFM tokens to exchange semantic context and form a cross-view prior.
+Nevertheless, direct CVSI may disturb the VFM token structure, while the resulting semantic prior still needs 3D representation consistency for rigid correspondence.
+To make this CVSI prior reliable for 3D correspondence learning, we introduce two complementary training-time constraints: the intra-view structure preservation (IVSP) loss preserves the original intra-view token affinity structure during interaction, while the reference-anchored geometric consistency (RAGC) loss enforces spatial representation consistency of decoded point features.
 The final pose is recovered from learned correspondences through weighted SVD.
-We further construct a challenging view-pair protocol from the BOP challenge datasets YCB-V and TUD-L to evaluate robustness under large viewpoint changes and mask perturbations.
+% We further construct a challenging view-pair protocol from the BOP challenge datasets YCB-V and TUD-L to evaluate robustness under large viewpoint changes and mask perturbations.
+We further construct a challenging view-pair protocol from the BOP Challenge datasets YCB-V and TUD-L to evaluate robustness in difficult matching scenarios.
 Extensive experiments on six benchmarks under different view-pair settings show that our method achieves state-of-the-art performance while maintaining comparable inference speed.
+Code, data, and models will be available at \href{https://example.com/cvspose}{\textcolor{magenta}{\textit{https://example.com/cvspose}}}.
 \end{abstract}
