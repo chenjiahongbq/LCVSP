@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cross-View Semantic Priors for Geometry-Aware Single-Reference Unseen Object Pose Estimation</title>
+  <meta name="description" content="Project page for Cross-View Semantic Priors for Geometry-Aware Single-Reference Unseen Object Pose Estimation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="webpage-assets/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Project Page</p>
+      <h1 class="hero-title">
+        Cross-View Semantic Priors for
+        <span>Geometry-Aware Single-Reference Unseen Object Pose Estimation</span>
+      </h1>
+      <p class="hero-subtitle">
+        A single-reference RGB-D pipeline that injects dense cross-view semantic priors into geometric decoding for more robust unseen object pose estimation.
+      </p>
+
+      <div class="authors">
+        <span>Jiahong Chen</span>
+        <span>Jinghao Wang</span>
+        <span>Zi Wang</span>
+        <span>Ziwen Wang</span>
+        <span>Banglei Guan</span>
+        <span>Qifeng Yu</span>
+      </div>
+
+      <div class="affiliations">
+        <div>College of Aerospace Science and Engineering, National University of Defense Technology</div>
+        <div>Hunan Provincial Key Laboratory of Image Measurement and Vision Navigation</div>
+      </div>
+
+      <div class="hero-links">
+        <a class="button-link" href="main.pdf">Paper</a>
+        <a class="button-link" href="#">arXiv</a>
+        <a class="button-link" href="https://github.com/chenjiahongbq/LCVSP">Code</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section section-image">
+      <div class="container narrow">
+        <figure class="showcase">
+          <img src="webpage-assets/images/teaser.png" alt="Teaser figure showing the comparison with correspondence-based methods.">
+        </figure>
+        <p class="figure-caption">
+          <strong>Teaser.</strong> Existing correspondence-based methods rely on sparse intra-view semantic cues during geometric decoding.
+          Our method instead performs dense token-level semantic interaction across views, forming a cross-view semantic prior that improves correspondence estimation.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container text-block">
+        <h2>Abstract</h2>
+        <p>
+          Single-reference unseen object 6D pose estimation reduces object onboarding by estimating poses of arbitrary novel objects from only one reference view.
+          Our method introduces cross-view semantic interaction to let dense VFM tokens exchange semantic evidence before geometric decoding, and further regularizes the interacted features with intra-view structure preservation and reference-anchored geometric consistency.
+          Extensive experiments on six benchmarks and a challenging view-pair protocol show state-of-the-art performance under large viewpoint changes and noisy masks.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Pipeline</h2>
+          <p>
+            Starting from a query RGB-D image and a single reference RGB-D image, our pipeline extracts semantic image tokens, exchanges cross-view information before point-level decoding, and then jointly decodes semantic and geometric cues for robust correspondence estimation.
+          </p>
+        </div>
+        <figure class="showcase bordered">
+          <img src="webpage-assets/images/pipeline.png" alt="Pipeline overview of the proposed method.">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Qualitative Comparisons</h2>
+          <p>
+            We visualize results on six benchmarks as well as our challenging view-pair protocol.
+            The proposed cross-view semantic prior leads to more robust alignment under occlusion, clutter, illumination change, large viewpoint gaps, and noisy masks.
+          </p>
+        </div>
+
+        <div class="qual-grid">
+          <article class="qual-card">
+            <img src="webpage-assets/images/vis_lmo_ycbv_tudl.png" alt="Qualitative comparisons on LM-O, YCB-V, and TUD-L.">
+            <div class="qual-card-body">
+              <h3>LM-O, TUD-L, and YCB-V</h3>
+              <p>Scene-level qualitative comparisons under the UNOPose view-pair protocol.</p>
+            </div>
+          </article>
+
+          <article class="qual-card">
+            <img src="webpage-assets/images/vis_real275_tyol.png" alt="Qualitative comparisons on Real275, Toyota-Light, and LINEMOD.">
+            <div class="qual-card-body">
+              <h3>Real275, Toyota-Light, and LINEMOD</h3>
+              <p>Object-level qualitative comparisons showing strong generalization across datasets and object instances.</p>
+            </div>
+          </article>
+
+          <article class="qual-card">
+            <img src="webpage-assets/images/vis_challenge.png" alt="Qualitative comparisons under challenging view-pair settings.">
+            <div class="qual-card-body">
+              <h3>Challenging View Pairs</h3>
+              <p>Large viewpoint changes and heavy mask noise, where cross-view semantic priors become especially important.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Quantitative Results</h2>
+          <p>
+            Our method consistently improves over strong single-reference baselines across standard benchmarks, first-frame reference evaluation, and large viewpoint-change settings.
+          </p>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-value">76.6%</div>
+            <div class="metric-label">Mean AR on LM-O / TUD-L / YCB-V</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">78.1%</div>
+            <div class="metric-label">AR on Real275</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">88.1%</div>
+            <div class="metric-label">ADD AUC on YCB-V (first-frame reference)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">77.4%</div>
+            <div class="metric-label">ADD(-S)-0.1d Recall on LINEMOD</div>
+          </div>
+        </div>
+
+        <div class="table-grid">
+          <div class="table-card">
+            <h3>Main Benchmarks</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>LM-O</th>
+                  <th>TUD-L</th>
+                  <th>YCB-V</th>
+                  <th>Mean</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>UNOPose</td>
+                  <td>58.7</td>
+                  <td>71.0</td>
+                  <td>83.1</td>
+                  <td>70.9</td>
+                </tr>
+                <tr>
+                  <td>COG</td>
+                  <td>60.8</td>
+                  <td>80.0</td>
+                  <td>80.5</td>
+                  <td>73.8</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>Ours</td>
+                  <td>61.2</td>
+                  <td>82.0</td>
+                  <td>86.7</td>
+                  <td>76.6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-card">
+            <h3>Single-Reference Results</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Real275 AR</th>
+                  <th>Toyota-Light AR</th>
+                  <th>YCB-V ADD AUC</th>
+                  <th>LINEMOD Mean</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>UNOPose</td>
+                  <td>77.9</td>
+                  <td>74.9</td>
+                  <td>82.8</td>
+                  <td>69.7</td>
+                </tr>
+                <tr>
+                  <td>CoordAR</td>
+                  <td>71.0</td>
+                  <td>62.5</td>
+                  <td>78.5</td>
+                  <td>75.0</td>
+                </tr>
+                <tr>
+                  <td>One2Any</td>
+                  <td>54.9</td>
+                  <td>42.0</td>
+                  <td>84.4</td>
+                  <td>52.6</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>Ours</td>
+                  <td>78.1</td>
+                  <td>78.4</td>
+                  <td>88.1</td>
+                  <td>77.4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Code, data, and models will be released at the project repository.</p>
+    </div>
+  </footer>
+</body>
+</html>
