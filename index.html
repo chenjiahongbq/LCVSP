@@ -3,243 +3,995 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cross-View Semantic Priors for Geometry-Aware Single-Reference Unseen Object Pose Estimation</title>
-  <meta name="description" content="Project page for Cross-View Semantic Priors for Geometry-Aware Single-Reference Unseen Object Pose Estimation.">
+  <title>Learning Cross-View Semantic Priors for Single-Reference Unseen Object Pose Estimation</title>
+  <meta name="description" content="Project page for Learning Cross-View Semantic Priors for Single-Reference Unseen Object Pose Estimation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="webpage-assets/style.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="container">
-      <p class="eyebrow">Project Page</p>
-      <h1 class="hero-title">
-        Cross-View Semantic Priors for
-        <span>Geometry-Aware Single-Reference Unseen Object Pose Estimation</span>
-      </h1>
-      <p class="hero-subtitle">
-        A single-reference RGB-D pipeline that injects dense cross-view semantic priors into geometric decoding for more robust unseen object pose estimation.
-      </p>
 
-      <div class="authors">
-        <span>Jiahong Chen</span>
-        <span>Jinghao Wang</span>
-        <span>Zi Wang</span>
-        <span>Ziwen Wang</span>
-        <span>Banglei Guan</span>
-        <span>Qifeng Yu</span>
-      </div>
+<section class="hero publication-header">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title publication-title">
+            Learning Cross-View Semantic Priors for
+            <span>Single-Reference Unseen Object Pose Estimation</span>
+          </h1>
 
-      <div class="affiliations">
-        <div>College of Aerospace Science and Engineering, National University of Defense Technology</div>
-        <div>Hunan Provincial Key Laboratory of Image Measurement and Vision Navigation</div>
-      </div>
+          <div class="publication-authors">
+            <span class="author-block">Jiahong Chen,</span>
+            <span class="author-block">Jinghao Wang,</span>
+            <span class="author-block">Zi Wang,</span>
+            <span class="author-block">Ziwen Wang,</span>
+            <span class="author-block">Banglei Guan,</span>
+            <span class="author-block">Qifeng Yu</span>
+          </div>
 
-      <div class="hero-links">
-        <a class="button-link" href="main.pdf">Paper</a>
-        <a class="button-link" href="#">arXiv</a>
-        <a class="button-link" href="https://github.com/chenjiahongbq/LCVSP">Code</a>
+          <div class="publication-affiliations">
+            <div class="affiliation-line">College of Aerospace Science and Engineering, National University of Defense Technology</div>
+            <div class="affiliation-line">Hunan Provincial Key Laboratory of Image Measurement and Vision Navigation</div>
+          </div>
+
+          <div class="publication-links">
+            <a href="main.pdf" class="link-button"><i class="fas fa-file-pdf"></i><span>Paper</span></a>
+            <a href="#" class="link-button"><i class="fas fa-book-open"></i><span>arXiv</span></a>
+            <a href="https://github.com/chenjiahongbq/LCVSP" class="link-button"><i class="fab fa-github"></i><span>Code</span></a>
+          </div>
+        </div>
       </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main>
-    <section class="section section-image">
-      <div class="container narrow">
-        <figure class="showcase">
-          <img src="webpage-assets/images/teaser.png" alt="Teaser figure showing the comparison with correspondence-based methods.">
-        </figure>
-        <p class="figure-caption">
-          <strong>Teaser.</strong> Existing correspondence-based methods rely on sparse intra-view semantic cues during geometric decoding.
-          Our method instead performs dense token-level semantic interaction across views, forming a cross-view semantic prior that improves correspondence estimation.
-        </p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container text-block">
-        <h2>Abstract</h2>
-        <p>
-          Single-reference unseen object 6D pose estimation reduces object onboarding by estimating poses of arbitrary novel objects from only one reference view.
-          Our method introduces cross-view semantic interaction to let dense VFM tokens exchange semantic evidence before geometric decoding, and further regularizes the interacted features with intra-view structure preservation and reference-anchored geometric consistency.
-          Extensive experiments on six benchmarks and a challenging view-pair protocol show state-of-the-art performance under large viewpoint changes and noisy masks.
-        </p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-heading">
-          <h2>Pipeline</h2>
-          <p>
-            Starting from a query RGB-D image and a single reference RGB-D image, our pipeline extracts semantic image tokens, exchanges cross-view information before point-level decoding, and then jointly decodes semantic and geometric cues for robust correspondence estimation.
-          </p>
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="teaser-layout">
+        <div class="teaser-left">
+          <div class="motivation-block">
+            <h2 class="title section-title">Motivation</h2>
+            <p class="section-subtitle">
+              Existing single-reference correspondence pipelines usually process query and reference semantic features in parallel, so the decoder relies mainly on sparse intra-view cues before point matching.
+              This makes correspondence estimation vulnerable to low-overlap views and mask noise.
+              Our goal is to inject a cross-view semantic prior into the decoding and matching process.
+            </p>
+          </div>
+          <div class="challenge-block">
+            <h3 class="challenge-title">Challenge</h3>
+            <ul class="challenge-list">
+              <li>Directly introducing cross-view semantic interaction may disturb the original VFM token structure.</li>
+              <li>The interacted features still require explicit 3D consistency to support rigid correspondence estimation.</li>
+            </ul>
+          </div>
+          <figure class="publication-figure large-view-figure">
+            <img src="webpage-assets/images/large_view.png" alt="Sample with large viewpoint changes">
+          </figure>
         </div>
-        <figure class="showcase bordered">
-          <img src="webpage-assets/images/pipeline.png" alt="Pipeline overview of the proposed method.">
+        <figure class="publication-figure teaser-figure">
+          <img src="webpage-assets/images/teaser.png" alt="Teaser figure">
         </figure>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-heading">
-          <h2>Qualitative Comparisons</h2>
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title section-title">Abstract</h2>
+        <div class="content has-text-justified">
           <p>
-            We visualize results on six benchmarks as well as our challenging view-pair protocol.
-            The proposed cross-view semantic prior leads to more robust alignment under occlusion, clutter, illumination change, large viewpoint gaps, and noisy masks.
+            Single-reference unseen object 6D pose estimation reduces object onboarding by estimating poses of arbitrary novel objects from only one reference view.
+            Recent correspondence-based pipelines have achieved robust performance with vision foundation model (VFM) features.
+            However, they typically treat these features as intra-view descriptors, leaving dense visual-semantic cues, including appearance, structure, and context, insufficiently exchanged across views before geometric decoding.
+            Consequently, the decoded point features may lack joint semantic and geometric discriminability, making correspondence estimation still difficult in challenging cases.
+            Instead of processing features independently, we build the correspondence pipeline around an early cross-view semantic prior.
+            Specifically, cross-view semantic interaction (CVSI) enables dense query and reference VFM tokens to exchange semantic context and form a cross-view prior.
+            Nevertheless, direct CVSI may disturb the VFM token structure, while the resulting semantic prior still needs 3D representation consistency for rigid correspondence.
+            To make this CVSI prior reliable for 3D correspondence learning, we introduce two complementary training-time constraints: the intra-view structure preservation (IVSP) loss preserves the original intra-view token affinity structure during interaction, while the reference-anchored geometric consistency (RAGC) loss enforces spatial representation consistency of decoded point features.
+            The final pose is recovered from learned correspondences through weighted SVD.
+            We further construct a challenging view-pair protocol from the BOP Challenge datasets YCB-V and TUD-L to evaluate robustness in difficult matching scenarios.
+            Extensive experiments on six benchmarks under different view-pair settings show that our method achieves state-of-the-art performance while maintaining comparable inference speed.
           </p>
-        </div>
-
-        <div class="qual-grid">
-          <article class="qual-card">
-            <img src="webpage-assets/images/vis_lmo_ycbv_tudl.png" alt="Qualitative comparisons on LM-O, YCB-V, and TUD-L.">
-            <div class="qual-card-body">
-              <h3>LM-O, TUD-L, and YCB-V</h3>
-              <p>Scene-level qualitative comparisons under the UNOPose view-pair protocol.</p>
-            </div>
-          </article>
-
-          <article class="qual-card">
-            <img src="webpage-assets/images/vis_real275_tyol.png" alt="Qualitative comparisons on Real275, Toyota-Light, and LINEMOD.">
-            <div class="qual-card-body">
-              <h3>Real275, Toyota-Light, and LINEMOD</h3>
-              <p>Object-level qualitative comparisons showing strong generalization across datasets and object instances.</p>
-            </div>
-          </article>
-
-          <article class="qual-card">
-            <img src="webpage-assets/images/vis_challenge.png" alt="Qualitative comparisons under challenging view-pair settings.">
-            <div class="qual-card-body">
-              <h3>Challenging View Pairs</h3>
-              <p>Large viewpoint changes and heavy mask noise, where cross-view semantic priors become especially important.</p>
-            </div>
-          </article>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section class="section results-section">
-      <div class="container">
-        <div class="section-heading">
-          <h2>Quantitative Results</h2>
-          <p>
-            Our method consistently improves over strong single-reference baselines across standard benchmarks, first-frame reference evaluation, and large viewpoint-change settings.
-          </p>
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title section-title">Pipeline</h2>
+        <figure class="publication-figure">
+          <img src="webpage-assets/images/pipeline.png" alt="Pipeline overview">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title section-title">Qualitative Results</h2>
+      </div>
+    </div>
+
+    <div class="qualitative-stack">
+      <div class="qualitative-block">
+        <h3>LM-O, TUD-L, and YCB-V</h3>
+        <img src="webpage-assets/images/vis_lmo_ycbv_tudl.png" alt="Qualitative comparison on LM-O, TUD-L, and YCB-V">
+      </div>
+      <div class="qualitative-block">
+        <h3>Real275, Toyota-Light, and LINEMOD</h3>
+        <img src="webpage-assets/images/vis_real275_tyol.png" alt="Qualitative comparison on Real275, Toyota-Light, and LINEMOD">
+      </div>
+      <div class="qualitative-row">
+        <div class="qualitative-block qualitative-compare">
+          <h3>Challenging View Pair Protocol</h3>
+          <img src="webpage-assets/images/vis_challenge.png" alt="Challenging view-pair qualitative comparison">
         </div>
-
-        <div class="metrics-grid">
-          <div class="metric-card">
-            <div class="metric-value">76.6%</div>
-            <div class="metric-label">Mean AR on LM-O / TUD-L / YCB-V</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">78.1%</div>
-            <div class="metric-label">AR on Real275</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">88.1%</div>
-            <div class="metric-label">ADD AUC on YCB-V (first-frame reference)</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">77.4%</div>
-            <div class="metric-label">ADD(-S)-0.1d Recall on LINEMOD</div>
-          </div>
-        </div>
-
-        <div class="table-grid">
-          <div class="table-card">
-            <h3>Main Benchmarks</h3>
-            <table>
-              <thead>
-                <tr>
-                  <th>Method</th>
-                  <th>LM-O</th>
-                  <th>TUD-L</th>
-                  <th>YCB-V</th>
-                  <th>Mean</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>UNOPose</td>
-                  <td>58.7</td>
-                  <td>71.0</td>
-                  <td>83.1</td>
-                  <td>70.9</td>
-                </tr>
-                <tr>
-                  <td>COG</td>
-                  <td>60.8</td>
-                  <td>80.0</td>
-                  <td>80.5</td>
-                  <td>73.8</td>
-                </tr>
-                <tr class="highlight-row">
-                  <td>Ours</td>
-                  <td>61.2</td>
-                  <td>82.0</td>
-                  <td>86.7</td>
-                  <td>76.6</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="table-card">
-            <h3>Single-Reference Results</h3>
-            <table>
-              <thead>
-                <tr>
-                  <th>Method</th>
-                  <th>Real275 AR</th>
-                  <th>Toyota-Light AR</th>
-                  <th>YCB-V ADD AUC</th>
-                  <th>LINEMOD Mean</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>UNOPose</td>
-                  <td>77.9</td>
-                  <td>74.9</td>
-                  <td>82.8</td>
-                  <td>69.7</td>
-                </tr>
-                <tr>
-                  <td>CoordAR</td>
-                  <td>71.0</td>
-                  <td>62.5</td>
-                  <td>78.5</td>
-                  <td>75.0</td>
-                </tr>
-                <tr>
-                  <td>One2Any</td>
-                  <td>54.9</td>
-                  <td>42.0</td>
-                  <td>84.4</td>
-                  <td>52.6</td>
-                </tr>
-                <tr class="highlight-row">
-                  <td>Ours</td>
-                  <td>78.1</td>
-                  <td>78.4</td>
-                  <td>88.1</td>
-                  <td>77.4</td>
-                </tr>
-              </tbody>
-            </table>
+        <div class="qualitative-block qualitative-attention">
+          <h3>Cross-View Interaction Visualization</h3>
+          <div class="attention-scroll">
+            <img src="webpage-assets/images/vis_attention_map.png" alt="Visualization of attention maps in cross-view interaction">
           </div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
+</section>
 
-  <footer class="site-footer">
-    <div class="container">
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title section-title">Quantitative Results</h2>
+      </div>
+    </div>
+
+    <div class="result-tables">
+      <div class="result-card table-card">
+        <h3>LM-O, TUD-L, and YCB-V</h3>
+        <p class="table-note">Pose estimation results on LM-O, TUD-L, and YCB-V under the view-pair setting of UNOPose. Object masks are obtained by SAM. The AR of the BOP metric and the average time per image are reported.</p>
+        <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Modality</th>
+              <th>Reference</th>
+              <th>LM-O</th>
+              <th>TUD-L</th>
+              <th>YCB-V</th>
+              <th>Mean</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>FPFH+RANSAC</td>
+              <td>D</td>
+              <td>Image</td>
+              <td>31.0</td>
+              <td>31.0</td>
+              <td>50.0</td>
+              <td>37.3</td>
+              <td>6.38</td>
+            </tr>
+            <tr>
+              <td>FPFH+MAC</td>
+              <td>D</td>
+              <td>Image</td>
+              <td>22.5</td>
+              <td>22.1</td>
+              <td>49.6</td>
+              <td>31.4</td>
+              <td>136.94</td>
+            </tr>
+            <tr>
+              <td>PPF</td>
+              <td>D</td>
+              <td>Image</td>
+              <td>29.7</td>
+              <td>14.8</td>
+              <td>38.3</td>
+              <td>27.6</td>
+              <td>11.79</td>
+            </tr>
+            <tr>
+              <td>PPF_3D_ICP</td>
+              <td>D</td>
+              <td>Image</td>
+              <td>44.7</td>
+              <td>29.1</td>
+              <td>66.8</td>
+              <td>46.9</td>
+              <td>14.27</td>
+            </tr>
+            <tr>
+              <td>FCGF+RANSAC</td>
+              <td>D</td>
+              <td>Image</td>
+              <td>38.9</td>
+              <td>59.0</td>
+              <td>57.6</td>
+              <td>51.8</td>
+              <td>10.96</td>
+            </tr>
+            <tr>
+              <td>FCGF+MAC</td>
+              <td>D</td>
+              <td>Image</td>
+              <td>33.9</td>
+              <td>48.3</td>
+              <td>51.0</td>
+              <td>44.4</td>
+              <td>60.53</td>
+            </tr>
+            <tr>
+              <td>UTOPIC</td>
+              <td>D</td>
+              <td>Image</td>
+              <td>13.7</td>
+              <td>35.4</td>
+              <td>10.5</td>
+              <td>19.9</td>
+              <td><span class="best">4.00</span></td>
+            </tr>
+            <tr>
+              <td>GeDi</td>
+              <td>D</td>
+              <td>Image</td>
+              <td>42.8</td>
+              <td>67.3</td>
+              <td>60.6</td>
+              <td>56.9</td>
+              <td>48.89</td>
+            </tr>
+            <tr>
+              <td>FreeZe</td>
+              <td>RGB-D</td>
+              <td>Image</td>
+              <td>45.5</td>
+              <td>68.3</td>
+              <td>65.5</td>
+              <td>59.8</td>
+              <td>52.96</td>
+            </tr>
+            <tr>
+              <td>SAM-6D</td>
+              <td>RGB-D</td>
+              <td>Posed Image</td>
+              <td>54.5</td>
+              <td>29.7</td>
+              <td>68.1</td>
+              <td>50.8</td>
+              <td>4.21</td>
+            </tr>
+            <tr>
+              <td>SinRef-6D</td>
+              <td>RGB-D</td>
+              <td>Posed Image</td>
+              <td>51.1</td>
+              <td>34.0</td>
+              <td>73.9</td>
+              <td>53.0</td>
+              <td>4.231</td>
+            </tr>
+            <tr>
+              <td>CoordAR</td>
+              <td>RGB-D</td>
+              <td>Image</td>
+              <td>46.7</td>
+              <td>52.1</td>
+              <td>67.3</td>
+              <td>55.4</td>
+              <td>6.063</td>
+            </tr>
+            <tr>
+              <td>UNOPose</td>
+              <td>RGB-D</td>
+              <td>Image</td>
+              <td>58.7</td>
+              <td>71.0</td>
+              <td><span class="second">83.1</span></td>
+              <td>70.9</td>
+              <td><span class="second">4.179</span></td>
+            </tr>
+            <tr>
+              <td>COG</td>
+              <td>RGB-D</td>
+              <td>Image</td>
+              <td><span class="second">60.8</span></td>
+              <td><span class="second">80.0</span></td>
+              <td>80.5</td>
+              <td><span class="second">73.8</span></td>
+              <td>4.324</td>
+            </tr>
+            <tr class="ours-row">
+              <td>Ours</td>
+              <td>RGB-D</td>
+              <td>Image</td>
+              <td><span class="best">61.2</span></td>
+              <td><span class="best">82.0</span></td>
+              <td><span class="best">86.7</span></td>
+              <td><span class="best">76.6</span></td>
+              <td>4.232</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="result-card table-card">
+        <h3>Real275 and Toyota-Light</h3>
+        <p class="table-note">Pose estimation results on Real275 and Toyota-Light under the view-pair protocol of Oryon and Horyon, where ground truth object masks are used. We compare RGB and RGB-D methods with only a single reference view.</p>
+        <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Modality</th>
+              <th>Real275 AR</th>
+              <th>Real275 ADD(-S)</th>
+              <th>Toyota-Light AR</th>
+              <th>Toyota-Light ADD(-S)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PoseDiffusion</td>
+              <td>RGB</td>
+              <td>9.2</td>
+              <td>0.8</td>
+              <td>7.8</td>
+              <td>1.2</td>
+            </tr>
+            <tr>
+              <td>RelPose++</td>
+              <td>RGB</td>
+              <td>22.8</td>
+              <td>11.9</td>
+              <td>30.9</td>
+              <td>11.6</td>
+            </tr>
+            <tr>
+              <td>LatentFusion</td>
+              <td>RGB</td>
+              <td>22.6</td>
+              <td>9.6</td>
+              <td>28.2</td>
+              <td>10.2</td>
+            </tr>
+            <tr>
+              <td>SIFT</td>
+              <td>RGB-D</td>
+              <td>34.1</td>
+              <td>16.4</td>
+              <td>30.3</td>
+              <td>14.1</td>
+            </tr>
+            <tr>
+              <td>ObjectMatch</td>
+              <td>RGB-D</td>
+              <td>26.0</td>
+              <td>13.4</td>
+              <td>9.8</td>
+              <td>5.4</td>
+            </tr>
+            <tr>
+              <td>Oryon</td>
+              <td>RGB-D</td>
+              <td>46.5</td>
+              <td>34.9</td>
+              <td>34.1</td>
+              <td>22.9</td>
+            </tr>
+            <tr>
+              <td>One2Any</td>
+              <td>RGB-D</td>
+              <td>54.9</td>
+              <td>41.0</td>
+              <td>42.0</td>
+              <td>34.6</td>
+            </tr>
+            <tr>
+              <td>Horyon</td>
+              <td>RGB-D</td>
+              <td>57.9</td>
+              <td>51.6</td>
+              <td>33.0</td>
+              <td>25.1</td>
+            </tr>
+            <tr>
+              <td>Any6D</td>
+              <td>RGB-D</td>
+              <td>51.0</td>
+              <td>53.5</td>
+              <td>43.3</td>
+              <td>32.2</td>
+            </tr>
+            <tr>
+              <td>UNOPose</td>
+              <td>RGB-D</td>
+              <td><span class="second">77.9</span></td>
+              <td><span class="second">84.4</span></td>
+              <td><span class="second">74.9</span></td>
+              <td>73.2</td>
+            </tr>
+            <tr>
+              <td>SinRef-6D</td>
+              <td>RGB-D</td>
+              <td>74.4</td>
+              <td>81.1</td>
+              <td>66.7</td>
+              <td>67.1</td>
+            </tr>
+            <tr>
+              <td>ConceptPose</td>
+              <td>RGB-D</td>
+              <td>60.4</td>
+              <td>71.5</td>
+              <td>51.6</td>
+              <td>55.0</td>
+            </tr>
+            <tr>
+              <td>CoordAR</td>
+              <td>RGB-D</td>
+              <td>71.0</td>
+              <td>82.2</td>
+              <td>62.5</td>
+              <td><span class="best">82.6</span></td>
+            </tr>
+            <tr class="ours-row">
+              <td>Ours</td>
+              <td>RGB-D</td>
+              <td><span class="best">78.1</span></td>
+              <td><span class="best">86.2</span></td>
+              <td><span class="best">78.4</span></td>
+              <td><span class="second">80.0</span></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="result-card table-card">
+        <h3>LINEMOD</h3>
+        <p class="table-note">Pose estimation results on LINEMOD. The upper block reports multi-reference methods, and the lower block reports single-reference methods. For all single-reference image methods, the first view is used as the reference.</p>
+        <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Modality</th>
+              <th>Ref. Images</th>
+              <th>ape</th>
+              <th>benchvise</th>
+              <th>cam</th>
+              <th>can</th>
+              <th>cat</th>
+              <th>driller</th>
+              <th>duck</th>
+              <th>eggbox</th>
+              <th>glue</th>
+              <th>holepuncher</th>
+              <th>iron</th>
+              <th>lamp</th>
+              <th>phone</th>
+              <th>LINEMOD Mean</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>OnePose</td>
+              <td>RGB</td>
+              <td>200</td>
+              <td>11.8</td>
+              <td>92.6</td>
+              <td>88.1</td>
+              <td>77.2</td>
+              <td>47.9</td>
+              <td>74.5</td>
+              <td>34.2</td>
+              <td>71.3</td>
+              <td>37.5</td>
+              <td>54.9</td>
+              <td>89.2</td>
+              <td>87.6</td>
+              <td>60.6</td>
+              <td>63.6</td>
+            </tr>
+            <tr>
+              <td>OnePose++</td>
+              <td>RGB</td>
+              <td>200</td>
+              <td>31.2</td>
+              <td><span class="best">97.3</span></td>
+              <td>88.0</td>
+              <td><span class="best">89.8</span></td>
+              <td>70.4</td>
+              <td><span class="best">92.5</span></td>
+              <td>42.3</td>
+              <td><span class="best">99.7</span></td>
+              <td>48.0</td>
+              <td>69.7</td>
+              <td><span class="best">97.4</span></td>
+              <td><span class="best">97.8</span></td>
+              <td>76.0</td>
+              <td>76.9</td>
+            </tr>
+            <tr>
+              <td>LatentFusion</td>
+              <td>RGB-D</td>
+              <td>16</td>
+              <td><span class="best">88.0</span></td>
+              <td>92.4</td>
+              <td>74.4</td>
+              <td>88.8</td>
+              <td>94.5</td>
+              <td>91.7</td>
+              <td>68.1</td>
+              <td>96.3</td>
+              <td>49.4</td>
+              <td>82.1</td>
+              <td>74.6</td>
+              <td>94.7</td>
+              <td>91.5</td>
+              <td>83.6</td>
+            </tr>
+            <tr>
+              <td>FS6D + ICP</td>
+              <td>RGB-D</td>
+              <td>16</td>
+              <td>78.0</td>
+              <td>88.5</td>
+              <td><span class="best">91.0</span></td>
+              <td>89.5</td>
+              <td><span class="best">97.5</span></td>
+              <td>92.0</td>
+              <td><span class="best">75.5</span></td>
+              <td>99.5</td>
+              <td><span class="best">99.5</span></td>
+              <td><span class="best">96.0</span></td>
+              <td>87.5</td>
+              <td>97.0</td>
+              <td><span class="best">97.5</span></td>
+              <td><span class="best">91.5</span></td>
+            </tr>
+            <tr>
+              <td>FoundationPose</td>
+              <td>RGB-D</td>
+              <td>1-CAD</td>
+              <td>36.5</td>
+              <td>55.5</td>
+              <td><span class="best">84.2</span></td>
+              <td>71.7</td>
+              <td>65.3</td>
+              <td>16.3</td>
+              <td>49.8</td>
+              <td>42.6</td>
+              <td>64.8</td>
+              <td>52.7</td>
+              <td>20.7</td>
+              <td>15.8</td>
+              <td>51.7</td>
+              <td>48.3</td>
+            </tr>
+            <tr>
+              <td>NOPE</td>
+              <td>RGB</td>
+              <td>1 + GT trans</td>
+              <td>2.0</td>
+              <td>4.5</td>
+              <td>2.5</td>
+              <td>2.2</td>
+              <td>0.7</td>
+              <td>4.7</td>
+              <td>0.5</td>
+              <td><span class="best">100.0</span></td>
+              <td>79.4</td>
+              <td>2.9</td>
+              <td>4.5</td>
+              <td>4.2</td>
+              <td>3.9</td>
+              <td>16.3</td>
+            </tr>
+            <tr>
+              <td>Oryon</td>
+              <td>RGB-D</td>
+              <td>1</td>
+              <td>1.2</td>
+              <td>1.3</td>
+              <td>3.9</td>
+              <td>0.8</td>
+              <td>12.7</td>
+              <td>8.5</td>
+              <td>0.8</td>
+              <td>63.2</td>
+              <td>18.4</td>
+              <td>1.6</td>
+              <td>0.6</td>
+              <td>2.9</td>
+              <td>11.7</td>
+              <td>9.8</td>
+            </tr>
+            <tr>
+              <td>One2Any</td>
+              <td>RGB-D</td>
+              <td>1</td>
+              <td>33.1</td>
+              <td>15.7</td>
+              <td>72.7</td>
+              <td>37.0</td>
+              <td>66.2</td>
+              <td>68.2</td>
+              <td>35.8</td>
+              <td><span class="best">100.0</span></td>
+              <td><span class="best">99.9</span></td>
+              <td>42.0</td>
+              <td>28.2</td>
+              <td>31.9</td>
+              <td>53.2</td>
+              <td>52.6</td>
+            </tr>
+            <tr>
+              <td>UNOPose</td>
+              <td>RGB-D</td>
+              <td>1</td>
+              <td>44.6</td>
+              <td>54.9</td>
+              <td>80.2</td>
+              <td>47.1</td>
+              <td>80.7</td>
+              <td>89.4</td>
+              <td>45.2</td>
+              <td>99.2</td>
+              <td>97.2</td>
+              <td>75.3</td>
+              <td>51.8</td>
+              <td>64.0</td>
+              <td>76.6</td>
+              <td>69.7</td>
+            </tr>
+            <tr>
+              <td>CoordAR</td>
+              <td>RGB-D</td>
+              <td>1</td>
+              <td>45.6</td>
+              <td>76.9</td>
+              <td>70.7</td>
+              <td>77.3</td>
+              <td>88.1</td>
+              <td><span class="best">96.5</span></td>
+              <td>50.2</td>
+              <td>97.0</td>
+              <td><span class="best">99.8</span></td>
+              <td>67.5</td>
+              <td>52.7</td>
+              <td>91.4</td>
+              <td>61.2</td>
+              <td>75.0</td>
+            </tr>
+            <tr>
+              <td>SinRef-6D</td>
+              <td>RGB-D</td>
+              <td>1</td>
+              <td><span class="best">49.4</span></td>
+              <td>82.1</td>
+              <td>63.2</td>
+              <td>58.1</td>
+              <td><span class="best">88.3</span></td>
+              <td>76.9</td>
+              <td>53.7</td>
+              <td>99.7</td>
+              <td>83.5</td>
+              <td>46.4</td>
+              <td><span class="best">86.5</span></td>
+              <td><span class="best">99.6</span></td>
+              <td>85.8</td>
+              <td>74.9</td>
+            </tr>
+            <tr class="ours-row">
+              <td>Ours</td>
+              <td>RGB-D</td>
+              <td>1</td>
+              <td>43.0</td>
+              <td><span class="best">92.6</span></td>
+              <td>82.8</td>
+              <td><span class="best">81.4</span></td>
+              <td>87.5</td>
+              <td>78.9</td>
+              <td><span class="best">63.2</span></td>
+              <td>99.7</td>
+              <td>75.4</td>
+              <td><span class="best">77.4</span></td>
+              <td>66.1</td>
+              <td>72.6</td>
+              <td><span class="best">85.9</span></td>
+              <td><span class="best">77.4</span></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title section-title">Ablation Studies</h2>
+      </div>
+    </div>
+
+    <div class="result-tables">
+      <div class="result-card table-card">
+        <h3>Main Components on YCB-V</h3>
+        <p class="table-note">This study shows that the improvement is not simply due to a stronger backbone. CVSI provides the main gain, while RAGC and IVSP further stabilize and regularize the learned point features.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Row</th>
+                <th>Backbone</th>
+                <th>CVSI</th>
+                <th>RAGC</th>
+                <th>ISP</th>
+                <th>VSD</th>
+                <th>MSSD</th>
+                <th>MSPD</th>
+                <th>AR_BOP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A0</td>
+                <td rowspan="2">DINOv2</td>
+                <td>✗</td>
+                <td>✗</td>
+                <td>✗</td>
+                <td>82.6</td>
+                <td>87.4</td>
+                <td>79.4</td>
+                <td>83.1</td>
+              </tr>
+              <tr>
+                <td>A1</td>
+                <td>✓</td>
+                <td>✓</td>
+                <td>✓</td>
+                <td>83.0</td>
+                <td>90.4</td>
+                <td>84.5</td>
+                <td>86.0</td>
+              </tr>
+              <tr>
+                <td>B0</td>
+                <td rowspan="6">DINOv3</td>
+                <td>✗</td>
+                <td>✗</td>
+                <td>✗</td>
+                <td>82.4</td>
+                <td>88.4</td>
+                <td>81.7</td>
+                <td>84.2</td>
+              </tr>
+              <tr>
+                <td>B1</td>
+                <td>✓</td>
+                <td>✗</td>
+                <td>✗</td>
+                <td>82.9</td>
+                <td>90.1</td>
+                <td>84.0</td>
+                <td>85.7</td>
+              </tr>
+              <tr>
+                <td>B2</td>
+                <td>✗</td>
+                <td>✓</td>
+                <td>✗</td>
+                <td>83.0</td>
+                <td>89.0</td>
+                <td>82.2</td>
+                <td>84.7</td>
+              </tr>
+              <tr>
+                <td>B3</td>
+                <td>✓</td>
+                <td>✓</td>
+                <td>✓</td>
+                <td>83.5</td>
+                <td>90.7</td>
+                <td>84.5</td>
+                <td>86.2</td>
+              </tr>
+              <tr>
+                <td>B4</td>
+                <td>✓</td>
+                <td>✓</td>
+                <td>✓</td>
+                <td><span class="best">83.9*</span></td>
+                <td><span class="best">91.1*</span></td>
+                <td><span class="best">85.1*</span></td>
+                <td><span class="best">86.7*</span></td>
+              </tr>
+              <tr>
+                <td>B5</td>
+                <td>✓</td>
+                <td>✓</td>
+                <td>✗</td>
+                <td>82.9</td>
+                <td>90.2</td>
+                <td>84.1</td>
+                <td>85.7</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="result-card table-card">
+        <h3>Geometric Decoder Depth</h3>
+        <p class="table-note">This study shows that stronger geometry alone is not enough. The best performance is achieved when the geometric decoder is paired with the cross-view semantic prior, rather than simply making the decoder deeper.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Row</th>
+                <th>Geo. Dec. Layers</th>
+                <th>CVSI Prior</th>
+                <th>VSD</th>
+                <th>MSSD</th>
+                <th>MSPD</th>
+                <th>AR_BOP</th>
+                <th>Train Params (M)</th>
+                <th>GFLOPs</th>
+                <th>Runtime (s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>C0</td>
+                <td>1</td>
+                <td>✓</td>
+                <td>81.9</td>
+                <td>89.7</td>
+                <td>82.3</td>
+                <td>84.6</td>
+                <td>23.35</td>
+                <td>193.79</td>
+                <td>0.625</td>
+              </tr>
+              <tr>
+                <td>D0</td>
+                <td>2</td>
+                <td>✓</td>
+                <td>82.5</td>
+                <td>89.7</td>
+                <td>83.0</td>
+                <td>85.1</td>
+                <td>26.12</td>
+                <td>221.41</td>
+                <td>0.662</td>
+              </tr>
+              <tr>
+                <td>E0</td>
+                <td rowspan="2">3</td>
+                <td>✗</td>
+                <td>82.4</td>
+                <td>88.4</td>
+                <td>81.7</td>
+                <td>84.2</td>
+                <td>21.37</td>
+                <td>233.61</td>
+                <td>0.686</td>
+              </tr>
+              <tr>
+                <td>E1</td>
+                <td>✓</td>
+                <td><span class="best">83.9</span></td>
+                <td><span class="best">91.1</span></td>
+                <td><span class="best">85.1</span></td>
+                <td><span class="best">86.7</span></td>
+                <td>28.88</td>
+                <td>249.02</td>
+                <td>0.711</td>
+              </tr>
+              <tr>
+                <td>F0</td>
+                <td rowspan="2">4</td>
+                <td>✗</td>
+                <td>82.5</td>
+                <td>88.5</td>
+                <td>82.0</td>
+                <td>84.3</td>
+                <td>24.14</td>
+                <td>261.23</td>
+                <td>0.721</td>
+              </tr>
+              <tr>
+                <td>F1</td>
+                <td>✓</td>
+                <td>83.3</td>
+                <td>90.7</td>
+                <td>84.8</td>
+                <td>86.3</td>
+                <td>31.65</td>
+                <td>276.64</td>
+                <td>0.789</td>
+              </tr>
+              <tr>
+                <td>G0</td>
+                <td rowspan="2">5</td>
+                <td>✗</td>
+                <td>82.6</td>
+                <td>88.8</td>
+                <td>82.4</td>
+                <td>84.6</td>
+                <td>26.91</td>
+                <td>288.85</td>
+                <td>0.777</td>
+              </tr>
+              <tr>
+                <td>G1</td>
+                <td>✓</td>
+                <td>83.8</td>
+                <td>90.8</td>
+                <td>84.9</td>
+                <td>86.5</td>
+                <td>34.42</td>
+                <td>304.26</td>
+                <td>0.794</td>
+              </tr>
+              <tr>
+                <td>H1</td>
+                <td>6</td>
+                <td>✗</td>
+                <td>82.6</td>
+                <td>88.5</td>
+                <td>82.4</td>
+                <td>84.5</td>
+                <td>29.68</td>
+                <td>316.46</td>
+                <td>0.803</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <h3>Reference Viewpoint Gap</h3>
+        <p class="table-note">This study shows that the proposed cross-view semantic prior is especially helpful when the viewpoint gap becomes large. The gain increases most clearly in the 70°–90° range, where valid overlap is sparse and ambiguous.</p>
+        <figure class="publication-figure ablation-figure">
+          <img src="webpage-assets/images/ablation_rotation_distance.png" alt="Effect of reference viewpoint gap on pose estimation">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-desktop">
+    <div class="content has-text-centered">
       <p>Code, data, and models will be released at the project repository.</p>
     </div>
-  </footer>
+  </div>
+</footer>
+
 </body>
 </html>
