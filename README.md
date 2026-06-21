@@ -1,9 +1,5 @@
 # Learning Cross-View Semantic Priors for Single-Reference Unseen Object Pose Estimation
 
-This repository hosts the paper page and supporting materials for:
-
-**Learning Cross-View Semantic Priors for Single-Reference Unseen Object Pose Estimation**
-
 ## Authors
 
 Jiahong Chen, Jinghao Wang, Ziwen Wang, Zi Wang, Banglei Guan, and Qifeng Yu
@@ -27,13 +23,37 @@ The final pose is recovered from learned correspondences through weighted SVD.
 We further construct a challenging view-pair protocol from the BOP Challenge datasets YCB-V and TUD-L to evaluate robustness in difficult matching scenarios.
 Extensive experiments on six benchmarks under different view-pair settings show that our method achieves state-of-the-art performance while maintaining comparable inference speed.
 
+## Motivation
+
+Single-reference unseen object pose estimation aims to recover the 6D pose of arbitrary novel objects from only one reference observation.
+Although recent correspondence-based methods benefit from vision foundation model (VFM) features, they often use these features as independent intra-view descriptors.
+As a result, dense appearance, structure, and contextual cues are not sufficiently exchanged between the query and reference views before geometric decoding, which can make the decoded point features noisy and lead to false correspondences under large viewpoint changes or partial observations.
+
+Our motivation is to move cross-view reasoning earlier in the pipeline.
+By building a dense cross-view semantic prior before 3D correspondence decoding, the query and reference representations can be mutually conditioned, making the final matching features more semantically aligned and geometrically reliable.
+
+<p align="center">
+  <img src="images/teaser.png" alt="Teaser comparing independent intra-view descriptors with our dense cross-view semantic prior" width="68%">
+</p>
+
+## Method
+
+We propose a correspondence-based RGB-D pipeline centered on **cross-view semantic interaction (CVSI)**.
+Given a query view and a single reference view, frozen VFMs first extract dense image tokens.
+CVSI then lets query and reference tokens exchange semantic context, producing cross-view conditioned features that are projected into sparse point features and decoded together with geometric embeddings from the sampled point clouds.
+A geometric transformer predicts discriminative point features and overlap scores, after which point-cloud matching and weighted SVD recover the final 6D pose.
+
+To make the cross-view prior reliable for rigid correspondence learning, we introduce two training-time constraints.
+The **intra-view structure preservation (IVSP)** loss keeps the original VFM token affinity structure from being disrupted during interaction, while the **reference-anchored geometric consistency (RAGC)** loss enforces spatially consistent point representations anchored to the reference geometry.
+
+<p align="center">
+  <img src="images/pipeline.png" alt="Pipeline of the proposed cross-view semantic prior learning framework" width="100%">
+</p>
+
 ## Project Page
 
 - Project page: https://chenjiahongbq.github.io/LCVSP/
-
-## Paper
-
-- Local PDF in this repository: `main.pdf`
+- GitHub repository: [chenjiahongbq/LCVSP](https://github.com/chenjiahongbq/LCVSP)
 
 ## Code Release
 
