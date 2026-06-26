@@ -357,6 +357,36 @@ a {
   border-radius: 10px;
 }
 
+.citation-section {
+  padding-top: 1.5rem;
+}
+
+.citation-note {
+  max-width: 900px;
+  margin: 0 auto 0.8rem;
+  color: #444;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.citation-box {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  background: #fafafa;
+  color: #222;
+  text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.citation-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
